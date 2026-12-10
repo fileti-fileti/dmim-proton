@@ -39,6 +39,11 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
   test data never influence a choice.
 - **Style:** simplest design, surgical changes, a check for every step (then run it). Show
   the diff before editing an existing file.
+- **Idle nodes** (ADR-0018): n09-n12 should never sit idle. The owner's user-level
+  SessionStart hook (`~/.claude/hooks/idle-nodes.sh`), `/start-session` and `/end-session`
+  (`scripts/idle_nodes.py`) check them; when CPUs are idle, say the alert verbatim ("Eudão,
+  tem máquinas paradas; vamos ocupá-las com algum job?") and propose jobs from Now/Later.
+  Submitting stays ask-first.
 
 ## Workflow
 **Session loop** (one machine per session): `/start-session` (read-only recap,
@@ -105,6 +110,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 |---|---|
 | What is true now? | status block below |
 | What do we do next? | status block: Now / Later / Waiting on owner |
+| Are n09-n12 busy? | `python3 scripts/idle_nodes.py` |
 | What happened? | `docs/journal.md` |
 | Why is it built this way? | `docs/decisions/` |
 | What can we state? | `docs/claims.md` |
@@ -124,9 +130,10 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-11-18 — neumann
+- Updated: 2026-12-10 — neumann
 - State: template skeleton on neumann (layout, hook, scripts with tests, machine YAMLs,
-  repo settings, skills, docs, ADRs 0001-0012 and 0017, all accepted). Not set up on SDumont.
+  repo settings, skills, docs, ADRs 0001-0012, 0017 and 0018, all accepted). Not set up on
+  SDumont. Idle-node alert (ADR-0018) added 2026-12-10; projects get it by merging `template`.
 - Now:
   - Check the session loop: `/end-session` → new session → `/start-session` (guide step 5).
 - Later:
@@ -136,6 +143,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Bring template changes into `~/sandbox` through its `template` remote (ADR-0002 path).
   - Env records for the Mac and SDumont (ADR-0007).
 - Waiting on owner: SDumont facts for ADR-0004/0005 (TODO(owner)).
-- Last sync — neumann: 2026-11-18, pushed to origin on top of `24a7f02`
+- Last sync — neumann: 2026-12-10, pushed to origin on top of `24e4016`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

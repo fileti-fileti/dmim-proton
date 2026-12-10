@@ -13,3 +13,4 @@ One line per term.
 - **Status block**: the part of `CLAUDE.md` between the STATUS markers; current state only.
 - **Teach-back**: the owner explains a research decision in their own words before it is
   adopted. Dropped by ADR-0017.
+- **Idle-node alert**: message from `scripts/idle_nodes.py` or the user-level SessionStart hook when n09-n12 have idle CPUs (ADR-0018).

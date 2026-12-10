@@ -35,3 +35,5 @@ or registered files only.
    commit as `docs: end-of-session log YYYY-MM-DD` and `git push origin main` (asks).
 8. Say what the owner must do next on the other machine (its `/start-session` pulls
    from `origin`).
+9. Run `python3 scripts/idle_nodes.py` (ADR-0018). If n09-n12 have idle CPUs, end with its
+   alert verbatim and the jobs from Now/Later that would fill them (owner's ok first).
