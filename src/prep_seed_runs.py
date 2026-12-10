@@ -78,8 +78,12 @@ def prepare(comp, commit, module, machine):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("comps", nargs="*", default=sorted(COMPS), choices=sorted(COMPS))
+    ap.add_argument("comps", nargs="*", help="subset of {} (default: all)".format(sorted(COMPS)))
     a = ap.parse_args(argv)
+    bad = [c for c in a.comps if c not in COMPS]
+    if bad:
+        raise SystemExit("unknown composition(s): {}".format(bad))
+    a.comps = a.comps or sorted(COMPS)
     if git("status", "--porcelain"):
         raise SystemExit("refusing: uncommitted changes (runs record a clean commit)")
     commit = git("rev-parse", "HEAD")
