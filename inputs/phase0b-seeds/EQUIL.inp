@@ -1,0 +1,37 @@
+# Stage 2: paper-1 equilibration settings (legacy EQUIL.inp: NVT, massive Nose 10 fs,
+# 0.5 fs); 5000 steps = the legacy equilibration length (step counter of PRODUCTION-pos-1.xyz).
+@INCLUDE force_eval.inc
+&GLOBAL
+  PROJECT EQUIL
+  RUN_TYPE MD
+  PRINT_LEVEL LOW
+  FFTW_PLAN_TYPE EXHAUSTIVE
+&END GLOBAL
+&MOTION
+  &MD
+    ENSEMBLE NVT
+    STEPS 5000
+    TIMESTEP 0.5
+    &THERMOSTAT
+      TYPE NOSE
+      REGION MASSIVE
+      &NOSE
+        TIMECON 10.00
+      &END NOSE
+    &END THERMOSTAT
+    TEMPERATURE 300
+  &END MD
+  &PRINT
+    &RESTART
+      BACKUP_COPIES 0
+      &EACH
+        MD 1
+      &END EACH
+    &END RESTART
+    &RESTART_HISTORY
+      &EACH
+        MD 0
+      &END EACH
+    &END RESTART_HISTORY
+  &END PRINT
+&END MOTION
