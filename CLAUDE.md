@@ -56,6 +56,12 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
   test data never influence a choice.
 - **Style:** simplest design, surgical changes, a check for every step (then run it). Show
   the diff before editing an existing file.
+- **Objectivity** (owner, 2026-12-10): do only what changes a decision on the path to the
+  current paper (now P1); anything else goes to *Later* or is dropped. Start from the
+  established choice (group standard, paper-1 protocol); test only where a plausible error
+  would change the conclusion, with at most 2-3 options and the stop rule written first.
+  Once the evidence is enough, decide, note the residual risk in one line and move on. This
+  limits scope, not rigor: the rules above still hold.
 - **Idle nodes** (ADR-0018): n09-n12 should never sit idle. The owner's user-level
   SessionStart hook (`~/.claude/hooks/idle-nodes.sh`), `/start-session` and `/end-session`
   (`scripts/idle_nodes.py`) check them; when CPUs are idle, say the alert verbatim ("Eudão,
