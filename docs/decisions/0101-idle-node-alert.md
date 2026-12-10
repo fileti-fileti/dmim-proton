@@ -1,5 +1,5 @@
 # 0101. Idle-node alert: n09-n12 should never sit idle
-- Status: Accepted
+- Status: Superseded by lab-template [0018](0018-idle-node-alert.md) (2026-12-10): the alert moved to a user-level SessionStart hook; this repo keeps the script and the skill steps, not its own hook.
 - Date: 2026-12-10. Decided by: owner (Eudes Fileti). Process: infrastructure (owner's rule).
 
 ## Context

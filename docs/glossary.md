@@ -21,6 +21,6 @@ One line per term.
 - **Vehicular transport**: the proton moves with its host molecule.
 - **Relay**: proton transfer between two N-alkyl bases followed by reorientation; the only structural path when the neutral base has no N–H.
 - **δ (proton-sharing coordinate)**: d(Na–H) − d(Nb–H) for a proton between two acceptors.
-- **Idle-node alert**: `scripts/idle_nodes.py` message when n09-n12 have idle CPUs (ADR-0101).
 - **PIL**: protic ionic liquid, made by proton transfer from a Brønsted acid to a base.
 - **REFTRAJ**: CP2K run type that recomputes energies and forces on a stored trajectory (legacy PBE-D3 labels).
+- **Idle-node alert**: message from `scripts/idle_nodes.py` or the user-level SessionStart hook when n09-n12 have idle CPUs (ADR-0018).

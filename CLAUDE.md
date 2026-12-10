@@ -56,10 +56,11 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
   test data never influence a choice.
 - **Style:** simplest design, surgical changes, a check for every step (then run it). Show
   the diff before editing an existing file.
-- **Idle nodes** (ADR-0101): n09-n12 should never sit idle. The SessionStart hook,
-  `/start-session` and `/end-session` run `scripts/idle_nodes.py`; when it reports idle
-  CPUs, say its alert verbatim ("Eudão, tem máquinas paradas; vamos ocupá-las com algum
-  job?") and propose jobs from Now/Later. Submitting stays ask-first.
+- **Idle nodes** (ADR-0018): n09-n12 should never sit idle. The owner's user-level
+  SessionStart hook (`~/.claude/hooks/idle-nodes.sh`), `/start-session` and `/end-session`
+  (`scripts/idle_nodes.py`) check them; when CPUs are idle, say the alert verbatim ("Eudão,
+  tem máquinas paradas; vamos ocupá-las com algum job?") and propose jobs from Now/Later.
+  Submitting stays ask-first.
 
 ## Workflow
 **Session loop** (one machine per session): `/start-session` (read-only recap,
@@ -126,8 +127,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 |---|---|
 | What is true now? | status block below |
 | What is the plan? Which decisions are open? | `docs/BRAINSTORM.md` |
-| Are n09-n12 busy? | `python3 scripts/idle_nodes.py` |
 | What do we do next? | status block: Now / Later / Waiting on owner |
+| Are n09-n12 busy? | `python3 scripts/idle_nodes.py` |
 | What happened? | `docs/journal.md` |
 | Why is it built this way? | `docs/decisions/` |
 | What can we state? | `docs/claims.md` |
@@ -151,7 +152,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - State: project created from lab-template `24e4016`, local only (GitHub origin not
   created). Literature sweep and brainstorm done (`docs/BRAINSTORM.md`); legacy inventory
   (`docs/legacy-data.md`); legacy inputs and background PDFs copied to `data/`. Idle-node
-  alert in place (ADR-0101). No jobs yet. At setup n09, n10, n11 were idle and n12 had
+  alert: user-level hook + lab-template ADR-0018 (merged from `template` `2c99a11`; project
+  ADR-0101 superseded, project hook removed). No jobs yet. At setup n09, n10, n11 were idle and n12 had
   336/448 CPUs idle.
 - Now:
   - Owner: GitHub repo, deploy key and first push (`docs/new-project.md`, step 2).
@@ -165,7 +167,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Phase 0a cluster scans (small; n09-n11).
   - CMD topologies for DMImH+, MImH+, ImH+ and the 1:2 boxes.
   - Labels at the chosen level, in chains (after Phase 0a and D4).
-  - Carry the idle-node alert to lab-template and to `~/.claude/settings.json` (ADR-0101).
   - `docs/references.bib` from the BRAINSTORM references after a Crossref check; re-read
     the full texts of refs 6-9.
   - SDumont clone and setup (ADR-0012).
@@ -175,6 +176,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Benchmarked n12 CP2K layout (`script-epyc`: SBATCH -n 224 -c 2 vs echo "56 ranks").
   - Aveiro: can HFSI be handled there; is [DMImH][FSI] available?
   - Phase 0a reference: CP2K only, or ORCA allowed?
-- Last sync — neumann: 2026-12-10, start commit on top of `24e4016` (not pushed: no origin)
+- Last sync — neumann: 2026-12-10, start commit and template merge on top of `24e4016`
+  (not pushed: no origin)
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

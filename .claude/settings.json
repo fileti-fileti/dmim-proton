@@ -22,18 +22,5 @@
       "Bash(salloc *)",
       "Bash(git push *)"
     ]
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/usr/bin/python3 -I \"$CLAUDE_PROJECT_DIR\"/scripts/idle_nodes.py --hook",
-            "timeout": 30
-          }
-        ]
-      }
-    ]
   }
 }

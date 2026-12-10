@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report idle CPUs on the nodes the owner wants busy (ADR-0101).
+"""Report idle CPUs on the nodes the owner wants busy (ADR-0018).
 
 Owner's rule (2026-12-10): n09-n12 on neumann must never sit idle. This script reads
 `sinfo` and prints, for each watched node with idle CPUs, how many are free. It never
@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import machine_config  # noqa: E402
 
-WATCH = {"neumann": ["n09", "n10", "n11", "n12"]}   # owner, 2026-12-10 (ADR-0101)
+WATCH = {"neumann": ["n09", "n10", "n11", "n12"]}   # owner, 2026-12-10 (ADR-0018)
 ALERT = "Eudão, tem máquinas paradas; vamos ocupá-las com algum job?"
 SKIP_STATES = ("down", "drain", "fail", "maint", "reserved", "unknown", "not_responding")
 
@@ -92,7 +92,7 @@ def main(argv=None):
                 "hookSpecificOutput": {
                     "hookEventName": "SessionStart",
                     "additionalContext": (
-                        "Idle-node check (ADR-0101): " + msg + " Say this line to the owner "
+                        "Idle-node check (ADR-0018): " + msg + " Say this line to the owner "
                         "verbatim in your first reply and propose jobs from the status "
                         "block (Now/Later) to fill them; never submit without the owner's ok."),
                 },

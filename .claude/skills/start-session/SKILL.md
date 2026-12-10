@@ -10,7 +10,7 @@ Read-only: do not edit any file. Never invent a hash, job ID or number; write `u
 
 1. Run `python3 scripts/session_facts.py --fetch` from the repo root. Its output is the
    reality to check against. `--fetch` only updates remote-tracking refs. Then run
-   `python3 scripts/idle_nodes.py` (ADR-0101): idle CPUs on n09-n12.
+   `python3 scripts/idle_nodes.py` (ADR-0018): idle CPUs on n09-n12.
 2. Read the `CLAUDE.md` status block, the newest entry of `docs/journal.md`, and every
    doc either of them hands off to (experiment docs, claims they name).
 3. Sync (ADR-0012): if the work tree is clean and the clone is only *behind* `origin`,
