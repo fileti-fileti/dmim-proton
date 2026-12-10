@@ -15,6 +15,45 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Lean P1 plan, objectivity rule, Phase 0b seeds
+- Goal: size the project realistically (systems, sampling, labels, compute) and prepare
+  the first jobs.
+- Done: cost survey from the legacy files: BLYP-D3 AIMD at 4.5 s/step for the 500-atom
+  1:1 box on n12 with 224 MPI × 2 (job 2829), 3.6 s/step for NaFSI:Im (414 atoms, job
+  2978, same layout), 24–31 s/step on the old nodes (`14/`, `18/`, paper-1 1:4); CP2K
+  2024.1 build: GFN1-xTB available, no GFN2 (no tblite), bundled DFTB `scc` set has no F
+  pairs. Objectivity rule added to the hard rules (`f87ef65`). Phase 0b: last frames of the
+  paper-1 productions copied to `data/legacy-inputs/paper1-final-frames/` (sha256 manifest,
+  `SOURCE.txt`); `src/swap_na_h.py` + tests, CP2K stage inputs `inputs/phase0b-seeds/`,
+  `src/prep_seed_runs.py`, `docs/phase0b-seeds.md` (`1ef54ef`, fix `900eb6e`); run dirs
+  `runs/phase0b-seeds/hfsi-dmim-{1-1,1-4,1-8}` created at `900eb6e`, not submitted.
+  Ledger: 0 rows added, 12 ended jobs outside the project skipped. Commit: this entry.
+- Results: none (no runs). Swap checks in `docs/phase0b-seeds.md`.
+- Decisions (owner's ok, 2026-12-10):
+  - Objectivity rule (CLAUDE.md, Hard rules), at the owner's request: only what changes a
+    P1 decision; established choices first; stop rules written first.
+  - Lean P1 plan. D1: H+ and Na+ in one model, Na only from relabelled legacy frames
+    (no new sampling), Li/K deferred to P3; reason: the ns H+ vs Na+ comparison needs both
+    at one label level. D2: HFSI; reason: reuses the paper-1 FSI boxes and Na frames
+    (Aveiro feasibility still open). D3: DMIm now; the second base is chosen at a gate after
+    the first DMIm MLMD (MIm if transfers are measurable, Im as positive control if rare),
+    criterion fixed before; reason: each base costs a full sampling + AL cycle.
+  - Dropped: xTB/DFTB sampling (DFTB set lacks F; xTB needs its own validation; short DFT
+    seeds suffice for generation 0), the multi-functional Phase 0a (now one δ scan), Li/K
+    binding scans, CMD topologies for MIm/Im and 1:2 boxes (1:2 is an MLMD state only).
+    Deferred: 30 ps H+ AIMD (extend the 1:4 seed only if P1 needs it).
+  - Agent's choices for the seeds (in `docs/phase0b-seeds.md`): N–H 1.01 Å, GEO_OPT LBFGS
+    ≤ 200 iterations, EQUIL 5,000 + PROD 10,000 steps, layouts of the REFTRAJ jobs.
+- Problems: the first seed estimate (~3 days for 5 ps) was low: the seed is 15,000 steps
+  (2.5 + 5 ps), ~4–5.5 days per box on the old nodes [Inf]. Legacy step counters show
+  ~2.5 ps of equilibration, BRAINSTORM says 5 ps (TODO(owner)). `prep_seed_runs.py`
+  rejected its own default on Python 3.6 (argparse `nargs="*"` with `choices`), fixed in
+  `900eb6e`. The first swap check counted removed Na and the own ring C as contacts; fixed
+  before commit. A scratch command with `rm -rf` was denied by the settings; a new scratch
+  dir was used.
+- Next: owner's ok to submit the seeds (1:1 n10, 1:4 n09, 1:8 n11) and on the Phase 0a stop
+  rule; then the δ-scan inputs; then the Phase 1 label plan.
+
 ## 2026-12-10 — neumann — GitHub origin and first push
 - Goal: close the project start: GitHub origin, first push, end of session.
 - Done: owner created the private repo `fileti-fileti/dmim-proton`, the deploy key

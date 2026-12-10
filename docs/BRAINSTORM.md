@@ -296,6 +296,11 @@ details in `docs/legacy-data.md`.
 
 ## 11. Decisions for the owner (before Phase 0)
 
+**Decided 2026-12-10** (owner's ok; journal 2026-12-10): D1 = H+ and Na+ in one model, Na
+from relabelled legacy frames only, Li/K in P3; D2 = HFSI; D3 = DMIm now, second base at a
+gate after the first DMIm MLMD. Lean plan: no xTB/DFTB; Phase 0a reduced to one δ scan
+(BLYP-D3, PBE-D3, PBE0-D3), so §7's functional list and the Li/Na/K binding scans are out.
+
 - **D1. Scope.** H+ arm only, or one model for H+/Li+/Na+/K+? *Proposal:* H+ first, labels
   built so they can be merged later (same level, same input).
 - **D2. Acid.** HFSI (anion matches the alkali series) or HTFSI (easier experiment)?

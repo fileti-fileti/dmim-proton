@@ -23,4 +23,8 @@ One line per term.
 - **δ (proton-sharing coordinate)**: d(Na–H) − d(Nb–H) for a proton between two acceptors.
 - **PIL**: protic ionic liquid, made by proton transfer from a Brønsted acid to a base.
 - **REFTRAJ**: CP2K run type that recomputes energies and forces on a stored trajectory (legacy PBE-D3 labels).
+- **N3**: the unsubstituted ring N of DMIm/MIm, the proton acceptor (N1 carries the methyl).
+- **Seed (Phase 0b)**: an HFSI:DMIm box made by the Na → H swap of a paper-1 frame, relaxed and run briefly with the paper-1 AIMD protocol (`docs/phase0b-seeds.md`).
+- **Generation 0**: the first training frames, taken before any MLIP exists (from the seeds); later frames come from active learning.
+- **Gate (second base)**: the point after the first DMIm MLMD where MIm or Im is chosen by a criterion fixed beforehand.
 - **Idle-node alert**: message from `scripts/idle_nodes.py` or the user-level SessionStart hook when n09-n12 have idle CPUs (ADR-0018).

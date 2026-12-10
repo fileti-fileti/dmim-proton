@@ -14,8 +14,8 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
   transfer, conductivity split from ns reactive MLMD (CP2K labels -> MACE(-LES) ->
   LAMMPS), checked against DFT above the label level and against experiment (Aveiro).
 - Plan, literature (40 queries, 2026-12-10) and open decisions D1-D7: `docs/BRAINSTORM.md`.
-  Nothing is decided until the owner answers D1-D7; Phase 0 (label-level benchmark and
-  AIMD seeds) comes first.
+  D1-D3 decided 2026-12-10 (journal; lean P1 plan); D4-D7 open. Phase 0 (one label-level
+  scan and AIMD seeds) comes first.
 - Legacy, read-only (ADR-0008): neumann `~/aveiro/DMim` (paper-1 AIMD of NaFSI with DMIm,
   Im, MPy; PBE-D3 REFTRAJ labels; GROMACS OPLS-AA runs). Inventory, levels of theory and
   measured label cost: `docs/legacy-data.md`; small inputs copied to
@@ -155,33 +155,29 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-10 — neumann
-- State: project created from lab-template `24e4016`; GitHub origin
-  `fileti-fileti/dmim-proton` set up and pushed (2026-12-10). Literature sweep and
-  brainstorm done (`docs/BRAINSTORM.md`); legacy inventory (`docs/legacy-data.md`); legacy
-  inputs and background PDFs copied to `data/`. Idle-node alert: user-level hook +
-  lab-template ADR-0018 (merged from `template` `2c99a11`; project ADR-0101 superseded,
-  project hook removed). No jobs yet. At setup n09, n10, n11 were idle and n12 had 336/448
-  CPUs idle.
+- State: D1-D3 decided and lean P1 plan approved (journal 2026-12-10); objectivity rule in
+  Hard rules. Phase 0b seed run dirs ready, not submitted (`runs/phase0b-seeds/`, commit
+  `900eb6e`, `docs/phase0b-seeds.md`). No jobs yet; n09-n12 idle.
 - Now:
-  - Owner: decisions D1-D3 (scope, acid, bases), BRAINSTORM §11.
-  - Phase 0a: experiment doc and CP2K inputs for the N-H+...N cluster scans (DMIm, MIm,
-    Im, FSI) at the functionals of BRAINSTORM §7; jobs after the owner's ok.
-  - Phase 0b: Na -> H swap script on the paper-1 boxes (1:1, 1:4, 1:8) and GEO_OPT inputs.
-- Later (jobs ready to fill idle nodes once approved):
-  - AIMD seeds HFSI:DMIm 1:4 with the paper-1 protocol (BLYP-D3, 300 K, 5 + 30 ps); then
-    1:1, 1:8 and 400 K.
-  - Phase 0a cluster scans (small; n09-n11).
-  - CMD topologies for DMImH+, MImH+, ImH+ and the 1:2 boxes.
-  - Labels at the chosen level, in chains (after Phase 0a and D4).
-  - `docs/references.bib` from the BRAINSTORM references after a Crossref check; re-read
-    the full texts of refs 6-9.
+  - Submit the seeds after the owner's ok (1:1 n10, 1:4 n09, 1:8 n11; `sbatch job.sh`).
+  - Phase 0a after the owner's ok on its stop rule: doc + inputs of the δ scan
+    [DMIm-H-DMIm]+, R_NN 2.6/2.8/3.0 A, BLYP-D3 / PBE-D3 / PBE0-D3 (ADMM).
+- Later:
+  - Phase 1 labels: decorrelated PROD frames of the seeds + ~1,000 legacy Na frames.
+  - MACE(-LES) + AL on SDumont; MLMD: DMIm H+ 1:1/1:2/1:4/1:8 at 300 K, 1:4 at 350/400 K;
+    Na 1:1/1:4/1:8 at 300 K.
+  - Gate for the second base (MIm or Im) after the first DMIm MLMD; criterion fixed first.
+  - Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+.
+  - `docs/references.bib` after a Crossref check; full texts of refs 6-9.
   - SDumont clone and setup (ADR-0012).
 - Waiting on owner:
-  - D1-D7 (BRAINSTORM §11) and approval of the interview summary (journal 2026-12-10).
-  - Does n09 still kill CP2K after ~11-13 h? (job 2919 ran 22 days there in April 2026.)
-  - Benchmarked n12 CP2K layout (`script-epyc`: SBATCH -n 224 -c 2 vs echo "56 ranks").
+  - Ok to submit the seeds; resubmit on n09 if it kills the job?
+  - Phase 0a stop rule: 1 kcal/mol, R_NN 2.6/2.8/3.0 A, BLYP-D3 on a tie.
+  - D4-D7 (BRAINSTORM §11); approval of the interview summary (journal, project start).
+  - Paper-1 equilibration: 2.5 ps (legacy step counters) or 5 ps (BRAINSTORM)?
+  - Does n09 still kill CP2K after ~11-13 h? (job 2919 ran 22 days there.)
+  - n12 layout: 224 MPI x 2 ran in jobs 2829 and 2978 (CP2K headers); the benchmarked one?
   - Aveiro: can HFSI be handled there; is [DMImH][FSI] available?
-  - Phase 0a reference: CP2K only, or ORCA allowed?
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `5ba9967`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `900eb6e`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->
