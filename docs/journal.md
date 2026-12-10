@@ -15,6 +15,20 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — GitHub origin and first push
+- Goal: close the project start: GitHub origin, first push, end of session.
+- Done: owner created the private repo `fileti-fileti/dmim-proton`, the deploy key
+  `~/.ssh/github_dmim-proton` (SHA256:P06Oc9deXLYeHRoFzqMASsM0qKqksTiPqBp42GXGLKY) and the
+  ssh alias `github-dmim-proton`; `ssh -T` greets the repo; first push `git push -u origin
+  main` of `b24a199` and `5ba9967`. Cost ledger: 0 project jobs since 2026-12-10 (11 ended
+  jobs of other projects skipped). Commit: this end-of-session log.
+- Results: none.
+- Decisions: none new (D1-D7 still open, BRAINSTORM §11).
+- Problems: first `ssh -T` refused (`Permission denied (publickey)`): the deploy key was
+  not yet on GitHub; fixed by the owner.
+- Next: owner answers D1-D3; then Phase 0a inputs (cluster scans) and Phase 0b seeds
+  (Na -> H swap), and the first jobs on idle n09-n12 after the owner's ok.
+
 ## 2026-12-10 — neumann — Template merge: idle-node alert at user level
 - Goal: carry the idle-node alert to every project (owner's ok, 2026-12-10).
 - Done: `git pull template main` (lab-template `2c99a11`, ADR-0018); conflicts resolved in

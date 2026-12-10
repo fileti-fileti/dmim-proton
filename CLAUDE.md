@@ -149,14 +149,14 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-10 — neumann
-- State: project created from lab-template `24e4016`, local only (GitHub origin not
-  created). Literature sweep and brainstorm done (`docs/BRAINSTORM.md`); legacy inventory
-  (`docs/legacy-data.md`); legacy inputs and background PDFs copied to `data/`. Idle-node
-  alert: user-level hook + lab-template ADR-0018 (merged from `template` `2c99a11`; project
-  ADR-0101 superseded, project hook removed). No jobs yet. At setup n09, n10, n11 were idle and n12 had
-  336/448 CPUs idle.
+- State: project created from lab-template `24e4016`; GitHub origin
+  `fileti-fileti/dmim-proton` set up and pushed (2026-12-10). Literature sweep and
+  brainstorm done (`docs/BRAINSTORM.md`); legacy inventory (`docs/legacy-data.md`); legacy
+  inputs and background PDFs copied to `data/`. Idle-node alert: user-level hook +
+  lab-template ADR-0018 (merged from `template` `2c99a11`; project ADR-0101 superseded,
+  project hook removed). No jobs yet. At setup n09, n10, n11 were idle and n12 had 336/448
+  CPUs idle.
 - Now:
-  - Owner: GitHub repo, deploy key and first push (`docs/new-project.md`, step 2).
   - Owner: decisions D1-D3 (scope, acid, bases), BRAINSTORM §11.
   - Phase 0a: experiment doc and CP2K inputs for the N-H+...N cluster scans (DMIm, MIm,
     Im, FSI) at the functionals of BRAINSTORM §7; jobs after the owner's ok.
@@ -176,7 +176,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Benchmarked n12 CP2K layout (`script-epyc`: SBATCH -n 224 -c 2 vs echo "56 ranks").
   - Aveiro: can HFSI be handled there; is [DMImH][FSI] available?
   - Phase 0a reference: CP2K only, or ORCA allowed?
-- Last sync — neumann: 2026-12-10, start commit and template merge on top of `24e4016`
-  (not pushed: no origin)
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `5ba9967`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->
