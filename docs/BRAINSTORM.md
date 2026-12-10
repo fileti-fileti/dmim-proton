@@ -1,0 +1,434 @@
+# BRAINSTORM — the H+ arm of the DMIm–FSI series (protic N-heterocycle electrolytes)
+
+- Date: 2026-12-10. Written by the agent for the owner (Eudes Fileti) and collaborators.
+- Replaces, for this system, candidate E of "MLMD-only Liquid Electrolyte Scout (Oct 2026)"
+  (`data/background/`, not in git). Sits under FAPESP Objective 2 (`docs/background/fapesp-objective2.md`).
+- Tags: **[Lit]** reported in a cited source (abstract or indexed excerpt unless marked
+  **[Full]**); **[Local]** measured from the owner's files on neumann (path given);
+  **[Inf]** the agent's inference; **[UNVERIFIED]** citation detail not checked against
+  Crossref/arXiv. Nothing here is a project claim (`docs/claims.md` is empty).
+- Limits of this sweep: web search only (40 queries, list at the end). RSC, ChemRxiv, PMC
+  and Wiley pages refused automated reads, and neumann has no PDF text extractor, so the
+  methods of refs [6]–[9] are known from abstracts only. Competition levels are lower bounds.
+
+---
+
+## 1. Bottom line
+
+1. **HFSI + DMIm is a protic system, not a coordination eutectic.** At 1:1 it is the protic
+   ionic liquid (PIL) [DMImH][FSI], already made and tested as a battery electrolyte [4].
+   The proton binds N3 covalently. The FAPESP hypothesis "H+ > Li+ > Na+ > K+, weaker
+   cation–N and cation–π interaction" therefore does not put H+ on the same scale:
+   protonation is a reaction, coordination is not. Proposal: treat H+ as the
+   *protonation limit* of the series, and compare it with the alkali cations only on
+   observables they share (N-site occupancy and exchange time, ionicity, Walden position,
+   mixing enthalpy).
+2. **The physics needs excess base.** A proton can only move between molecules when free
+   DMIm is present (x_DMIm > 0.5): DMImH+ + DMIm ⇌ DMIm + DMImH+ is a symmetric transfer.
+   DMIm has no N–H (N1 is methylated), so the neutral base cannot donate and the
+   imidazole-type N–H···N chain is impossible; the 2-methyl group flanks the only acceptor
+   (N3). The open question is whether *pair transfer + reorientation* ("relay") adds
+   measurably to conductivity, and what the 2-methyl group does to it.
+3. **Correction to the scout: the closest system is already simulated.** A neural-network
+   force field study of [HEIM][TFSI] (1-ethylimidazolium, an N-alkyl imidazolium) found
+   proton transfer only with excess deprotonated base, controlled by the cost of forming
+   the donor–acceptor dimer, not by the transfer step [7] (Salanne/Serva/Varela groups,
+   2025). AIMD of [C2HIm][TFSI] + imidazole found proton wires whose length grows with
+   added imidazole [6]. ML-accelerated path-integral MD of imidazole + carboxylic acid
+   electrolytes found Grotthuss transport above ~45 mol% azole [8], and nuclear quantum
+   effects drive it in an imidazole/levulinic acid eutectic [9].
+4. **Still open** (gaps G1–G7, §4): no 2-substituted imidazolium (DMImH+) with excess base;
+   no DMIm/MIm/Im series under one protocol; no FSI-based protic system simulated with an
+   MLIP; no vehicular/structural/cross split of σ from ns MLMD for a PIL + base; no
+   H+/Li+/Na+/K+ comparison in one matrix; no data on off-stoichiometric HFSI:DMIm.
+5. **Verdict.** Still a valid MLMD-only target. Scout score 19/25 stays, redistributed:
+   novelty 4 → 3 (because of [6]–[8]), MLMD-only 4 → 5 (dimer formation is a slow
+   collective event; [7] shows it controls the rate). Worth doing as a *controlled series*
+   (DMIm vs MIm vs Im at fixed HFSI) with an experimental Grotthuss test (PFG-NMR,
+   Coutinho). As "MLMD of HFSI + DMIm" alone it is an incremental follow-up of [7].
+6. **The group already has most of the infrastructure** (§9): BLYP-D3 AIMD of NaFSI/DMIm
+   (1:1, 1:4, 1:8), NaFSI/Im, NaFSI/MPy, pure DMIm, and 30,000 PBE-D3 relabelled
+   NaFSI/DMIm frames. A Na → H swap on the paper-1 boxes gives H+ seeds with no new force
+   field.
+7. **First jobs** (owner's decisions D1–D3 in §11 first): Phase-0 cluster scans of the
+   N–H+···N transfer at several functionals (picks the label level), and AIMD seeds of
+   HFSI:DMIm 1:4 with the paper-1 protocol (direct H+ vs Na+ comparison). Both fit the
+   idle n09–n12.
+
+---
+
+## 2. The system: what changes when the cation is H+
+
+| | NaFSI:DMIm (paper 1 [22]) | HFSI:DMIm (this project) |
+|---|---|---|
+| Bond to N3 | Na···N ion–dipole, RDF peak at 240 pm [Lit 22] | covalent N3–H [Inf] |
+| 1:1 | contact pairs; CN(Na···N) 1.5, CN(Na···O) 1.0 [Lit 22] | [DMImH][FSI] PIL [Lit 4]; fraction of neutral HFSI + DMIm open (below) |
+| 1:4 | CN(Na···N) 0.8, CN(Na···O) 0.4 [Lit 22] | 1 DMImH+ : 3 DMIm : 1 FSI−; proton can move to a free DMIm |
+| Transport | vehicular; ionicity above most DES on the Walden plot [Lit 22] | vehicular + possible structural (relay) |
+| Why MLMD | longer sampling (a polarizable FF could do it) | bond breaking and forming + ns statistics |
+
+**Acid–base strength.** 1,2-dialkylimidazoles are more basic than 1-alkylimidazoles: series
+fits give pKa(aq) ≈ 8.0 for the conjugate acid of the 1,2-dialkyl series vs ≈ 7.2 for
+1-alkyl [Lit, review table PMC9201807; value for DMIm itself not found]; 1-methylimidazole
+7.0–7.4 [Lit]. HFSI: one source gives aqueous pKa 1.28 [UNVERIFIED]; colourless liquid, mp
+17 °C, bp 170 °C, slow hydrolysis to HF, H2SO4 and amidosulfuric acid [Lit, patent and
+review excerpts]. If pKa 1.28 holds, ΔpKa ≈ 6.7, below the ΔpKa > 8–10 range where PILs
+behave as fully ionic on the Walden plot [Lit, via reviews of Angell's work]; ionicity of
+[DMImH][FSI] at 1:1 is then not settled [Inf]. MLMD counts neutral HFSI directly; the
+closest experiment is 15N NMR of base protonation [Lit 31].
+
+**Molecular constraints (where the hypotheses come from)** [Inf]:
+- DMIm: one acceptor (N3), no donor. DMImH+: one donor (N3–H). After a transfer the new
+  DMImH+ points its N–H back at the old partner; the proton moves on only after a rotation
+  or the arrival of another DMIm. This is a relay, not a chain.
+- The 2-CH3 sits next to N3 in donor and acceptor: a steric cost on the head-on
+  N–H+···N dimer that [7] identified as rate-controlling. It also removes the acidic C2–H
+  (no carbene path, no C2–H···anion hydrogen bond).
+- Controls: **MIm** (N-alkyl, no 2-Me) has the same relay topology without the 2-Me
+  hindrance and isolates sterics; **Im** (free N1–H) lets the neutral base donate and
+  allows chains [6, 8, 12] and isolates topology. **2-MeIm** (N–H + 2-Me) would complete a
+  2 × 2 design.
+- Paper 1 already used DMIm and Im (AIMD) and MIm (experiment) with Na+, so the same base
+  set gives a cation × base design across both papers.
+
+---
+
+## 3. State of the art
+
+**Experiments**
+
+| Ref | System | Key result | Relevance |
+|---|---|---|---|
+| [1] Susan, Noda, Mitsushima, Watanabe, Chem. Commun. 2003 | Im:HTFSI, several ratios | off-stoichiometric mixtures melt below salt and pure components; σ rises with Im fraction; fast exchange between ImH+ and Im (PFG-NMR); Grotthuss + vehicular | the experimental template: same design, other base/acid |
+| [2] Noda et al., J. Phys. Chem. B 2003 [UNVERIFIED] | Im:HTFSI | NMR diffusion; DC polarization confirms proton conduction | benchmark protocol |
+| [3] Hoarfrost, Tyagi, Segalman, Reimer, J. Phys. Chem. B 2012 | [Im][TFSI] + excess Im | QENS + PFG-NMR: proton hopping, less frequent at higher T, still significant at 120 °C | NMR/QENS signature of hopping |
+| [4] Stettner, Walter, Balducci, Batteries & Supercaps 2019 | [1,2-DMImH][FSI], [1,2-DMImH][TFSI], MIm analogues | good σ, low η; LiTFSI in [1,2-DMImH][TFSI] best with LFP | the 1:1 end point exists; data to validate MLMD at 1:1 |
+| [5] Menne, Vogl, Balducci, Chem. Commun. 2015 | first FSI PIL (pyrrolidinium) | ESW and Li-ion use | FSI PIL electrochemistry |
+| [22] Fileti et al., J. Energy Storage 2026 (paper 1) | NaFSI with DMIm, MIm, Im, MPy | sp2 N coordination drives DEE formation; η 49.3 cP, σ 1.24 mS/cm at 298 K (DMIm 1:4) | the Na+ reference for this project |
+| [20] Xiong 2023; [21] Pei 2022 | NaFSI/DMIm; Li–N DMIm gel | DMIm DEEs for Na and Li metal | alkali arms |
+| [23] Wang ... Sjödin, ACS AMI 2021 | rocking-chair proton battery, non-stoichiometric PIL | PILs with excess base as proton-battery electrolytes | application |
+| [24] Liao 2022; [26] Nat. Mater. 2025; [27] Adv. Sci. 2025 | PPA; H3PO4 electrolytes; H3PO4 in EMImOTf | proton batteries beyond water; structural vs vehicular split; MoO3 ‖ Cu–Fe PBA | application; PBA link to Objective 3 |
+| [25] Wu et al., Nat. Energy 2019 | PBA proton host | Grotthuss through lattice water | PBA link |
+
+**AIMD**
+
+| Ref | System | Method | Key result |
+|---|---|---|---|
+| [6] Moses & Arntsen, PCCP 2023 | [C2HIm][TFSI] + Im0 | AIMD | proton wires; wire length and D_proton grow with Im0 |
+| [10] Ingenmey, Gehrke, Kirchner, ChemSusChem 2018; [11] Wylie et al. 2023 | MIm + acetic acid (pseudo-protic) | AIMD | mostly neutral species, high σ via Grotthuss-like relay along acid chains |
+| [12] Long, Atsango, Napoli, Markland, Tuckerman, arXiv 2021 | excess proton in liquid imidazole, 384 K | ns AIMD (MTS with DFTB reference) | D(defect) ≈ 8 × D(imidazole): structural diffusion dominates |
+| [13] Atsango, Tuckerman, Markland, arXiv 2021 | imidazole vs 1,2,3-triazole | ns AIMD | D_proton differs by > 10×; chain linearity |
+
+**ML / MLMD**
+
+| Ref | System | Method | Key result |
+|---|---|---|---|
+| [7] Otero-Lema, Goloviznina, Varela, Salanne, Montes-Campos, Serva, Mater. Today Energy 2025 | [HEIM][TFSI] doped with excess base or excess acid | NNFF + polarizable MD + DFT barriers | transfer only with excess base; dimer formation cost > transfer cost |
+| [8] Muñoz et al., PNAS 2026 | imidazole + acetic (and levulinic?) acid "CoHBEs" | ML-accelerated ab initio PIMD + NMR | Grotthuss more likely > 45 mol% azole; imidazole chains; σ decoupled from η |
+| [9] Hansen et al., Adv. Sci. 2026 [UNVERIFIED DOI] | imidazole/levulinic acid DES | AI-driven PIMD | NQEs promote imidazole protonation and chain formation |
+| [14] Lagerweij ... Vlugt, J. Phys. Chem. B 2025 | KOH(aq) | MLFF, ~50,000 transfer events | σ vs T matches experiment; H-bond loss of OH− is rate-limiting |
+| [15] J. Phys. Chem. C 2025 (arXiv 2501.04876) | CsH2PO4 solid acids | MACE foundation + fine-tuning | 1 ps of AIMD fixes RDFs; ns MLMD needed for converged D and Ea; long AIMD gets trends wrong |
+| [16] Montes-Campos ... Varela, Madsen, JCIM 2022 | EAN (protic IL) | NeuralIL | IL NNFF baseline (proton transfer not tested) |
+| [28] Shayestehpour & Zahn, JCTC 2023; [30] Chem. Mater. 2025 (NEP) | DES; imidazole ILs | MLIPs | IL/DES MLIP practice |
+| [17] Cheng 2025; [18] Kim 2025 | LES long-range | latent Ewald | long-range for ionic liquids; σ under field |
+
+---
+
+## 4. Gaps (what was not found)
+
+Search-limited: "not found" means not in 40 web queries, not "does not exist".
+
+- **G1.** No AIMD or MLMD of a 2-substituted imidazolium PIL (DMImH+) with excess base.
+- **G2.** No controlled base series (DMIm, MIm, Im) at fixed acid and protocol. [6], [7], [8]
+  differ in acid, cation, method and temperature.
+- **G3.** No FSI-based protic system with an MLIP (TFSI in [6], [7]; carboxylic acids in
+  [8], [9]).
+- **G4.** No vehicular/structural/cross split of σ from ns MLMD for PIL + base; [14] did it
+  for KOH(aq).
+- **G5.** No study placing H+ beside Li+/Na+/K+ in one solvent matrix with one model.
+- **G6.** No K+/DMIm electrolyte at all (experiment or simulation).
+- **G7.** No experimental phase diagram, σ, η or PFG-NMR for off-stoichiometric
+  HFSI:DMIm (only the 1:1 PIL [4]).
+
+---
+
+## 5. Research questions and hypotheses
+
+Each becomes an experiment doc with a reading rule before its MLMD output is analysed
+(ADR-0017). Thresholds below are placeholders until then.
+
+- **Q1 (core).** In HFSI:DMIm with excess base, how often does DMImH+ → DMIm transfer, and
+  what fraction of σ is structural? **H1:** transfer is dimer-limited, as in [7], and the
+  2-Me group lowers the N–H+···N dimer population, so the structural fraction orders
+  DMIm < MIm < Im at equal x and T. *Falsified if* the productive-transfer frequency per
+  proton in DMIm is not lower than in MIm.
+- **Q2.** Is there a base fraction above which structural transport switches on (cf. > 45
+  mol% azole in [8])? Grid HFSI:base = 1:1, 1:2, 1:4, 1:8. *Falsified if* the structural
+  fraction is flat in x within its error.
+- **Q3 (protonation vs coordination).** For H+, Li+, Na+, K+ in DMIm/FSI at 1:4: N3
+  occupancy, exchange time, ionicity (Einstein–Helfand vs Nernst–Einstein), mixing
+  enthalpy. **H3:** H+ has the longest N3 residence yet the only non-vehicular channel.
+  *Falsified if* the H+ conductivity has no structural part (then H+ is just the most
+  tightly bound cation).
+- **Q4 (NQE).** How much does PIMD change the transfer frequency and D_H in the relay
+  regime? H/D isotope effect on σ as the experimental check. *Falsified if* PIMD and
+  classical-nuclei rates agree within error.
+- **Q5 (applied, later).** Proton activity and electrochemical window of excess-base
+  HFSI:DMIm vs Im analogues; compatibility with a PBA proton host (Objective 3, [25, 26]).
+
+---
+
+## 6. Analyses catalogue
+
+| Quantity | How (definition) | Tool | Compare with |
+|---|---|---|---|
+| RDF, CN, SDF (N–H, N···N, H···O/N of FSI) | as paper 1 (same rmin rule) | TRAVIS, MDAnalysis | paper 1 (Na), AIMD |
+| Proton host and events | each transferable H on its nearest acceptor (N3 of bases, N or O of FSI); event = host change lasting > τ_min (filters rattling) [Inf] | own script (`src/`) | [6, 7, 14] |
+| Productive vs return hops | return probability; waiting-time distributions; rates k(x, T) | own script | [12, 14] |
+| Dimer population and lifetime | N–H+···N pairs (distance + angle cut); free energy of dimer formation | own script | [7] |
+| Reorientation of N3–H | C1(t), C2(t) of the N–H vector; correlation with next transfer | own script | [12, 13] |
+| Free energy of transfer | 2D F(δ, R_NN), δ = d(Na–H) − d(Nb–H); umbrella or metadynamics on the MLIP; barrier at GGA vs hybrid | PLUMED + LAMMPS | Phase-0 clusters |
+| Chains / percolation | H-bond graph; chain-length distribution | NetworkX | [6, 8] |
+| D per species | MSD of DMIm, DMImH+, FSI−, transferable H | MDAnalysis | PFG-NMR (1H N–H, 1H ring, 19F) |
+| PFG-NMR analogue | D_H(all transferable H) vs D(ring CH3 of all bases): ratio > 1 means structural | own script | [1, 3] |
+| σ total | Einstein–Helfand with fixed integer charges per atom (transferable H +1, FSI −1, bases 0): the polarization stays continuous across transfers, so σ is exact for this charge topology [Lit 19 + Inf] | own script | experiment; LES-charge σ |
+| σ split | vehicular (molecular centres) + structural (jumps) + cross; Onsager matrix | own script | [14] |
+| Ionicity, Walden | Haven ratio; Walden vs paper 1 | own script | [22] |
+| Viscosity | Green–Kubo / Einstein, replicas | LAMMPS | [4], paper 1 |
+| Density, excess enthalpy | NPT; H^E(x) | LAMMPS | experiment (Coutinho) |
+| Vibrational spectra | VDOS (as paper 1); IR from dipoles (N–H stretch, shared-proton continuum) [Inf] | TRAVIS; dipole model | FTIR/Raman |
+| Neutral HFSI fraction | H on FSI vs on base at 1:1 | own script | 15N NMR [31] |
+| NQE | TRPMD/PIGLET on the MLIP; H/D | i-PI + MLIP | [8, 9] |
+
+---
+
+## 7. Dataset construction (draft; decisions in §11)
+
+**Principles** (carried over from the group's other MLFF repos): one label level, one CP2K
+version and input for every frame; sampling energies never mixed with labels; train/test
+splits by trajectory, never by frame; print dipoles and charges with every label (the
+ZnCl2 MACE-LES over-structuring was traced to missing dipole data [scout]); stress tensor on.
+
+**Phase 0a — label level (cheap, CP2K).** Gas-phase scans along δ for DMImH+···DMIm,
+MImH+···MIm, ImH+···Im and DMImH+···FSI−, plus Na+/Li+/K+···DMIm binding. Functionals:
+BLYP-D3 (paper-1 sampling level), PBE-D3 (group label level), revPBE-D3, r2SCAN-D3 or -D4,
+a hybrid with ADMM (PBE0-D3 or revPBE0-D3); higher reference TODO(owner): CP2K only
+(RI-MP2/double hybrid) or ORCA for DLPNO-CCSD(T)? Output: barrier and reaction-energy
+error per functional; pick the label level; decide if a hybrid-labelled subset is needed.
+
+**Phase 0b — seeds.** Na → H swap on the paper-1 final boxes (1:1, 1:4, 1:8): put H on N3
+of the DMIm nearest each Na, remove Na. Then GEO_OPT, a short NPT (H+ is smaller than
+Na+; TODO(owner): is the 350 Ry cutoff enough for stress?), and NVT AIMD with the
+paper-1 protocol (BLYP-D3, DZVP-MOLOPT-SR, 350/40 Ry, 300 K, 5 + 30 ps) for a fair
+H+ vs Na+ comparison. Extra runs at 400 K for transfer statistics. 1:2 and the MIm and Im
+series from CMD seeds (DMImH+, MImH+, ImH+ need OPLS/CL&P parameters; templates in
+`data/legacy-inputs/`).
+
+**Phase 1 — first dataset.** Decorrelated AIMD frames (stride ≥ 20–50 fs [Inf]); biased
+frames along δ (umbrella windows); dimers and small clusters on the transfer path; neutral
+HFSI conformers. ~2,000–3,000 labels [Inf].
+
+**Phase 2 — active learning.** Committee of 4 MACE models; MLMD over the composition and
+temperature grid; frames selected in a force-deviation window; label; retrain until the
+deviation on fresh MLMD stays below a threshold fixed beforehand. Then MIm and Im.
+
+**Alkali merge (only if D1 = unified model).** Relabel a decorrelated subsample of the
+legacy NaFSI/DMIm frames at the chosen level, with pseudopotentials matched to the
+functional (the legacy relabel uses PBE with GTH-BLYP pseudopotentials, §9).
+
+**Measured cost of a label** [Local, legacy REFTRAJ, PBE-D3/DZVP, 650/65 Ry, CP2K 2024.1]:
+
+| System (atoms) | Job, node, layout | Mean s/frame | core-h/frame |
+|---|---|---|---|
+| NaFSI:DMIm 1:1 (500) | 2910, n10, 64 MPI × 2 | 203 | 7.2 |
+| NaFSI:DMIm 1:4 (560) | 2919, n09, 64 × 2 | 196 | 7.0 |
+| NaFSI:DMIm 1:8 (520) | 2920, n11 (96 CPUs), 48 × 2 | 151 | 4.0 |
+
+So one batch node gives ~430 labels/day at this level [Inf from the table]; 3,000 labels
+≈ 7 node-days, ~2–3 days of wall time on n09–n11 + n12 [Inf]. A hybrid label costs
+several times more (TODO: measure in Phase 0a).
+
+---
+
+## 8. MLIP training and validation
+
+- **Architecture.** MACE with LES long-range (fully ionic, low-dielectric liquid [17, 18]),
+  fine-tuned from a foundation checkpoint and compared with training from scratch; [15]
+  found fine-tuning on ~1 ps of AIMD enough for RDFs of a solid acid. A distilled DeePMD
+  model (env `deepmd_intel`) for the long Onsager and viscosity runs if MACE is too slow.
+- **Validation, before any production.** Force RMSE per element and separately for
+  transferable H; F(δ) along the transfer vs DFT (Phase-0 level); RDFs and CNs vs AIMD
+  (paper-1 analysis); ns stability; density vs experiment (1:1 from [4], others from
+  Coutinho); σ vs experiment as a test, never as a fitting target.
+- **Production.** 2,000–5,000 atoms; 10–50 ns per state; 4 compositions × 3 temperatures
+  per base; PIMD on a subset. GPU throughput: TODO(owner): MACE-LES ns/day on SDumont and
+  on the RTX PRO 4500.
+
+---
+
+## 9. Legacy assets (neumann, read-only: `~/aveiro/DMim`)
+
+Small inputs copied to `data/legacy-inputs/aveiro-DMim/` with `MANIFEST-aveiro-DMim.sha256`;
+details in `docs/legacy-data.md`.
+
+| Asset | Content | Level | Use here |
+|---|---|---|---|
+| `OLD-simulations/{1:1,1:4,1:8}` | paper-1 AIMD, NaFSI:DMIm, 5 + 30 ps | BLYP-D3, 350/40 Ry | Na reference; seeds (Na → H) |
+| `OLD-simulations/{1:1-no-grimme,pure,vacuo}` | no-D3 test; pure DMIm; gas-phase DMIm and ion pair | BLYP(-D3) | pure-base reference; cluster seeds |
+| `imidazol/`, `pirrol/` | NaFSI:Im 1:4, NaFSI:MPy 1:4, 32.5 ps | BLYP-D3 | Im series reference |
+| `11/`, `14/`, `18/` | 2026 reruns 1:1/1:4/1:8 with forces every step | BLYP-D3 | extra sampling |
+| `REFTRAJ/{11,14,18}` | 10,000 frames each, every 6th step of the 30 ps runs | PBE-D3, 650/65 Ry, **GTH-BLYP pseudopotentials** | alkali arm labels (see D4) |
+| `REFTRAJ/11/benchmark-*` | CP2K MPI × threads benchmarks | — | job layouts |
+| `OLD-simulations/classicas/{npt,nvt}/1:1…1:8, dmim-puro` | GROMACS OPLS-AA; density, viscosity, MSD | CMD | CMD baseline; topology templates |
+
+---
+
+## 10. Experimental plan (Coutinho, Aveiro)
+
+- Make [DMImH][FSI] (HFSI + DMIm, or buy) and mixtures 1:1 → 1:8; the same with MIm and Im.
+  HFSI is corrosive and gives HF on hydrolysis: TODO(owner): can Aveiro handle it, or use
+  HTFSI (commercial solid, breaks anion matching with the alkali series)?
+- DSC phase diagram (is the H+ mixture a eutectic, and how deep?), density, viscosity, σ(T)
+  for Walden, 1H/19F PFG-NMR (D of N–H vs ring vs FSI: the direct Grotthuss test [1, 3]),
+  15N NMR (protonation extent), FTIR/Raman (N–H, FSI modes), optional H/D.
+
+---
+
+## 11. Decisions for the owner (before Phase 0)
+
+- **D1. Scope.** H+ arm only, or one model for H+/Li+/Na+/K+? *Proposal:* H+ first, labels
+  built so they can be merged later (same level, same input).
+- **D2. Acid.** HFSI (anion matches the alkali series) or HTFSI (easier experiment)?
+  *Proposal:* HFSI in simulation; ask Coutinho before deciding the experiment.
+- **D3. Bases.** DMIm only, or DMIm + MIm + Im? *Proposal:* DMIm and Im from the start (Im
+  is the topology control; paper 1 already has NaFSI/Im), MIm third.
+- **D4. Label level and legacy labels.** Chosen by Phase 0a. The legacy REFTRAJ labels mix
+  PBE with GTH-BLYP pseudopotentials: keep them out of the training set, or relabel?
+- **D5. Grid.** Compositions 1:1, 1:2, 1:4, 1:8; T = 300, 350, 400 K?
+- **D6. MLIP.** MACE-LES fine-tuned vs from scratch; DeePMD distillation for long runs?
+- **D7. Reference code for Phase 0a.** CP2K only, or ORCA allowed?
+
+---
+
+## 12. Risks
+
+| Risk | Effect | Mitigation |
+|---|---|---|
+| Transfers too rare in DMIm at 300 K | weak statistics | 350/400 K + Arrhenius; biased sampling for F(δ); a negative result against Im still answers Q1 |
+| GGA underestimates the transfer barrier [Lit 32] | structural fraction too high | Phase-0a benchmark; hybrid subset or Δ-learning; report the sensitivity |
+| Short-range MLIP misses collective σ | wrong σ | LES; σ from fixed-charge polarization; compare with experiment |
+| HFSI handling in the lab | no experimental check | HTFSI fallback; buy [DMImH][FSI] |
+| Competition ([7] group, [8] group) | scooped | the distinct angles (2-Me sterics, base series, FSI, alkali comparison, experiment); preprint early |
+| Few transfer configurations in training | model breaks on the transfer path | δ-biased frames from the start |
+
+---
+
+## 13. Paper plan
+
+1. **P1 (6–9 months):** H+ vs Na+ in DMIm/FSI. Phase-0 benchmark, AIMD seeds with the
+   paper-1 protocol, first MLMD transfer statistics vs x; measured phase diagram and σ
+   from Aveiro if available. J. Phys. Chem. B / Lett. level.
+2. **P2:** the base series DMIm/MIm/Im: sterics vs topology, σ split, PFG-NMR, NQE.
+   Target Chem. Sci. / JACS Au if experiment and MLMD agree on the structural fraction.
+3. **P3:** one model for H+/Li+/Na+/K+ (completes FAPESP Objective 2).
+4. **Methods note:** σ with proton transfer: fixed-charge polarization vs LES charges vs
+   identity reassignment (links to the scout's gap G1).
+
+---
+
+## 14. Inherited from the scout (candidate E) and what changed
+
+- Kept: H+ arm is MLMD-only; Li/Na/K arms are not; alkali transferability paper as a
+  companion; PNAS 2026 [8] as benchmark and competitor.
+- Changed: [7] (2025) and [6] (2023) were missing from the scout; novelty drops; the
+  DMIm-specific angle (no N–H donor, 2-Me sterics) is the new core; the "protic
+  N-heterocycle eutectic" label is only justified off-stoichiometry (as for Im:HTFSI [1]).
+
+---
+
+## References
+
+DOIs only where they appeared in a retrieved page or URL. Add to `docs/references.bib`
+only after a Crossref/arXiv check.
+
+1. Susan, Noda, Mitsushima, Watanabe. Brønsted acid–base ionic liquids and their use as new materials for anhydrous proton conductors. Chem. Commun. 2003, 938. doi:10.1039/B300959A
+2. Noda, Susan, Kudo, Mitsushima, Hayamizu, Watanabe. Brønsted acid–base ionic liquids as proton-conducting nonaqueous electrolytes. J. Phys. Chem. B 2003 [journal/DOI UNVERIFIED]
+3. Hoarfrost, Tyagi, Segalman, Reimer. Proton hopping and long-range transport in the protic ionic liquid [Im][TFSI], probed by PFG-NMR and QENS. J. Phys. Chem. B 2012 [DOI UNVERIFIED]
+4. Stettner, Walter, Balducci. Imidazolium-based protic ionic liquids as electrolytes for lithium-ion batteries. Batteries & Supercaps 2, 55–59 (2019) [DOI UNVERIFIED]
+5. Menne, Vogl, Balducci. The synthesis and electrochemical characterization of bis(fluorosulfonyl)imide-based protic ionic liquids. Chem. Commun. 2015. doi:10.1039/C4CC09665G
+6. Moses, Arntsen. Ab initio molecular dynamics study of proton transport in imidazolium-based ionic liquids with added imidazole. PCCP 25, 2142–2152 (2023). doi:10.1039/d2cp03262g
+7. Otero-Lema, Goloviznina, Varela, Salanne, Montes-Campos, Serva. Modelling proton transfer in [HEIM][TFSI] ionic liquid. Mater. Today Energy 53, 102018 (2025). doi:10.1016/j.mtener.2025.102018
+8. Muñoz et al. Structured electrolytes facilitate Grotthuss-type transport for enhanced proton-coupled electron transfer reactions. PNAS 123, e2530367122 (2026). doi:10.1073/pnas.2530367122
+9. Hansen et al. Nonlinear quantum effects drive Grotthuss proton conduction in structured electrolytes based on deep eutectic solvents. Adv. Sci. (2026) [DOI UNVERIFIED]
+10. Ingenmey, Gehrke, Kirchner. How to harvest Grotthuss diffusion in protic ionic liquid electrolyte systems. ChemSusChem 11, 1900–1910 (2018). doi:10.1002/cssc.201800436
+11. Wylie, Kéri, Udvardy, Hollóczki, Kirchner. On the rich chemistry of pseudo-protic ionic liquid electrolytes. ChemSusChem 2023 [DOI UNVERIFIED]
+12. Long, Atsango, Napoli, Markland, Tuckerman. Elucidating the proton transport pathways in liquid imidazole with first-principles molecular dynamics. arXiv:2110.13357 (2021)
+13. Atsango, Tuckerman, Markland. Characterizing and contrasting structural proton transport mechanisms in azole hydrogen bond networks using AIMD. arXiv:2110.13915 (2021)
+14. Lagerweij, Bougueroua, Habibi, Dey, Gaigeot, Moultos, Vlugt. From Grotthuss transfer to conductivity: machine learning molecular dynamics of aqueous KOH. J. Phys. Chem. B 129, 6093–6099 (2025) [DOI UNVERIFIED]
+15. Modelling complex proton transport phenomena: exploring the limits of fine-tuning and transferability of foundational MLFFs. J. Phys. Chem. C (2025). doi:10.1021/acs.jpcc.5c02064 (arXiv:2501.04876) [authors UNVERIFIED]
+16. Montes-Campos, Carrete, Bichelmaier, Varela, Madsen. A differentiable neural-network force field for ionic liquids. J. Chem. Inf. Model. 62, 88–101 (2022) [DOI UNVERIFIED]
+17. Cheng. Latent Ewald summation for machine learning of long-range interactions. npj Comput. Mater. 11, 80 (2025). doi:10.1038/s41524-025-01577-7
+18. Kim et al. A universal augmentation framework for long-range electrostatics in MLIPs. J. Chem. Theory Comput. (2025). doi:10.1021/acs.jctc.5c01400
+19. Pegolo, Grasselli, Baroni. Oxidation states, Thouless' pumps, and nontrivial ionic transport in nonstoichiometric electrolytes. arXiv:2006.16749 [published version UNVERIFIED]
+20. Xiong, Zhang, Tu, Hu, Wu. Novel deep eutectic electrolyte induced by Na···N interactions for sodium batteries. Ind. Eng. Chem. Res. 62, 51–61 (2023). doi:10.1021/acs.iecr.2c03313
+21. Pei et al. Li–N interaction induced deep eutectic gel polymer electrolyte for high performance lithium-metal batteries. Angew. Chem. Int. Ed. 61 (2022) [DOI UNVERIFIED]
+22. Fileti, Dias, Camilo, Abranches, Coutinho. Cation–aromatic nitrogen interaction as a design principle for sodium deep eutectic electrolytes. J. Energy Storage 180, 124255 (2026). doi:10.1016/j.est.2026.124255
+23. Wang, Emanuelsson, Karlsson, Jannasch, Strømme, Sjödin. Rocking-chair proton batteries with conducting redox polymer active materials and protic ionic liquid electrolytes. ACS Appl. Mater. Interfaces (2021). doi:10.1021/acsami.1c01353
+24. Liao et al. Solvent-free protic liquid enabling batteries operation at an ultra-wide temperature range. Nat. Commun. 13, 6064 (2022). doi:10.1038/s41467-022-33612-2
+25. Wu et al. Diffusion-free Grotthuss topochemistry for high-rate and long-life proton batteries. Nat. Energy (2019). doi:10.1038/s41560-018-0309-7
+26. Quantitative and mechanistic insights into proton dynamics for fast energy storage. Nat. Mater. (2025). doi:10.1038/s41563-025-02366-9 [authors UNVERIFIED]
+27. Ionic liquid-based electrolyte with multiple hydrogen bonding network enabling high-voltage stable proton batteries across wide temperature range. Adv. Sci. (2025). doi:10.1002/advs.202416931 [authors UNVERIFIED]
+28. Shayestehpour, Zahn. Efficient MD of deep eutectic solvents with first-principles accuracy using MLIPs. J. Chem. Theory Comput. 19, 8732 (2023). doi:10.1021/acs.jctc.3c00944
+29. Prado et al. Breakthrough conductivity enhancement in deep eutectic solvents via Grotthuss-type proton transport. Adv. Mater. Interfaces (2024) [DOI UNVERIFIED]
+30. Machine learning-driven neuroevolution potentials for imidazole ionic liquids. Chem. Mater. (2025). doi:10.1021/acs.chemmater.5c02624 [citation UNVERIFIED]
+31. Hasani, Amin, Yarger, Davidowski, Angell. Proton transfer and ionicity: an 15N NMR study of pyridine base protonation. J. Phys. Chem. B (2019) [DOI UNVERIFIED]
+32. Kaila, Hummer. Proton transfer between imidazolium and imidazole through water chains: DFT functionals vs CCSD references [title and citation UNVERIFIED]
+33. Stoimenovski, Izgorodina, MacFarlane. Ionicity and proton transfer in protic ionic liquids. PCCP 2010 [DOI UNVERIFIED]
+34. UMA: a family of universal models for atoms. arXiv:2506.23971; and OMol25-trained potential for electrolyte solvation, J. Phys. Chem. Lett. (2026). doi:10.1021/acs.jpclett.6c01037
+
+## Search protocol (40 queries, 2026-12-10)
+
+```
+imidazole HTFSI Brønsted acid-base ionic liquid proton conduction excess imidazole Grotthuss Noda Watanabe
+Hoarfrost Segalman Reimer proton hopping protic ionic liquid imidazolium TFSI PFG NMR quasi-elastic neutron scattering
+Ingenmey Gehrke Kirchner how to harvest Grotthuss diffusion protic ionic liquid electrolyte ab initio molecular dynamics
+PNAS 2025 structured electrolytes Grotthuss-type transport proton-coupled electron transfer azole acid machine learning path integral
+1,2-dimethylimidazole bis(fluorosulfonyl)imide HFSI protic ionic liquid
+machine learning potential protic ionic liquid proton transfer molecular dynamics 2024 2025
+"Ab initio molecular dynamics study of proton transport in imidazolium-based ionic liquids with added imidazole" PCCP 2023 authors
+"Modelling proton transfer in [HEIM][TFSI]" neural network force field Materials Today Energy 2025 Varela Montes-Campos
+Stettner Walter Balducci 1,2-dimethylimidazolium FSI TFSI protic ionic liquids lithium-ion batteries
+non-aqueous proton battery protic ionic liquid electrolyte imidazole excess base organic electrode 2024 2025
+deep eutectic electrolyte 1,2-dimethylimidazole LiFSI KFSI sodium potassium 2024 2025 Li-N interaction
+nuclear quantum effects proton transfer imidazole path integral machine learning potential Grotthuss
+Muñoz concentrated hydrogen-bonded electrolytes CoHBE imidazole triflic acid proton conduction NMR ML path integral (extended)
+Kirchner ChemSusChem 2018 Grotthuss diffusion protic ionic liquid 1-methylimidazole acetic acid pseudo-protic AIMD
+Sjödin rocking-chair proton battery protic ionic liquid excess base imidazole TFSI conducting redox polymer
+"From Grotthuss Transfer to Conductivity" machine learning molecular dynamics aqueous KOH
+bis(fluorosulfonyl)imide acid HFSI superacid pKa gas phase acidity properties handling hydrolysis
+1,2-dimethylimidazole pKa conjugate acid basicity compared 1-methylimidazole imidazole aqueous
+Hansen "Nonlinear Quantum Effects Drive Grotthuss Proton Conduction" deep eutectic solvents imidazole levulinic acid
+arXiv 2501.04876 modelling complex proton transport fine-tuning foundational machine-learned force fields MACE
+Prussian blue analogue proton battery Grotthuss topochemistry non-aqueous protic electrolyte copper hexacyanoferrate
+imidazole imidazolium proton transfer barrier DFT functional benchmark CCSD(T) GGA underestimates N-H...N
+protic ionic liquid ionicity ΔpKa proton transfer completeness Walden plot Yoshizawa Angell Stoimenovski MacFarlane
+long-range electrostatics MLIP ionic liquid conductivity latent Ewald summation MACE-LES 2025 2026
+Muñoz 2026 PNAS imidazole levulinic acid acetic acid CoHBE ML potential DeePMD MACE path integral (extended)
+imidazole proton conduction AIMD Münch Kreuer structural diffusion chain reorientation MS-EVB Voth
+ionic conductivity reactive MD proton transfer charge assignment Einstein-Helfand Born charges Wannier ML
+protic ionic liquid imidazolium FSI electrochemical stability window hydrogen evolution excess base
+potassium KFSI imidazole deep eutectic electrolyte K-N coordination cation-π 2024 2025
+Noda Susan Kudo Mitsushima Hayamizu Watanabe 2003 J Phys Chem B imidazole HTFSI composition
+"Machine learning-accelerated path integral molecular dynamics simulations of reactive organic electrolytes"
+1-methylimidazole HTFSI excess base proton exchange N-methylimidazolium Grotthuss reorientation
+Coutinho Abranches imidazole acid eutectic phase diagram proton transfer ionicity
+"Machine Learning-Driven Neuroevolution Potentials for Imidazole Ionic Liquids" Chem Mater 2025
+OMol25 UMA MACE-OFF foundation model ionic liquids protic proton transfer benchmark fine-tuning
+Long Tuckerman Markland liquid imidazole excess proton AIMD nanosecond
+"Solvent-free protic liquid enabling batteries operation at an ultra-wide temperature range"
+protic deep eutectic electrolyte proton battery imidazole OR triazole OR azole acid anhydrous 2025 2026 (extended)
+neural network potential protic ionic liquid ethylammonium nitrate proton transfer NeuralIL
+Grotthuss proton transport analysis excess proton identity tracking center of excess charge
+```
+Full-text reads attempted and refused (403, bot check or binary PDF without extractor):
+refs [6], [7], [8], [9]. Re-read them from the owner's machine before P1 is drafted.

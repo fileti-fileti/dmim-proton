@@ -1,16 +1,33 @@
-# CLAUDE.md — lab-template
+# CLAUDE.md — dmim-proton
 
 Instructions for the agent working in this repo. Personal preferences (tone, name, execution
 habits) live in `~/.claude/CLAUDE.md` on each machine, not here. This file holds project
 rules and conventions only. Keep it under ~160 lines; history goes to `docs/journal.md`.
 
 ## Project
-- `lab-template` is the template for MLFF research repos (MACE/DeePMD, CP2K, LAMMPS, GROMACS)
-  across two machines: **neumann** (UNIFESP, own cluster) and **sdumont** (LNCC).
-- Projects are created from it by `docs/new-project.md`; each project replaces this
-  section with its research question and data locations.
-- Experiment parts (`docs/<experiment>.md`, `docs/claims.md`) exist here as skeletons only
-  (ADR-0001).
+- **dmim-proton** (owner, 2026-12-10; GitHub `fileti-fileti/dmim-proton`, private, to be
+  created): the H+ arm of FAPESP Objective 2 (DMIm-FSI series with H+, Li+, Na+, K+).
+  Question: in HFSI:base protic electrolytes with excess base (DMIm; controls MIm and Im),
+  how often does a proton move between bases, and what share of the conductivity is
+  structural (relay/Grotthuss) rather than vehicular? How does H+ compare with Na+ (paper
+  1) in the same DMIm/FSI matrix? Answer: transfer statistics, free energy along the
+  transfer, conductivity split from ns reactive MLMD (CP2K labels -> MACE(-LES) ->
+  LAMMPS), checked against DFT above the label level and against experiment (Aveiro).
+- Plan, literature (40 queries, 2026-12-10) and open decisions D1-D7: `docs/BRAINSTORM.md`.
+  Nothing is decided until the owner answers D1-D7; Phase 0 (label-level benchmark and
+  AIMD seeds) comes first.
+- Legacy, read-only (ADR-0008): neumann `~/aveiro/DMim` (paper-1 AIMD of NaFSI with DMIm,
+  Im, MPy; PBE-D3 REFTRAJ labels; GROMACS OPLS-AA runs). Inventory, levels of theory and
+  measured label cost: `docs/legacy-data.md`; small inputs copied to
+  `data/legacy-inputs/aveiro-DMim/` (sha256 manifest beside it).
+- Background: `docs/background/fapesp-objective2.md`; the PDFs (scout, paper 1, FAPESP
+  proposal) sit in `data/background/`, outside git (the proposal holds the process number).
+- Machines: CP2K labels and AIMD on neumann; training and MLMD on SDumont (not cloned yet).
+- People: Coutinho (experiments, Aveiro). TODO(owner): roles of Davi Fileti and Ponce de
+  Leon (MLFF, per the proposal) in this repo.
+- Unpublished work: private repo; data and results stay on the owner's machines.
+- Started from lab-template `24e4016` (2026-12-10, `docs/new-project.md`); remote
+  `template` = `~/git/lab-template.git` on neumann.
 
 ## Hard rules
 - **Never fabricate** numbers, paths, versions, hyperparameters, job IDs, hashes or
@@ -39,6 +56,10 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
   test data never influence a choice.
 - **Style:** simplest design, surgical changes, a check for every step (then run it). Show
   the diff before editing an existing file.
+- **Idle nodes** (ADR-0101): n09-n12 should never sit idle. The SessionStart hook,
+  `/start-session` and `/end-session` run `scripts/idle_nodes.py`; when it reports idle
+  CPUs, say its alert verbatim ("Eudão, tem máquinas paradas; vamos ocupá-las com algum
+  job?") and propose jobs from Now/Later. Submitting stays ask-first.
 
 ## Workflow
 **Session loop** (one machine per session): `/start-session` (read-only recap,
@@ -104,6 +125,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 | Question | Place |
 |---|---|
 | What is true now? | status block below |
+| What is the plan? Which decisions are open? | `docs/BRAINSTORM.md` |
+| Are n09-n12 busy? | `python3 scripts/idle_nodes.py` |
 | What do we do next? | status block: Now / Later / Waiting on owner |
 | What happened? | `docs/journal.md` |
 | Why is it built this way? | `docs/decisions/` |
@@ -124,18 +147,34 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-11-18 — neumann
-- State: template skeleton on neumann (layout, hook, scripts with tests, machine YAMLs,
-  repo settings, skills, docs, ADRs 0001-0012 and 0017, all accepted). Not set up on SDumont.
+- Updated: 2026-12-10 — neumann
+- State: project created from lab-template `24e4016`, local only (GitHub origin not
+  created). Literature sweep and brainstorm done (`docs/BRAINSTORM.md`); legacy inventory
+  (`docs/legacy-data.md`); legacy inputs and background PDFs copied to `data/`. Idle-node
+  alert in place (ADR-0101). No jobs yet. At setup n09, n10, n11 were idle and n12 had
+  336/448 CPUs idle.
 - Now:
-  - Check the session loop: `/end-session` → new session → `/start-session` (guide step 5).
-- Later:
-  - SDumont: setup F3/F4, first project from the bootstrap kit (ADR-0012), ledger merge check.
-  - lab-template on GitHub, so every machine has a `template` remote (ADR-0012).
-  - Toy job on neumann to exercise `cost_ledger.py add` on a real job (needs the owner's ok).
-  - Bring template changes into `~/sandbox` through its `template` remote (ADR-0002 path).
-  - Env records for the Mac and SDumont (ADR-0007).
-- Waiting on owner: SDumont facts for ADR-0004/0005 (TODO(owner)).
-- Last sync — neumann: 2026-11-18, pushed to origin on top of `24a7f02`
+  - Owner: GitHub repo, deploy key and first push (`docs/new-project.md`, step 2).
+  - Owner: decisions D1-D3 (scope, acid, bases), BRAINSTORM §11.
+  - Phase 0a: experiment doc and CP2K inputs for the N-H+...N cluster scans (DMIm, MIm,
+    Im, FSI) at the functionals of BRAINSTORM §7; jobs after the owner's ok.
+  - Phase 0b: Na -> H swap script on the paper-1 boxes (1:1, 1:4, 1:8) and GEO_OPT inputs.
+- Later (jobs ready to fill idle nodes once approved):
+  - AIMD seeds HFSI:DMIm 1:4 with the paper-1 protocol (BLYP-D3, 300 K, 5 + 30 ps); then
+    1:1, 1:8 and 400 K.
+  - Phase 0a cluster scans (small; n09-n11).
+  - CMD topologies for DMImH+, MImH+, ImH+ and the 1:2 boxes.
+  - Labels at the chosen level, in chains (after Phase 0a and D4).
+  - Carry the idle-node alert to lab-template and to `~/.claude/settings.json` (ADR-0101).
+  - `docs/references.bib` from the BRAINSTORM references after a Crossref check; re-read
+    the full texts of refs 6-9.
+  - SDumont clone and setup (ADR-0012).
+- Waiting on owner:
+  - D1-D7 (BRAINSTORM §11) and approval of the interview summary (journal 2026-12-10).
+  - Does n09 still kill CP2K after ~11-13 h? (job 2919 ran 22 days there in April 2026.)
+  - Benchmarked n12 CP2K layout (`script-epyc`: SBATCH -n 224 -c 2 vs echo "56 ranks").
+  - Aveiro: can HFSI be handled there; is [DMImH][FSI] available?
+  - Phase 0a reference: CP2K only, or ORCA allowed?
+- Last sync — neumann: 2026-12-10, start commit on top of `24e4016` (not pushed: no origin)
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

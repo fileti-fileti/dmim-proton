@@ -13,3 +13,14 @@ One line per term.
 - **Status block**: the part of `CLAUDE.md` between the STATUS markers; current state only.
 - **Teach-back**: the owner explains a research decision in their own words before it is
   adopted. Dropped by ADR-0017.
+- **DMIm, MIm, Im**: 1,2-dimethylimidazole, 1-methylimidazole, imidazole (the bases).
+- **DMImH+**: 1,2-dimethylimidazolium, DMIm protonated at N3; [DMImH][FSI] is the 1:1 PIL.
+- **HFSI / FSI−**: bis(fluorosulfonyl)imide acid / anion.
+- **Excess base**: HFSI:base below 1:1 (e.g. 1:4), so free base can accept a proton.
+- **Grotthuss (structural) transport**: charge moves by proton transfer between molecules, not with a molecule.
+- **Vehicular transport**: the proton moves with its host molecule.
+- **Relay**: proton transfer between two N-alkyl bases followed by reorientation; the only structural path when the neutral base has no N–H.
+- **δ (proton-sharing coordinate)**: d(Na–H) − d(Nb–H) for a proton between two acceptors.
+- **Idle-node alert**: `scripts/idle_nodes.py` message when n09-n12 have idle CPUs (ADR-0101).
+- **PIL**: protic ionic liquid, made by proton transfer from a Brønsted acid to a base.
+- **REFTRAJ**: CP2K run type that recomputes energies and forces on a stored trajectory (legacy PBE-D3 labels).

@@ -9,7 +9,8 @@ disable-model-invocation: true
 Read-only: do not edit any file. Never invent a hash, job ID or number; write `unknown`.
 
 1. Run `python3 scripts/session_facts.py --fetch` from the repo root. Its output is the
-   reality to check against. `--fetch` only updates remote-tracking refs.
+   reality to check against. `--fetch` only updates remote-tracking refs. Then run
+   `python3 scripts/idle_nodes.py` (ADR-0101): idle CPUs on n09-n12.
 2. Read the `CLAUDE.md` status block, the newest entry of `docs/journal.md`, and every
    doc either of them hands off to (experiment docs, claims they name).
 3. Sync (ADR-0012): if the work tree is clean and the clone is only *behind* `origin`,
@@ -21,8 +22,11 @@ Read-only: do not edit any file. Never invent a hash, job ID or number; write `u
    error lines or report numbers from their run dirs, if readable); results whose
    checksums fail; purge rule of this machine.
 5. Answer in Portuguese, at most ~25 lines, under exactly these headings:
-   **Last session** · **Jobs** · **Mismatches** · **Cost** · **Now** · **Later** ·
-   **Waiting on owner** · **Ask first**
+   **Idle nodes** · **Last session** · **Jobs** · **Mismatches** · **Cost** · **Now** ·
+   **Later** · **Waiting on owner** · **Ask first**
+   - Idle nodes: if any, the first line is the script's alert, verbatim ("Eudão, tem
+     máquinas paradas; vamos ocupá-las com algum job?" + nodes), followed by the jobs
+     from Now/Later that could fill them (each still needs the owner's ok).
    - Cost: only the ended-jobs line from the facts (since/count/units); `unknown` if
      unavailable.
    - Now / Later / Waiting on owner: the status block's fields (ADR-0011), plus what the
