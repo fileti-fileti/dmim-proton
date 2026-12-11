@@ -15,6 +15,33 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Key papers [6]-[9] in; reading notes for [6], [7], [13]
+- Goal: register the key-paper PDFs the owner copied and read [6] and [7] before the
+  Phase 0a candidates and stop rule are fixed.
+- Done: title and DOI of [9] found and Crossref-checked (Hansen et al., Adv. Sci. e77781
+  (2026), doi:10.1002/advs.77781, 16 authors incl. Muñoz and Tuckerman); the owner copied
+  [6], [7] + SI, [8] + SI, [9] + SI to `data/background/papers/`. Identity of each main PDF
+  checked from its embedded DOI/title; `SOURCE.txt` extended; `MANIFEST.sha256` regenerated
+  for the 8 complete PDFs (`sha256sum -c` OK). [7] read in full; [6] read up to Section 3.3
+  from a stdlib text extraction (scratch script, not kept). Notes:
+  `docs/background/papers.md` (new). Glossary: dimer-formation barrier, CACF. Ledger:
+  0 rows added, 21 ended jobs outside the project skipped. Commit: this entry.
+- Results: none (no runs). Reading notes in `docs/background/papers.md`: [6] uses CP2K
+  BLYP-D3/TZV2P (supports the paper-1 level); [7] (EIM, an N-alkyl base like DMIm) finds
+  the dimer-formation barrier, not the transfer barrier, limits proton hopping, and sees
+  no proton diffusion at 300 K within 500 ps (jumps only at 448 K); revPBE-D3 appears
+  only in [13], so by the criterion proposed in the previous entry it is not added to
+  Phase 0a.
+- Decisions: none. Proposed, pending the owner: add the H-bond (dimer) energy of
+  [DMIm-H···DMIm]+ per functional to the Phase 0a stop rule, since [7] puts the
+  bottleneck there.
+- Problems: `moses2023-pccp.pdf` ([6]) is truncated (no `startxref`, no `%%EOF`); the
+  Read tool returns it empty and the text stops at p. 2149; kept out of the manifest,
+  owner to re-download. A first stdlib PDF peek hung on `hanssen.pdf` (regex over large
+  decompressed streams) and was stopped (task b201a8o72).
+- Next: owner re-copies [6] and answers the dimer-energy proposal; agent finishes [6],
+  then Phase 0a doc and δ-scan inputs; read [12], [8], [9] (Later).
+
 ## 2026-12-10 — neumann — Key-paper full texts: arXiv [12], [13] in; [6]-[9] requested
 - Goal: session recap; full texts of the key papers (BRAINSTORM refs [6]-[9], [12], [13]),
   for the objectives, the analyses and the paper.

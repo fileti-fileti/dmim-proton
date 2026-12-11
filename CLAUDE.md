@@ -157,15 +157,14 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Updated: 2026-12-10 — neumann
 - State: D1-D3 decided and lean P1 plan approved (journal 2026-12-10); objectivity rule in
   Hard rules. Phase 0b seed run dirs ready, not submitted (`runs/phase0b-seeds/`, commit
-  `900eb6e`, `docs/phase0b-seeds.md`). No project jobs; n09-n12 fully allocated by the
-  owner's zn-proton label jobs (4602-4617). Key-paper PDFs in `data/background/papers/`
-  (outside git): [12], [13] in; [6]-[9] awaited from the owner.
+  `900eb6e`, `docs/phase0b-seeds.md`). No project jobs. Key-paper PDFs in
+  `data/background/papers/` (outside git, manifest OK): [7], [8], [9], [12], [13] complete;
+  [6] truncated. Notes in `docs/background/papers.md` ([6] partial, [7], [13]).
 - Now:
-  - When [6]-[9] arrive: checksums + `SOURCE.txt`; read [6], [7], then [12]; notes in
-    `docs/background/papers.md`.
-  - Phase 0a after the owner's ok on its candidates and stop rule (after [6], [7]): doc +
-    inputs of the δ scan [DMIm-H-DMIm]+, R_NN 2.6/2.8/3.0 A, BLYP-D3 / PBE-D3 / PBE0-D3
-    (ADMM), revPBE-D3 if [6]/[7] support it.
+  - Finish [6] once re-copied (checksum, `SOURCE.txt`, notes).
+  - Phase 0a after the owner's ok on its stop rule: doc + inputs of the δ scan
+    [DMIm-H-DMIm]+, R_NN 2.6/2.8/3.0 A, BLYP-D3 / PBE-D3 / PBE0-D3 (ADMM); dimer
+    H-bond energy per functional if approved.
   - Submit the seeds after the owner's ok (1:1 n10, 1:4 n09, 1:8 n11; `sbatch job.sh`).
 - Later:
   - Phase 1 labels: decorrelated PROD frames of the seeds + ~1,000 legacy Na frames.
@@ -173,20 +172,21 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     Na 1:1/1:4/1:8 at 300 K.
   - Gate for the second base (MIm or Im) after the first DMIm MLMD; criterion fixed first.
   - Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+.
-  - Read [8], [9]; BRAINSTORM tags [Lit] -> [Full] where checked (diff first).
+  - Read [12], [8], [9] (+ SIs); BRAINSTORM tags [Lit] -> [Full] where checked (diff first).
+  - Risk from [7] for the MLMD plan: few or no transfers at 300 K on ns; weigh 350/400 K.
   - `docs/references.bib` after a Crossref check (journal versions of [12], [13] included).
   - SDumont clone and setup (ADR-0012).
 - Waiting on owner:
-  - PDFs + SI of [6]-[9] to `data/background/papers/`; the DOI of [9].
+  - Re-copy `moses2023-pccp.pdf` ([6]; the copy on neumann is truncated).
   - Seeds: ok to submit, and their priority against the zn-proton label chains on n09-n11;
     resubmit on n09 if it kills the job?
-  - Phase 0a stop rule (1 kcal/mol, R_NN 2.6/2.8/3.0 A, BLYP-D3 on a tie): held until
-    [6], [7] are read.
+  - Phase 0a stop rule (1 kcal/mol, R_NN 2.6/2.8/3.0 A, BLYP-D3 on a tie) and the added
+    dimer H-bond energy per functional (proposed after [7]).
   - D4-D7 (BRAINSTORM §11); approval of the interview summary (journal, project start).
   - Paper-1 equilibration: 2.5 ps (legacy step counters) or 5 ps (BRAINSTORM)?
   - Does n09 still kill CP2K after ~11-13 h? (job 2919 ran 22 days there.)
   - n12 layout: 224 MPI x 2 ran in jobs 2829 and 2978 (CP2K headers); the benchmarked one?
   - Aveiro: can HFSI be handled there; is [DMImH][FSI] available?
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `b59baa5`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `2f3c121`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

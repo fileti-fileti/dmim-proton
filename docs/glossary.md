@@ -23,6 +23,8 @@ One line per term.
 - **δ (proton-sharing coordinate)**: d(Na–H) − d(Nb–H) for a proton between two acceptors.
 - **Rattling hop / productive hop**: a proton hop reversed by the next hop of that proton / one that is not (usage of BRAINSTORM ref [13]).
 - **CEC (center of excess charge)**: the protonated molecule that carries the excess proton; its MSD gives the proton diffusion coefficient (ref [13]).
+- **Dimer-formation barrier**: free-energy cost of bringing a protonated donor and a neutral acceptor into an N–H···N contact before any transfer; the bottleneck in ref [7].
+- **CACF (vacant-cage autocorrelation function)**: probability that an acceptor site with no H within a cutoff r0 at t = 0 also has none at time t (intermittent; ref [7]).
 - **PIL**: protic ionic liquid, made by proton transfer from a Brønsted acid to a base.
 - **REFTRAJ**: CP2K run type that recomputes energies and forces on a stored trajectory (legacy PBE-D3 labels).
 - **N3**: the unsubstituted ring N of DMIm/MIm, the proton acceptor (N1 carries the methyl).
