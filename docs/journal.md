@@ -15,6 +15,53 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-11 — neumann — Targeted dataset (ADR-0103), 400 K run 4622, dimer-bias design
+- Goal: session recap; then, at the owner's request, revisit the active-learning plan
+  (the owner reported that active learning on SDumont costs as much as brute-force
+  labelling) and prepare its replacement.
+- Done: `/start-session`: seeds 4618–4620 ended GEO_OPT at the 200-iteration cap (max
+  gradient 7.5e-3, 3.5e-3, 1.6e-3 vs the 4.5e-4 limit; by design) and run EQUIL (at
+  06:38: steps 1186, 902, 1200 of 5000; 15.0, 18.7, 15.3 s/step, mean of the last 200).
+  ADR-0103, `docs/phase1-dataset.md`, `inputs/phase1-400k/` (seed stage inputs at 400 K,
+  forces every 10 steps in PROD), `src/prep_400k_runs.py` + `tests/test_prep_400k_runs.py`
+  (8 tests), BRAINSTORM §7 Phase 1/2 and the ADR index (`d7e476d`). Checks: the start
+  frame is byte-identical to the seed `coords.inc` (the 300 K EQUIL start) for 1:1, 1:4,
+  1:8; the inputs differ from the seeds only in temperature and the forces print (test).
+  Run dir `runs/phase1-400k/hfsi-dmim-1-4` at `d7e476d`; job 4622 submitted 2026-12-11
+  07:54 on n12 (`EPYC_9734`, 224 MPI × 2), running EQUIL. Dimer-bias design added to
+  `docs/phase1-dataset.md`. CP2K 2024.1 input reference (`cp2k.psmp --xml`): restraint
+  form K*(X-TARGET)^2, `TARGET_GROWTH` in internal units, `INTERMOLECULAR` exists. Tests:
+  68 OK (also `/usr/bin/python3` 3.6.8). Ledger: 0 rows added (no project job ended), 29
+  ended jobs outside the project skipped. Commit: `d7e476d` + this entry.
+- Results: none (no ended runs).
+- Decisions (owner's ok, 2026-12-11):
+  - ADR-0103: targeted dataset instead of iterative active learning ("sim, aprovado;
+    prepara o doc e os inputs do 400 K"). Context: Davi's tests found active learning not
+    cheaper than brute force in the group's case (owner-reported, not seen by the agent);
+    relay is rare and dimer-limited ([7]), so the training set needs transfer-path frames
+    for a "no relay" result to be credible.
+  - 400 K branch from the seeds' GEO_OPT geometry, 1:1, 1:4, 1:8; 1:4 first on n12 with
+    224 × 2 ("224×2 no n12"); job 4622 ("sim, submete no n12").
+  - 450 K dropped ("ok sem 450 K"): by [7] no productive transfer is expected in 5 ps
+    without bias; the dimer bias gives the transfer configurations.
+  - Train/test split fixed before any output (agent's choice, in the doc): 400 K PROD
+    steps 1–7,000 training pool, 7,001–8,000 gap, 8,001–10,000 test; biased run 1-4-T is
+    test only.
+  - Dimer bias on R_NN (donor N3···acceptor N3), not on H···N(acceptor), which would force
+    the transfer and bias δ; windows, K = 40 kcal/mol/Å², pull 0.5 ps + hold 2 ps at
+    400 K, δ-test rule, runs 1-4-A, 1-4-B, 1-8-A, 1-4-T ("sim, aprovado"). The toy check
+    waits for the first free node ("espera o primeiro nó livre").
+  - xTB/DFTB stays out (the 2026-12-10 decision stands). Agent's correction: "xTB needs
+    its own validation" overstated the cost for sampling-only use; no change.
+- Problems: the agent first described the bias as H···N(acceptor) and corrected it to
+  R_NN in the design, before the owner approved the design. `/end-session` cannot be
+  started by the agent (reserved for the owner). At 6:36 of job 4622 the first MD step was
+  not out yet (first SCF from an atomic guess); no error lines.
+- Next: watch 4618–4620 and 4622; toy check on the first free node (forces print with a
+  restraint, `TARGET_GROWTH` units); `src/prep_bias_runs.py` (pair selection, inputs) +
+  tests; 1-4-A from the end of the 4622 EQUIL when a node is free; 1:1 and 1:8 at 400 K
+  after the seeds or on n12; Im 1:4 seed; Phase 0a (i) doc.
+
 ## 2026-12-10 — neumann — Full texts read, plan revised (ADR-0102), seeds submitted
 - Goal: read every key paper in full (the owner added [4], re-copied [6] and split the
   [8] SI) and revise the plan where the new information requires it.

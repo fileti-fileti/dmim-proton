@@ -155,26 +155,29 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-10 — neumann
-- State: key papers read in full ([4], [6]-[9], [12], [13], paper 1; notes
-  `docs/background/papers.md`, PDF manifest OK); plan revised (BRAINSTORM, second decision
-  set 2026-12-10; ADR-0102: BLYP-D3 labels). Phase 0b DMIm seeds running: jobs 4618 (1:1,
-  n10), 4619 (1:4, n09), 4620 (1:8, n11), submitted 2026-12-10 from `runs/phase0b-seeds/`
-  (commit `900eb6e`).
+- Updated: 2026-12-11 — neumann
+- State: plan changed by ADR-0103 (targeted dataset, no iterative active learning; design
+  and train/test split in `docs/phase1-dataset.md`). Running: seeds 4618 (1:1, n10), 4619
+  (1:4, n09), 4620 (1:8, n11) in EQUIL (submitted 2026-12-10, `900eb6e`); 400 K DMIm 1:4,
+  job 4622 (n12, 224 MPI x 2, submitted 2026-12-11, `d7e476d`). Dimer-bias design (R_NN)
+  approved; its toy check waits for the first free node.
 - Now:
-  - Watch the seeds 4618-4620 (GEO_OPT -> EQUIL -> PROD); a killed job is resubmitted
-    unchanged after the owner's ok.
-  - Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
-    must exclude N-H nitrogens from N3 (+ test); prep the run dir; submit after the
-    owner's ok (n12, layout pending).
+  - Watch 4618-4620 and 4622; a killed job is resubmitted unchanged after the owner's ok.
+  - Toy check of the R_NN restraint (forces print, `TARGET_GROWTH` units) on the first
+    free node, after the owner's ok to submit.
+  - `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
+    1-4-A from the end of the 4622 EQUIL.
   - Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
-    stress on a few seed frames), criterion fixed first.
+    stress on a few seed frames), criterion fixed first; it decides whether AIMD forces
+    serve as labels.
 - Later:
-  - 400 K AIMD segment of the 1:4 seed after its PROD (length pending).
-  - Phase 1 labels: decorrelated PROD frames of the seeds + ~1,000 legacy Na frames,
-    all at BLYP-D3.
-  - MACE(-LES) + AL on SDumont; MLMD: DMIm H+ 1:1/1:2/1:4/1:8 at 300 K, 1:4 at 350/400 K;
-    Na 1:1/1:4/1:8 at 300 K.
+  - 400 K runs of 1:1 and 1:8 (n10/n11 after the seeds, or n12); then 1-8-A, 1-4-B, 1-4-T.
+  - Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
+    must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
+  - Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
+    `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all at BLYP-D3.
+  - MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
+    at 300 K, 1:4 at 350/400 K; Na 1:1/1:4/1:8 at 300 K.
   - Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
     DMIm MLMD.
   - PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
@@ -183,19 +186,17 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     remaining rows (diff first).
   - `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - SDumont clone and setup (ADR-0012).
-  - Trim `CLAUDE.md` to ~160 lines (200 now; diff first).
+  - Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
   - Seeds: resubmit on n09 if it kills the job? Does n09 still kill CP2K after ~11-13 h?
     (job 2919 ran 22 days there.)
-  - n12 layout for the Im seed: 224 MPI x 2 ran in jobs 2829 and 2978 (CP2K headers); the
-    benchmarked one?
-  - Length of the 400 K segment of the 1:4 seed.
+  - Im seed on n12: same 224 MPI x 2 as job 4622?
   - D5-D7 (BRAINSTORM §11; D7 now only for the optional error bar); approval of the
     interview summary (journal, project start).
   - Aveiro: does Coutinho accept the [4] metathesis route (no free HFSI); residual
     Li+/Cl- limits?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `4d112bc`
+- Last sync — neumann: 2026-12-11, end-of-session commit on top of `d7e476d`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

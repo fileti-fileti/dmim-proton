@@ -9,8 +9,8 @@ still fixed before any of these runs produce output.
 | Source | Systems | Status |
 |---|---|---|
 | 300 K seed PROD (`docs/phase0b-seeds.md`) | HFSI:DMIm 1:1, 1:4, 1:8 | running (4618–4620) |
-| 400 K AIMD (this doc) | 1:1, 1:4, 1:8 | inputs ready; not submitted |
-| AIMD with a bias on DMImH+···DMIm dimer formation | 1:4, 1:8 | design below; inputs not written |
+| 400 K AIMD (this doc) | 1:1, 1:4, 1:8 | 1:4 running (4622); 1:1, 1:8 not submitted |
+| AIMD with a bias on DMImH+···DMIm dimer formation (R_NN) | 1:4, 1:8 | design below; inputs not written |
 | Legacy Na frames relabelled at BLYP-D3 (ADR-0102) | NaFSI:DMIm | Phase 1 label plan |
 | Clusters and conformers (BRAINSTORM §7, Phase 1) | dimers, HFSI | Phase 1 label plan |
 
@@ -22,7 +22,7 @@ are; otherwise their frames are relabelled.
 ## Train/test split (agent's choice, 2026-12-11, fixed before any 400 K or biased output)
 - 400 K, each composition, by PROD step index: steps 1–7,000 (3.5 ps) → training and
   validation pool; 7,001–8,000 (0.5 ps) → unused gap; 8,001–10,000 (last 1 ps) → test.
-- Biased runs: one run, named in the bias design before it is submitted, stays out of
+- Biased runs: run 1-4-T (below), started from the 400 K test block, stays out of
   training.
 - Test frames never enter training or any choice (model, hyperparameters, stride).
 
@@ -46,16 +46,55 @@ are; otherwise their frames are relabelled.
 - **Before labelling:** check every frame for broken FSI or DMIm bonds (S–F, S–N, S–O,
   ring) [Inf: not expected in 7.5 ps at 400 K].
 
-## Dimer bias (design pending)
-- CV: distance from the transferable H of a DMImH+ to the N3 of a neutral DMIm (dimer
-  formation, the bottleneck in [7]); harmonic restraints (CP2K `COLLECTIVE`/`RESTRAINT`);
-  several pairs per box, far apart, each in its own window; 1:4 and 1:8 (1:1 has no neutral
-  DMIm). δ is left free and sampled thermally in the held dimer.
-- Short test first: one held dimer at 400 K, count δ sign changes in ~1 ps; δ windows are
-  added only if the count is below a threshold. TODO(agent): write the threshold, windows,
-  temperature and run length here, with the owner's ok, before the test runs.
-- Check on a toy run that `MOTION/PRINT/FORCES` holds the DFT forces without the restraint
-  force before biased frames are used as labels.
+## Dimer bias (design: agent, 2026-12-11; owner's ok 2026-12-11, "sim, aprovado")
+- **CV:** R_NN = distance between the donor N3 (of a DMImH+) and the acceptor N3 (of a
+  neutral DMIm), one CP2K `COLVAR` `DISTANCE` per pair, harmonic `RESTRAINT` in
+  `MOTION/CONSTRAINT/COLLECTIVE`. R_NN describes dimer formation (the bottleneck in [7])
+  and is symmetric in donor and acceptor, so it leaves the proton free; a restraint on
+  H···N(acceptor) was considered and dropped, since holding it short forces the transfer
+  (it biases δ).
+- **δ** = d(N_d–H*) − d(N_a–H*) (H*: the H on the donor at the start; δ < 0 on the
+  donor, δ > 0 on the acceptor). Not biased; computed from positions at analysis.
+- **Temperature and protocol:** 400 K, NVT, the 400 K PROD thermostat (Nosé 100 fs),
+  0.5 fs, seed FORCE_EVAL plus the `COLVAR` blocks only. Each run: pull 1,000 steps
+  (0.5 ps; the target moves linearly from the starting R_NN to the window with
+  `TARGET_GROWTH`, then `TARGET_LIMIT` holds it) + hold 4,000 steps (2 ps). Positions every
+  step, forces every 10 steps, as the 400 K PROD. Pull frames are kept (they sample the
+  approach path).
+- **Spring:** K = 40 kcal/mol/Å² for every window; CP2K 2024.1 restraint form
+  K(x − x0)² (input reference, `cp2k.psmp --xml`, 2026-12-11), so the width of R_NN is
+  ≈ 0.10 Å at 400 K [Inf: harmonic estimate].
+- **Pairs:** in the start frame, donor = N3 carrying an H within 1.2 Å; acceptor = N3 of a
+  neutral DMIm; each atom in one pair only; N atoms of different pairs ≥ 7 Å apart
+  (minimum image); windows filled shortest first with the pair whose R_NN is closest to the
+  target, preferring pairs with the N_d–H* bond within 60° of the N_d→N_a direction. Up
+  to 4 pairs per run; windows left over go to an extra run of the same box.
+- **Runs** (R_NN targets in Å):
+
+  | Run | Box | Start frame (400 K run of the same box) | Windows | Use |
+  |---|---|---|---|---|
+  | 1-4-A | 1:4 | end of EQUIL (positions and velocities) | 2.6, 2.8, 3.1, 3.8 | training; δ test |
+  | 1-4-B | 1:4 | PROD step 3,500 (velocities redrawn at 400 K) | 2.7, 2.9, 3.4, 4.4 | training |
+  | 1-8-A | 1:8 | end of EQUIL (positions and velocities) | 2.6, 2.8, 3.1, 3.8 | training |
+  | 1-4-T | 1:4 | PROD step 10,000 (test block) | 2.65, 2.85, 3.2, 4.0 | test only |
+
+  1-4-T is the held-out biased run of the split above; it starts inside the 400 K test
+  block and never enters training or any choice. Its use: δ histograms per window,
+  AIMD vs MLMD under the same restraints (reading rule in the MLIP validation doc, before
+  the comparison).
+- **δ test** (rule fixed before 1-4-A runs): pool the hold frames of 1-4-A with R_NN
+  target ≤ 2.8 Å (forces every 5 fs). If every 0.1 Å bin of δ in [−0.5, +0.5] Å holds
+  ≥ 10 frames, no δ windows are added. Otherwise one extra 1:4 run: 4 pairs held at R_NN
+  2.7 Å and δ restrained at −0.3, −0.1, +0.1, +0.3 Å, same protocol.
+- **Toy check before any biased run** (ask first; neutral cluster [DMImH][FSI] + DMIm,
+  40 atoms, in a ~15 Å box, seed FORCE_EVAL unchanged; ~20 MD steps with the restraint
+  + one `ENERGY_FORCE` on the step-0 geometry): (1) whether `MOTION/PRINT/FORCES`
+  includes the restraint force (if so, it is subtracted analytically on N_d and N_a);
+  (2) the units of `TARGET_GROWTH` (declared `internal_cp2k`). Answered from the input
+  reference: form K(x − x0)², `INTERMOLECULAR` exists. Waits for the first free node
+  (owner, 2026-12-11).
+- **Expected cost** [Inf]: 4 runs × 5,000 steps; n12 with 224 × 2 at ~4.5–5 s/step →
+  ~6–7 h per run, ~26 h in all; old nodes at the seed rates → ~21–26 h per run.
 
 ## Not planned
 - Iterative active learning (ADR-0103).
@@ -80,4 +119,5 @@ are; otherwise their frames are relabelled.
    unchanged.
 
 ## Results
-- none yet.
+- Jobs: 4622 (1:4 at 400 K; n12, `EPYC_9734`, 224 MPI × 2; submitted 2026-12-11 07:54;
+  run dir at `d7e476d`). No output analysed yet.
