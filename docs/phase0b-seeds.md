@@ -27,8 +27,9 @@ experiment doc and pending claim.
 - **Stages** (300 K, 0.5 fs): GEO_OPT (LBFGS, at most 200 iterations) → EQUIL 5,000 steps
   (2.5 ps, massive Nosé 10 fs, as the legacy `EQUIL.inp`) → PROD 10,000 steps (5 ps, Nosé
   100 fs, as the legacy `PRODUCTION.inp`). The legacy step counters show ~5,000
-  equilibration + 60,000 production steps (2.5 + 30 ps); BRAINSTORM §7 says 5 + 30 ps.
-  TODO(owner): which one does paper 1 report?
+  equilibration + 60,000 production steps (2.5 + 30 ps); paper 1 states 5 + 30 ps
+  (Section 2.4, Table 1). Kept at 2.5 ps (owner's ok, 2026-12-10): neither length erases
+  the slow memory of the Na arrangement, and EQUIL frames are not used.
 - **Nodes and layout** (the owner's legacy REFTRAJ jobs, `docs/legacy-data.md`): 1:1 on n10
   and 1:4 on n09 with 64 MPI × 2; 1:8 on n11 with 48 MPI × 2.
 - **Expected cost** [Inf]: 15,000 MD steps at the legacy old-node AIMD rate (24–31 s/step,
@@ -50,4 +51,8 @@ experiment doc and pending claim.
 2. Owner's ok, then in each run dir: `sbatch job.sh`.
 
 ## Results
-- Jobs: TODO (after submission). Frames for labelling: from PROD, stride fixed in Phase 1.
+- Jobs (submitted 2026-12-10 23:35, commit of the run dirs `900eb6e`): 4618 (1:1, n10),
+  4619 (1:4, n09), 4620 (1:8, n11). Frames for labelling: from PROD, stride fixed in
+  Phase 1.
+- Planned (owner's ok, 2026-12-10): HFSI:Im 1:4 seed (swap fix first) and a 400 K
+  segment of the 1:4 seed after its PROD (length TODO(owner)); BRAINSTORM §7.

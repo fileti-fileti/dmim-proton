@@ -24,6 +24,7 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0017](0017-lighter-decision-process.md) | Lighter decision process: the owner's ok replaces the teach-back | Accepted |
 | [0018](0018-idle-node-alert.md) | Idle-node alert: n09-n12 should never sit idle | Accepted |
 | [0101](0101-idle-node-alert.md) | Idle-node alert: n09-n12 should never sit idle (project) | Superseded by 0018 |
+| [0102](0102-label-level-blyp-d3.md) | Label level: BLYP-D3 | Accepted |
 
 ## Template
 

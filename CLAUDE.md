@@ -13,9 +13,10 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
   1) in the same DMIm/FSI matrix? Answer: transfer statistics, free energy along the
   transfer, conductivity split from ns reactive MLMD (CP2K labels -> MACE(-LES) ->
   LAMMPS), checked against DFT above the label level and against experiment (Aveiro).
-- Plan, literature (40 queries, 2026-12-10) and open decisions D1-D7: `docs/BRAINSTORM.md`.
-  D1-D3 decided 2026-12-10 (journal; lean P1 plan); D4-D7 open. Phase 0 (one label-level
-  scan and AIMD seeds) comes first.
+- Plan, literature (40 queries + full texts of the key papers, 2026-12-10; notes
+  `docs/background/papers.md`) and decisions D1-D7: `docs/BRAINSTORM.md`. D1-D4 decided
+  2026-12-10 (journal; D4 = BLYP-D3 labels, ADR-0102); D5-D7 open. Phase 0: AIMD seeds
+  (DMIm running, Im next) and a label-settings test.
 - Legacy, read-only (ADR-0008): neumann `~/aveiro/DMim` (paper-1 AIMD of NaFSI with DMIm,
   Im, MPy; PBE-D3 REFTRAJ labels; GROMACS OPLS-AA runs). Inventory, levels of theory and
   measured label cost: `docs/legacy-data.md`; small inputs copied to
@@ -155,38 +156,45 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-10 — neumann
-- State: D1-D3 decided and lean P1 plan approved (journal 2026-12-10); objectivity rule in
-  Hard rules. Phase 0b seed run dirs ready, not submitted (`runs/phase0b-seeds/`, commit
-  `900eb6e`, `docs/phase0b-seeds.md`). No project jobs. Key-paper PDFs in
-  `data/background/papers/` (outside git, manifest OK): [7], [8], [9], [12], [13] complete;
-  [6] truncated. Notes in `docs/background/papers.md` ([6] partial, [7], [13]).
+- State: key papers read in full ([4], [6]-[9], [12], [13], paper 1; notes
+  `docs/background/papers.md`, PDF manifest OK); plan revised (BRAINSTORM, second decision
+  set 2026-12-10; ADR-0102: BLYP-D3 labels). Phase 0b DMIm seeds running: jobs 4618 (1:1,
+  n10), 4619 (1:4, n09), 4620 (1:8, n11), submitted 2026-12-10 from `runs/phase0b-seeds/`
+  (commit `900eb6e`).
 - Now:
-  - Finish [6] once re-copied (checksum, `SOURCE.txt`, notes).
-  - Phase 0a after the owner's ok on its stop rule: doc + inputs of the δ scan
-    [DMIm-H-DMIm]+, R_NN 2.6/2.8/3.0 A, BLYP-D3 / PBE-D3 / PBE0-D3 (ADMM); dimer
-    H-bond energy per functional if approved.
-  - Submit the seeds after the owner's ok (1:1 n10, 1:4 n09, 1:8 n11; `sbatch job.sh`).
+  - Watch the seeds 4618-4620 (GEO_OPT -> EQUIL -> PROD); a killed job is resubmitted
+    unchanged after the owner's ok.
+  - Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
+    must exclude N-H nitrogens from N3 (+ test); prep the run dir; submit after the
+    owner's ok (n12, layout pending).
+  - Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
+    stress on a few seed frames), criterion fixed first.
 - Later:
-  - Phase 1 labels: decorrelated PROD frames of the seeds + ~1,000 legacy Na frames.
+  - 400 K AIMD segment of the 1:4 seed after its PROD (length pending).
+  - Phase 1 labels: decorrelated PROD frames of the seeds + ~1,000 legacy Na frames,
+    all at BLYP-D3.
   - MACE(-LES) + AL on SDumont; MLMD: DMIm H+ 1:1/1:2/1:4/1:8 at 300 K, 1:4 at 350/400 K;
     Na 1:1/1:4/1:8 at 300 K.
-  - Gate for the second base (MIm or Im) after the first DMIm MLMD; criterion fixed first.
-  - Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+.
-  - Read [12], [8], [9] (+ SIs); BRAINSTORM tags [Lit] -> [Full] where checked (diff first).
-  - Risk from [7] for the MLMD plan: few or no transfers at 300 K on ns; weigh 350/400 K.
-  - `docs/references.bib` after a Crossref check (journal versions of [12], [13] included).
+  - Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
+    DMIm MLMD.
+  - PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
+  - Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+ (structure).
+  - [8] SI part 2 when a reader can take it; BRAINSTORM tags [Lit] -> [Full] in the
+    remaining rows (diff first).
+  - `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - SDumont clone and setup (ADR-0012).
 - Waiting on owner:
-  - Re-copy `moses2023-pccp.pdf` ([6]; the copy on neumann is truncated).
-  - Seeds: ok to submit, and their priority against the zn-proton label chains on n09-n11;
-    resubmit on n09 if it kills the job?
-  - Phase 0a stop rule (1 kcal/mol, R_NN 2.6/2.8/3.0 A, BLYP-D3 on a tie) and the added
-    dimer H-bond energy per functional (proposed after [7]).
-  - D4-D7 (BRAINSTORM §11); approval of the interview summary (journal, project start).
-  - Paper-1 equilibration: 2.5 ps (legacy step counters) or 5 ps (BRAINSTORM)?
-  - Does n09 still kill CP2K after ~11-13 h? (job 2919 ran 22 days there.)
-  - n12 layout: 224 MPI x 2 ran in jobs 2829 and 2978 (CP2K headers); the benchmarked one?
-  - Aveiro: can HFSI be handled there; is [DMImH][FSI] available?
+  - Seeds: resubmit on n09 if it kills the job? Does n09 still kill CP2K after ~11-13 h?
+    (job 2919 ran 22 days there.)
+  - n12 layout for the Im seed: 224 MPI x 2 ran in jobs 2829 and 2978 (CP2K headers); the
+    benchmarked one?
+  - Length of the 400 K segment of the 1:4 seed.
+  - D5-D7 (BRAINSTORM §11; D7 now only for the optional error bar); approval of the
+    interview summary (journal, project start).
+  - Aveiro: does Coutinho accept the [4] metathesis route (no free HFSI); residual
+    Li+/Cl- limits?
+  - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
+    re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-10, end-of-session commit on top of `2f3c121`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->
