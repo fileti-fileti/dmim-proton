@@ -15,6 +15,33 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Key-paper full texts: arXiv [12], [13] in; [6]-[9] requested
+- Goal: session recap; full texts of the key papers (BRAINSTORM refs [6]-[9], [12], [13]),
+  for the objectives, the analyses and the paper.
+- Done: `/start-session`: n09-n12 fully allocated by the owner's zn-proton label jobs
+  (`umbrella-v1`, jobs 4602-4617, submitted 2026-12-10 20:19, singleton chains per node,
+  7-day limit); the seeds were not submitted. `data/background/papers/` created (outside
+  git, copyright); arXiv:2110.13357v1 ([12]) and arXiv:2110.13915v1 ([13]) downloaded,
+  with `SOURCE.txt` (URL, version, published reference from the arXiv API) and
+  `MANIFEST.sha256` (`sha256sum -c` OK). [13] read in full (main text + SI); [12] not
+  opened yet. Glossary: rattling/productive hop, CEC. Ledger: first `add` (`--since
+  2026-12-10`), 0 rows added, 16 ended jobs outside the project skipped. Commit: this entry.
+- Results: none (no runs). Reading of [13] [Full], to carry into `docs/background/papers.md`:
+  CP2K revPBE-D3/TZV2P/400 Ry with multiple time-stepping (DFTB3 reference, i-PI), 64
+  molecules + 1 excess proton, ~1 ns per system; δ = r(Na–H*) − r(N*–H*); most hops are
+  rattling, so raw hop counts overstate transport; proton MSD split into vehicular and
+  structural parts (SI Table S2); protonation population correlation functions (Chandra
+  et al.) with triexponential fits.
+- Decisions: none. Proposed, pending the owner: hold the Phase 0a stop rule until [6] and
+  [7] are read; revPBE-D3 as a fourth δ-scan candidate if [6]/[7] also use it.
+- Problems: PDF page rendering fails on neumann (`pdftoppm is not installed`); reading a
+  whole PDF works and was used for [13]. The status block's "n09-n12 idle" was stale at
+  session start (zn-proton labels submitted after the previous end of session).
+- Next: owner copies [6]-[9] + SI to `data/background/papers/` (scp command given, DOI of
+  [9]); agent: checksums and `SOURCE.txt`, read [6] and [7], notes in
+  `docs/background/papers.md`; then Phase 0a candidates and stop rule with the owner;
+  seeds after the owner sets their priority against the zn-proton label chains.
+
 ## 2026-12-10 — neumann — Lean P1 plan, objectivity rule, Phase 0b seeds
 - Goal: size the project realistically (systems, sampling, labels, compute) and prepare
   the first jobs.

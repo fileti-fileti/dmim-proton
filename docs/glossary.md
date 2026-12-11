@@ -21,6 +21,8 @@ One line per term.
 - **Vehicular transport**: the proton moves with its host molecule.
 - **Relay**: proton transfer between two N-alkyl bases followed by reorientation; the only structural path when the neutral base has no N–H.
 - **δ (proton-sharing coordinate)**: d(Na–H) − d(Nb–H) for a proton between two acceptors.
+- **Rattling hop / productive hop**: a proton hop reversed by the next hop of that proton / one that is not (usage of BRAINSTORM ref [13]).
+- **CEC (center of excess charge)**: the protonated molecule that carries the excess proton; its MSD gives the proton diffusion coefficient (ref [13]).
 - **PIL**: protic ionic liquid, made by proton transfer from a Brønsted acid to a base.
 - **REFTRAJ**: CP2K run type that recomputes energies and forces on a stored trajectory (legacy PBE-D3 labels).
 - **N3**: the unsubstituted ring N of DMIm/MIm, the proton acceptor (N1 carries the methyl).
