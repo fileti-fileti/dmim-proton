@@ -30,5 +30,10 @@ One line per term.
 - **N3**: the unsubstituted ring N of DMIm/MIm, the proton acceptor (N1 carries the methyl).
 - **Seed (Phase 0b)**: an HFSI:DMIm box made by the Na → H swap of a paper-1 frame, relaxed and run briefly with the paper-1 AIMD protocol (`docs/phase0b-seeds.md`).
 - **Generation 0**: the first training frames, taken before any MLIP exists (from the seeds); later frames come from active learning.
-- **Gate (second base)**: the point after the first DMIm MLMD where MIm or Im is chosen by a criterion fixed beforehand.
+- **Gate (second base)**: the point after the first DMIm MLMD where MIm or Im is chosen by a criterion fixed beforehand (BRAINSTORM §7).
 - **Idle-node alert**: message from `scripts/idle_nodes.py` or the user-level SessionStart hook when n09-n12 have idle CPUs (ADR-0018).
+- **Protonation population function C(t)**: probability that a molecule protonated at t = 0 is protonated at t (intermittent); fitted with three exponentials: τ1 rattling, τ2 local exchange, τ3 long-time rearrangement (refs [6], [12], [13]).
+- **NQE, PIMD, RPMD, TRPMD**: nuclear quantum effects; path-integral MD (statics); ring-polymer MD and its thermostatted variant (approximate quantum dynamics).
+- **Yeh–Hummer correction**: finite-size correction of a diffusion coefficient from the box length and the viscosity.
+- **Label settings**: basis set, cutoff and SCF settings of the CP2K label input at the fixed label level (ADR-0102; Phase 0a).
+- **Metathesis route**: [DMImH]Cl + LiFSI in water → [DMImH][FSI] + LiCl; makes the PIL without free HFSI (ref [4]).

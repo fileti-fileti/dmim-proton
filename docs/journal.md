@@ -15,6 +15,51 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Full texts read, plan revised (ADR-0102), seeds submitted
+- Goal: read every key paper in full (the owner added [4], re-copied [6] and split the
+  [8] SI) and revise the plan where the new information requires it.
+- Done: read in full [4], [6], [8] (main text, SI pp. 1–13 and 27–47), [9] + SI,
+  [12] + SI, [13] + SI, paper 1 [22]; re-read the [7] main text. Notes and a 7-point
+  synthesis in `docs/background/papers.md`. `SOURCE.txt` updated and `MANIFEST.sha256`
+  regenerated for 14 PDFs (`sha256sum -c` OK; outside git). BRAINSTORM revised (§1–§13,
+  references), ADR-0102 added, `docs/phase0b-seeds.md` and the status block updated
+  (`4d112bc`). Seeds submitted from `runs/phase0b-seeds/` (run dirs at `900eb6e`, input
+  checksums verified, clean tree): jobs 4618 (1:1, n10), 4619 (1:4, n09), 4620 (1:8, n11),
+  all running GEO_OPT. Tests: 60 OK. Ledger: 0 rows added (no project job ended), 178
+  ended jobs outside the project skipped. Commit: `4d112bc` + this entry.
+- Results: none (no ended runs). Literature findings that changed the plan, with sources
+  in `docs/background/papers.md`: relay between N-alkyl bases is rare ([6], [7], [8],
+  [13]); BLYP-D3 labels pass a published transport test where B3LYP fails ([8] SI
+  Fig. S28); the δ barrier does not discriminate transport ([13]); NQE lower the
+  N–H+···N barrier by ~1–1.5 kcal/mol ([8], [9], [12]); [DMImH][FSI] can be made without
+  free HFSI ([4]); pKa(DMImH+) 8.21 ([8] SI Table S1).
+- Decisions (owner's ok, 2026-12-10: "sim, submeter os seeds"; "sim, mostre os diffs";
+  "aplica, commita, pusha e fecha a sessao"):
+  - ADR-0102: labels at BLYP-D3 (GTH-BLYP); legacy REFTRAJ labels stay out; Na frames
+    relabelled at BLYP-D3. Phase 0a becomes a label-settings convergence test (basis,
+    cutoff; forces and stress) plus an optional BLYP-D3 error bar (D7); the old stop rule
+    is dropped.
+  - HFSI:Im 1:4 seed now (Na → H swap of the paper-1 NaFSI:Im box) as positive control;
+    gate criterion fixed before any MLMD (BRAINSTORM §7): Im enters the P1 MLMD if the
+    structural part of the proton MSD in DMIm 1:4 at 300 K has a 95 % interval over
+    replicas that includes zero, otherwise MIm is the second base.
+  - One PIMD/TRPMD check at one DMIm 1:4 state point in P1 (Q4); a 400 K AIMD segment of
+    the 1:4 seed after its PROD (length pending).
+  - Seeds keep EQUIL 2.5 ps: paper 1 states 5 + 30 ps (Section 2.4, Table 1), the legacy
+    step counters 2.5 ps; neither erases the slow memory of the Na arrangement.
+  - Experiment: propose the [4] metathesis route to Coutinho (no free HFSI).
+- Problems: the PDF reader drops earlier documents when a request fills up; the first
+  reads of [6], [4], [8] were lost before notes were taken and were read again (notes are
+  now written after each PDF). `munoz2026-pnas-si_Parte2.pdf` (12 MB) did not fit twice and
+  is unread. No poppler or Python PDF library on neumann (no page rendering). Mismatches
+  found: paper-1 equilibration (5 ps in the text, 2.5 ps in the files) and the Im box
+  (17.32 Å in Table 1, 17.21 Å in `docs/legacy-data.md`). `src/swap_na_h.py` recognises N3
+  by its C neighbours only and would take the N1–H of Im for N3. `CLAUDE.md` is 200 lines
+  (target ~160).
+- Next: watch 4618–4620; Im 1:4 seed (copy the paper-1 Im final frame with a manifest, fix
+  the swap with a test, prep, owner's ok for n12); Phase 0a (i) doc and inputs with the
+  criterion fixed first; trim `CLAUDE.md`.
+
 ## 2026-12-10 — neumann — Key papers [6]-[9] in; reading notes for [6], [7], [13]
 - Goal: register the key-paper PDFs the owner copied and read [6] and [7] before the
   Phase 0a candidates and stop rule are fixed.

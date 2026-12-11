@@ -183,6 +183,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     remaining rows (diff first).
   - `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - SDumont clone and setup (ADR-0012).
+  - Trim `CLAUDE.md` to ~160 lines (200 now; diff first).
 - Waiting on owner:
   - Seeds: resubmit on n09 if it kills the job? Does n09 still kill CP2K after ~11-13 h?
     (job 2919 ran 22 days there.)
@@ -195,6 +196,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     Li+/Cl- limits?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `2f3c121`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `4d112bc`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->
