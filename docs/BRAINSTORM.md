@@ -244,14 +244,16 @@ as [13] SI Table S2) has a 95 % interval over independent replicas that includes
 otherwise MIm becomes the second base. Replicas and the interval method are fixed in the
 experiment doc.
 
-**Phase 1 — first dataset.** Decorrelated AIMD frames (stride ≥ 20–50 fs [Inf]); biased
-frames along δ (umbrella windows); dimers and small clusters on the transfer path; neutral
-HFSI conformers. ~2,000–3,000 labels [Inf] (1,000 in [7], 2,278 in [8], ~2,100 in [9],
+**Phase 1 — first dataset.** Decorrelated AIMD frames (stride ≥ 20–50 fs [Inf]) at 300
+and 400 K; frames biased on DMImH+···DMIm dimer formation (δ windows only if the δ test
+asks, ADR-0103); dimers and small clusters on the transfer path; neutral HFSI
+conformers. ~2,000–3,000 labels [Inf] (1,000 in [7], 2,278 in [8], ~2,100 in [9],
 a third of them gas-phase monomers and dimers).
 
-**Phase 2 — active learning.** Committee of 4 MACE models; MLMD over the composition and
-temperature grid; frames selected in a force-deviation window; label; retrain until the
-deviation on fresh MLMD stays below a threshold fixed beforehand. Then MIm and Im.
+**Phase 2 — active learning.** Replaced 2026-12-11 by ADR-0103: no iterative active
+learning; the Phase 1 set adds 400 K AIMD (1:1, 1:4, 1:8) and AIMD biased on DMImH+···DMIm
+dimer formation (1:4, 1:8); after training, labels are added only where a P1 validation
+fails, at most two corrections (`docs/phase1-dataset.md`). Then MIm and Im.
 
 **Alkali merge (only if D1 = unified model).** Relabel a decorrelated subsample of the
 legacy NaFSI/DMIm frames at BLYP-D3 (ADR-0102), which matches their GTH-BLYP
