@@ -163,19 +163,20 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   approved; its toy check waits for the first free node.
 - Now:
   - Watch 4618-4620 and 4622; a killed job is resubmitted unchanged after the owner's ok.
-  - Toy check of the R_NN restraint (forces print, `TARGET_GROWTH` units) on the first
-    free node, after the owner's ok to submit.
+  - Toy check of the R_NN restraint (`TARGET_GROWTH` units) on the first free node,
+    after the owner's ok to submit.
   - `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
     1-4-A from the end of the 4622 EQUIL.
   - Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
-    stress on a few seed frames), criterion fixed first; it decides whether AIMD forces
-    serve as labels.
+    stress on a few seed frames), criterion fixed first; it fixes the single-point label
+    input (forces, stress, dipole, charges; ADR-0104) and its cost per frame.
 - Later:
   - 400 K runs of 1:1 and 1:8 (n10/n11 after the seeds, or n12); then 1-8-A, 1-4-B, 1-4-T.
   - Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
     must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
   - Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
-    `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all at BLYP-D3.
+    `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at BLYP-D3
+    (ADR-0104).
   - MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
     at 300 K, 1:4 at 350/400 K; Na 1:1/1:4/1:8 at 300 K.
   - Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first

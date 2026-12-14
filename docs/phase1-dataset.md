@@ -8,16 +8,17 @@ still fixed before any of these runs produce output.
 ## Sources
 | Source | Systems | Status |
 |---|---|---|
-| 300 K seed PROD (`docs/phase0b-seeds.md`) | HFSI:DMIm 1:1, 1:4, 1:8 | running (4618–4620) |
-| 400 K AIMD (this doc) | 1:1, 1:4, 1:8 | 1:4 running (4622); 1:1, 1:8 not submitted |
+| 300 K seed PROD (`docs/phase0b-seeds.md`) | HFSI:DMIm 1:1, 1:4, 1:8 | done (4618–4620) |
+| 400 K AIMD (this doc) | 1:1, 1:4, 1:8 | 1:4 done (4622); 1:1, 1:8 not submitted |
 | AIMD with a bias on DMImH+···DMIm dimer formation (R_NN) | 1:4, 1:8 | design below; inputs not written |
 | Legacy Na frames relabelled at BLYP-D3 (ADR-0102) | NaFSI:DMIm | Phase 1 label plan |
 | Clusters and conformers (BRAINSTORM §7, Phase 1) | dimers, HFSI | Phase 1 label plan |
 
 All AIMD at the seed FORCE_EVAL (`inputs/phase0b-seeds/force_eval.inc`: CP2K 2024.1,
-BLYP-D3, DZVP-MOLOPT-SR-GTH, GTH-BLYP, 350/40 Ry, EPS_SCF 1e-6). If Phase 0a (i) accepts
-these settings as the label settings, AIMD frames with printed forces are labels as they
-are; otherwise their frames are relabelled.
+BLYP-D3, DZVP-MOLOPT-SR-GTH, GTH-BLYP, 350/40 Ry, EPS_SCF 1e-6). AIMD supplies
+geometries only: every label is a single point at the label input fixed by Phase 0a (i),
+with energy, forces, stress, dipole and charges; forces printed during AIMD are never
+labels (ADR-0104).
 
 ## Train/test split (agent's choice, 2026-12-11, fixed before any 400 K or biased output)
 - 400 K, each composition, by PROD step index: steps 1–7,000 (3.5 ps) → training and
@@ -87,10 +88,10 @@ are; otherwise their frames are relabelled.
   ≥ 10 frames, no δ windows are added. Otherwise one extra 1:4 run: 4 pairs held at R_NN
   2.7 Å and δ restrained at −0.3, −0.1, +0.1, +0.3 Å, same protocol.
 - **Toy check before any biased run** (ask first; neutral cluster [DMImH][FSI] + DMIm,
-  40 atoms, in a ~15 Å box, seed FORCE_EVAL unchanged; ~20 MD steps with the restraint
-  + one `ENERGY_FORCE` on the step-0 geometry): (1) whether `MOTION/PRINT/FORCES`
-  includes the restraint force (if so, it is subtracted analytically on N_d and N_a);
-  (2) the units of `TARGET_GROWTH` (declared `internal_cp2k`). Answered from the input
+  40 atoms, in a ~15 Å box, seed FORCE_EVAL unchanged; ~20 MD steps with the restraint):
+  the units of `TARGET_GROWTH` (declared `internal_cp2k`), from R_NN computed on the
+  positions along the pull. Whether `MOTION/PRINT/FORCES` includes the restraint force no
+  longer matters: AIMD forces are not labels (ADR-0104). Answered from the input
   reference: form K(x − x0)², `INTERMOLECULAR` exists. Waits for the first free node
   (owner, 2026-12-11).
 - **Expected cost** [Inf]: 4 runs × 5,000 steps; n12 with 224 × 2 at ~4.5–5 s/step →
@@ -106,8 +107,6 @@ are; otherwise their frames are relabelled.
 ## Residual risks
 - 400 K at the 300 K cell: higher pressure than the liquid at 400 K; the frames serve
   coverage, not properties. MLMD at 350/400 K needs its own density choice (open).
-- No stress in the AIMD frames (NVT, no stress tensor); if Phase 0a requires stress labels,
-  the frames are relabelled.
 - The 400 K and 300 K runs share the starting geometry; the slow memory of the Na
   arrangement is shared too.
 

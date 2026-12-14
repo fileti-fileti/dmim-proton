@@ -1,5 +1,6 @@
 # 0103. Targeted dataset instead of iterative active learning
-- Status: Accepted
+- Status: Accepted. The last decision bullet (AIMD forces as labels) superseded by
+  [0104](0104-labels-from-single-points.md) (2026-12-14).
 - Date: 2026-12-11. Decided by: owner (Eudes Fileti), on the agent's proposal. Process:
   protocol (ADR-0017).
 
