@@ -1,0 +1,5 @@
+machine,job_id,job_name,partition,state,exit_code,start,end,elapsed_s,alloc_cpus,nodelist,workdir,cost,cost_unit,recorded_at
+neumann,4618,seed-1-1,batch,COMPLETED,0:0,2026-12-10T23:35:29,2026-12-13T14:41:31,227162,128,n10,/home/eudes/dmim-proton-store/runs/phase0b-seeds/hfsi-dmim-1-1,8076.8711,core-hours,2026-12-14T13:07:29+00:00
+neumann,4619,seed-1-4,batch,COMPLETED,0:0,2026-12-10T23:35:29,2026-12-14T02:28:20,269571,128,n09,/home/eudes/dmim-proton-store/runs/phase0b-seeds/hfsi-dmim-1-4,9584.7467,core-hours,2026-12-14T13:07:29+00:00
+neumann,4620,seed-1-8,batch,COMPLETED,0:0,2026-12-10T23:35:29,2026-12-13T17:26:23,237054,96,n11,/home/eudes/dmim-proton-store/runs/phase0b-seeds/hfsi-dmim-1-8,6321.4400,core-hours,2026-12-14T13:07:29+00:00
+neumann,4622,400k-1-4,EPYC_9734,COMPLETED,0:0,2026-12-11T07:54:36,2026-12-12T01:10:42,62166,448,n12,/home/eudes/dmim-proton-store/runs/phase1-400k/hfsi-dmim-1-4,7736.2133,core-hours,2026-12-14T13:07:29+00:00

@@ -39,3 +39,5 @@ One line per term.
 - **Metathesis route**: [DMImH]Cl + LiFSI in water → [DMImH][FSI] + LiCl; makes the PIL without free HFSI (ref [4]).
 - **R_NN**: distance between the donor N3 (of a DMImH+) and the acceptor N3 (of a neutral DMIm); the dimer-formation coordinate biased in Phase 1, symmetric in donor and acceptor, so the proton stays free (`docs/phase1-dataset.md`).
 - **Targeted dataset**: the H+ training set built in one pass from 300 K, 400 K and R_NN-biased AIMD, with labels added only where a validation fails (ADR-0103); replaces iterative active learning.
+- **Label (single point)**: a CP2K single point at the label input, printing energy, forces, stress, dipole and charges; AIMD supplies only the geometry (ADR-0104).
+- **MLMD-frame force test**: single points on frames from the ns MLMD of the model under test, error compared with the held-out AIMD test; checks that the training set covers what the MLMD visits (BRAINSTORM §8).

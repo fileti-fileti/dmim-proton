@@ -155,30 +155,37 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-11 — neumann
-- State: plan changed by ADR-0103 (targeted dataset, no iterative active learning; design
-  and train/test split in `docs/phase1-dataset.md`). Running: seeds 4618 (1:1, n10), 4619
-  (1:4, n09), 4620 (1:8, n11) in EQUIL (submitted 2026-12-10, `900eb6e`); 400 K DMIm 1:4,
-  job 4622 (n12, 224 MPI x 2, submitted 2026-12-11, `d7e476d`). Dimer-bias design (R_NN)
-  approved; its toy check waits for the first free node.
+- Updated: 2026-12-14 — neumann
+- State: seeds 4618-4620 (300 K) and 400 K DMIm 1:4 (4622) done, PROD 5 ps each.
+  Running: 400 K 1:1, job 4648 (n09, 64 MPI x 2), and 400 K 1:8, job 4649 (n12, 112 MPI
+  x 2, half node), both submitted 2026-12-14 at `f96d9f4`. Labels are single points with
+  forces, stress, dipole and charges (ADR-0104); MLMD-frame force test added to the P1
+  validations (BRAINSTORM §8). Dimer-bias design approved; toy-check inputs not written.
 - Now:
-  - Watch 4618-4620 and 4622; a killed job is resubmitted unchanged after the owner's ok.
-  - Toy check of the R_NN restraint (`TARGET_GROWTH` units) on the first free node,
-    after the owner's ok to submit.
+  - Watch 4648 and 4649; a killed job is resubmitted unchanged after the owner's ok.
+  - SDumont clone and setup (owner; steps given 2026-12-14, `docs/new-project.md` §6);
+    then `configs/machines/sdumont.yaml` from the outputs of steps 2, 6 and 9.
+  - Toy check of the R_NN restraint (`TARGET_GROWTH` units): inputs, then submit on the
+    free half of n12 after the owner's ok.
   - `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
     1-4-A from the end of the 4622 EQUIL.
   - Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
     stress on a few seed frames), criterion fixed first; it fixes the single-point label
     input (forces, stress, dipole, charges; ADR-0104) and its cost per frame.
 - Later:
-  - 400 K runs of 1:1 and 1:8 (n10/n11 after the seeds, or n12); then 1-8-A, 1-4-B, 1-4-T.
+  - Biased runs 1-4-B, 1-4-T (from 4622) and 1-8-A (from the end of the 4649 EQUIL),
+    after 1-4-A and the δ test.
   - Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
     must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
   - Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
     `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at BLYP-D3
     (ADR-0104).
+  - Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
+    (one VPN at a time).
   - MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
     at 300 K, 1:4 at 350/400 K; Na 1:1/1:4/1:8 at 300 K.
+  - MLIP validation doc (reading rules first), including the MLMD-frame force test at
+    DMIm H+ 1:2, 1:4, 1:8 and Na 1:4, 300 K (BRAINSTORM §8).
   - Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
     DMIm MLMD.
   - PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
@@ -186,11 +193,10 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [8] SI part 2 when a reader can take it; BRAINSTORM tags [Lit] -> [Full] in the
     remaining rows (diff first).
   - `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
-  - SDumont clone and setup (ADR-0012).
   - Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
-  - Seeds: resubmit on n09 if it kills the job? Does n09 still kill CP2K after ~11-13 h?
-    (job 2919 ran 22 days there.)
+  - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days) and 4619 (269,571 s)
+    ran there unkilled; drop the note in `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
   - Im seed on n12: same 224 MPI x 2 as job 4622?
   - D5-D7 (BRAINSTORM §11; D7 now only for the optional error bar); approval of the
     interview summary (journal, project start).
@@ -198,6 +204,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     Li+/Cl- limits?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-11, end-of-session commit on top of `d7e476d`
+- Last sync — neumann: 2026-12-14, end-of-session commit on top of `f96d9f4`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

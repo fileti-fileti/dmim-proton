@@ -15,6 +15,52 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-14 — neumann — Seeds and 400 K 1:4 done; ADR-0104; 400 K 1:1 and 1:8 running
+- Goal: session recap; fill the idle nodes; recap of the plan and the dataset; label route;
+  how to sync with SDumont.
+- Done: `/start-session`: jobs 4618-4620 (seeds 1:1, 1:4, 1:8) and 4622 (400 K 1:4)
+  COMPLETED, exit 0:0, `PROGRAM ENDED`, PROD 10,000 steps (5 ps) each, no ABORT/ERROR
+  lines; 4622 ran 62,166 s and wrote `PROD-frc-1.xyz`; 4619 ran 269,571 s on n09 unkilled.
+  ADR-0104, `docs/phase1-dataset.md` (Sources, label note, toy check, residual risks),
+  ADR-0103 status line, ADR index, status lines (`f96d9f4`). Run dir
+  `runs/phase1-400k/hfsi-dmim-1-1` at `f96d9f4` (batch, n09, 64 MPI x 2): `start.inc`
+  byte-identical to the seed 1:1 `coords.inc`, `force_eval.inc` to the seed's, EQUIL/PROD
+  inputs to the 400 K 1:4 run; job 4648 submitted 2026-12-14 09:31, running. Run dir
+  `runs/phase1-400k/hfsi-dmim-1-8` at `f96d9f4` (EPYC_9734, n12, 112 MPI x 2, the layout
+  of the owner's `~/prussian-blue/cubo/dataset/cubo222/submit_FM_test.sh`), same checks;
+  job 4649 submitted 2026-12-14 09:42, running beside hvr-c 4643/4644 (outside the
+  project; Slurm `CR_CORE`, so `--mem=0` does not block it). BRAINSTORM §8: MLMD-frame
+  force test. Glossary: 2 terms. Ledger: file created, 4 rows added (4618, 4619, 4620, 4622),
+  199 ended jobs outside the project skipped. Tests: 68 OK (`/usr/bin/python3` 3.6.8).
+  SDumont clone: steps given to the owner (deploy key, ssh alias, clone, store symlinks,
+  checks), not run yet.
+- Results: none registered (dataset runs; no output analysed).
+- Decisions (owner's ok, 2026-12-14):
+  - ADR-0104: every label is a CP2K single point with forces, stress, dipole and charges;
+    AIMD supplies geometries only ("sim, concordo com a mudança"; diff: "sim, aplica").
+    Agent's correction: the δ test reads positions, so the forces print of the biased runs
+    serves no step of the plan; kept as approved (disk only).
+  - 400 K 1:1 on n09 with 64 x 2 ("sim, commita e submete o 1:1 no n09"); 400 K 1:8 on n12
+    with 112 x 2 now instead of 224 x 2 after the hvr-c jobs end ("sim, submete agora o 1:8
+    no n12 com 112×2"); expected [Inf] ~34 h vs ~17 h, but half of n12 would sit idle ~7 h.
+  - MLMD-frame force test in the P1 validations: single points on well-separated frames
+    after ~1 ns of MLMD at DMIm H+ 1:2, 1:4, 1:8 and Na 1:4, 300 K, error vs the held-out
+    AIMD test; if it rises, those frames are a correction (ADR-0103) and the next model is
+    tested on new frames ("sim, aprovado; inclui o teste nas validações"; "sim, aplica o
+    diff com esses 4 estados"). Context: the owner asked whether 5 ps seeds capture the
+    relevant structure. Agent: the MLIP needs coverage of local environments; the risks are
+    few protons (20, 8, 4 H+ per box), slow relaxation from the Na arrangement and NVT at
+    the Na cell; 5 ps more AIMD does not reach ns. 1:2 has no AIMD; 1:8 has the fewest H+;
+    Li/K stay in P3 (D1).
+  - Sync with SDumont: code and docs through GitHub (ADR-0012), clone on SDumont; data in
+    few packages with a sha256 manifest, two hops through the laptop, which holds one VPN
+    at a time (owner, 2026-12-14); no clone on the laptop, no mirroring of `runs/`.
+- Problems: the first `sbatch` of the 1:8 was lost when the session restarted (tool
+  permission stream closed); checked not submitted (no `slurm-*.out`, not in the queue)
+  before submitting 4649. The 2026-12-11 status block still said the seeds were running.
+- Next: SDumont clone (owner), then `sdumont.yaml`; toy-check inputs; `src/prep_bias_runs.py`
+  + tests; Phase 0a (i) doc; watch 4648 and 4649; 1-4-A on the free half of n12.
+
 ## 2026-12-11 — neumann — Targeted dataset (ADR-0103), 400 K run 4622, dimer-bias design
 - Goal: session recap; then, at the owner's request, revisit the active-learning plan
   (the owner reported that active learning on SDumont costs as much as brute-force

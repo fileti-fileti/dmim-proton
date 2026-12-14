@@ -281,8 +281,12 @@ the settings chosen in Phase 0a is measured there.
   model (env `deepmd_intel`) for the long Onsager and viscosity runs if MACE is too slow.
 - **Validation, before any production.** Force RMSE per element and separately for
   transferable H; F(δ) along the transfer vs AIMD at 400 K (1:4 seed segment); RDFs and
-  CNs vs AIMD (paper-1 analysis); ns stability; density vs experiment (1:1 from [4], others from
-  Coutinho); σ vs experiment as a test, never as a fitting target.
+  CNs vs AIMD (paper-1 analysis); ns stability; forces on frames from the ns MLMD (owner,
+  2026-12-14): single points at the label input on well-separated frames after ~1 ns of
+  DMIm H+ 1:2, 1:4, 1:8 and Na 1:4 at 300 K, error vs the held-out AIMD test; if it rises,
+  those frames are a correction (ADR-0103) and the next model is tested on new MLMD
+  frames; density vs experiment (1:1 from [4], others from Coutinho); σ vs experiment as a
+  test, never as a fitting target.
 - **Production.** 2,000–5,000 atoms; 10–50 ns per state; 4 compositions × 3 temperatures
   per base; one PIMD/TRPMD check in P1 (Q4). Long enough to fit τ3 inside the run, which
   [6, 8, 9] could not (τ3 0.4–2.5 ns near room temperature). GPU throughput:
