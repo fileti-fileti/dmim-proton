@@ -7,6 +7,8 @@ One line per term.
 - **Claim**: a statement in `docs/claims.md` with a reading rule fixed before the result.
 - **Deploy key**: an ssh key with access to one GitHub repo only; one per (repo, machine) (ADR-0012).
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
+- **Machine tag**: `[neumann]`, `[sdumont]`, `[laptop]` or `[any]` at the start of a Now/Later
+  task: where it runs; `[laptop]` = data the owner moves between the servers.
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.

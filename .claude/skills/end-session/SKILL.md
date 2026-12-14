@@ -27,13 +27,16 @@ or registered files only.
 6. Status block: replace everything between the STATUS markers with the current state
    only, in these fields (ADR-0011): `Updated: YYYY-MM-DD — <machine>`, `State`, `Now`,
    `Later`, `Waiting on owner`, then one `Last sync — <machine>` line per machine.
-   One line per task; tasks finished this session leave Now/Later (they are in the
+   One line per task, Now/Later lines tagged with their machine (`CLAUDE.md`, Workflow);
+   tasks finished this session leave Now/Later (they are in the
    journal entry). Update this machine's Last sync line to `YYYY-MM-DD, end-of-session
    commit on top of <short hash of HEAD before this commit>`; leave other machines' lines
    as they are.
 7. Show the diffs (`git diff`), run `python3 -I -m unittest discover -s tests`, then
    commit as `docs: end-of-session log YYYY-MM-DD` and `git push origin main` (asks).
-8. Say what the owner must do next on the other machine (its `/start-session` pulls
-   from `origin`).
+8. Say where the next task runs. If it is tagged for another machine or `[laptop]`, say
+   first "Próxima tarefa em <machine>: <task>" and what the owner does there (its
+   `/start-session` pulls from `origin`; a `[laptop]` task gets its commands, which the
+   owner types).
 9. Run `python3 scripts/idle_nodes.py` (ADR-0018). If n09-n12 have idle CPUs, end with its
    alert verbatim and the jobs from Now/Later that would fill them (owner's ok first).

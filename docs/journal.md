@@ -15,6 +15,47 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-14 — sdumont — Clone checked; machine tags on tasks
+- Goal: check the SDumont clone; how labelling (neumann) and training/MLMD (SDumont)
+  interact, and how the agent tells the owner when to switch machines.
+- Done: clone check on sdumont17, read-only: `git fsck --full` clean (309 objects, 1
+  pack); `main` = `origin/main` = GitHub `main` = `072f6b8` (`git ls-remote` through the
+  `github-dmim-proton` alias); tree clean; `core.hooksPath=.githooks`, `pre-commit`
+  executable; `data`, `runs`, `logs` resolve to
+  `/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/` (empty) and are ignored;
+  `machine_config.py detect` -> sdumont, `validate` OK (both YAMLs); `session_facts.py`
+  reads every section; git identity set. No `template` remote (lab-template only on
+  neumann; ADR-0012 TODO). Explained the neumann <-> SDumont cycle: labels, dataset and
+  every single point on neumann; training, MLMD and frame selection on SDumont; data
+  through the laptop in packages with a sha256 manifest; text through GitHub; SDumont
+  products copied back (purge unknown). Machine tags: rule in `CLAUDE.md` Workflow,
+  status lines tagged, `/start-session` and `/end-session` skills. Ledger sdumont: first
+  `add` (`--since 2026-12-10`), 0 rows added (no file written), 16 ended jobs outside the
+  project skipped. Glossary: 1 term. Tests: 68 OK (`python3` 3.6.8). Commit: this entry.
+- Results: none.
+- Decisions (owner, 2026-12-14):
+  - Machine tags: every Now/Later line starts with `[neumann]`, `[sdumont]`, `[laptop]`
+    or `[any]`; `/start-session` says "Nada acionável aqui; próxima tarefa em <machine>:
+    <task>" when nothing can be done on its machine; `/end-session` names where the next
+    task runs ("Aprovo a etiqueta e o aviso"; diff: "aplica e /end-session"). Why: each
+    agent session sees only its machine and the agent's memory is per machine; the repo
+    through GitHub is the only shared state. `[any]` (docs only) was added by the agent
+    in the diff and flagged before the ok. Candidate for lab-template.
+  - Owner agreed that no labels exist yet (AIMD geometries only): the first model needs
+    Phase 0a (i) and the Phase 1 labels (ADR-0104).
+  - Owner's clarification: after V1, the model is tested for holes and frames from a
+    preliminary MLMD are labelled to fill them. That is the validation-driven correction
+    of ADR-0103 (at most two; BRAINSTORM §8), not active learning; the agent had called
+    it AL and withdrew it. More than one model to explore in that MLMD (owner recalls it
+    from a neumann chat; not in the repo) does not conflict with ADR-0103, which excludes
+    committee uncertainty in production MLMD only; the frame choice (spaced frames or more
+    than one model) is fixed in the MLIP validation doc before the run.
+- Problems: `cp` on SDumont is aliased to `cp -i`; the first copy of the tagged files
+  overwrote nothing (no tty), seen in an empty `git diff --stat`; redone with
+  `command cp -f`.
+- Next: [sdumont] `sdumont.yaml` `unknown` fields (owner's setup outputs); [neumann] watch
+  4648 and 4649, toy check, `src/prep_bias_runs.py`, Phase 0a (i).
+
 ## 2026-12-14 — neumann — Seeds and 400 K 1:4 done; ADR-0104; 400 K 1:1 and 1:8 running
 - Goal: session recap; fill the idle nodes; recap of the plan and the dataset; label route;
   how to sync with SDumont.

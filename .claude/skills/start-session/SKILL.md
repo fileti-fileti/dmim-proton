@@ -31,5 +31,10 @@ Read-only: do not edit any file. Never invent a hash, job ID or number; write `u
      unavailable.
    - Now / Later / Waiting on owner: the status block's fields (ADR-0011), plus what the
      facts made urgent (ended or failed jobs, failing checksums).
+   - Now: tasks tagged for this machine or `[any]` first. If none can be done here, the
+     first line is "Nada acionável aqui; próxima tarefa em <machine>: <task>" (for a
+     `[laptop]` task, also what this machine must pack first). An untagged Now/Later
+     line is a Mismatch.
    - Ask first: jobs or actions that need the owner's ok (any job, per ADR-0005).
-6. Propose where to start (normally the first Now task) and wait for the owner's go.
+6. Propose where to start (normally the first Now task for this machine) and wait for the
+   owner's go.

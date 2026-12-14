@@ -77,6 +77,8 @@ results, commit, push). Skills in `.claude/skills/`; their facts come from
 
 **Tasks** live only in the status block (ADR-0011): *Now* (this session), *Later*
 (backlog), *Waiting on owner* (blocked on the owner's decision or a fact). One line each.
+Now/Later lines start with where they run: `[neumann]`, `[sdumont]`, `[laptop]` (data the
+owner moves between the servers) or `[any]` (docs only) (owner, 2026-12-14).
 A finished task leaves the block and goes to the journal entry (Done or Problems).
 
 **Task loop** — every step has a check; run it and report its output:
@@ -155,45 +157,49 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-14 — neumann
+- Updated: 2026-12-14 — sdumont
 - State: seeds 4618-4620 (300 K) and 400 K DMIm 1:4 (4622) done, PROD 5 ps each.
-  Running: 400 K 1:1, job 4648 (n09, 64 MPI x 2), and 400 K 1:8, job 4649 (n12, 112 MPI
-  x 2, half node), both submitted 2026-12-14 at `f96d9f4`. Labels are single points with
-  forces, stress, dipole and charges (ADR-0104); MLMD-frame force test added to the P1
-  validations (BRAINSTORM §8). Dimer-bias design approved; toy-check inputs not written.
+  400 K 1:1, job 4648 (n09, 64 MPI x 2), and 400 K 1:8, job 4649 (n12, 112 MPI x 2, half
+  node), submitted 2026-12-14 at `f96d9f4`; running at the neumann end of session (not
+  visible from SDumont). No labels yet: single points with forces, stress, dipole and
+  charges (ADR-0104). MLMD-frame force test in the P1 validations (BRAINSTORM §8).
+  Dimer-bias design approved; toy-check inputs not written. SDumont clone checked
+  2026-12-14 (fsck, in sync with GitHub, store symlinks, tests); `sdumont.yaml` still has
+  `unknown` fields. Tasks carry machine tags (2026-12-14).
 - Now:
-  - Watch 4648 and 4649; a killed job is resubmitted unchanged after the owner's ok.
-  - SDumont clone and setup (owner; steps given 2026-12-14, `docs/new-project.md` §6);
-    then `configs/machines/sdumont.yaml` from the outputs of steps 2, 6 and 9.
-  - Toy check of the R_NN restraint (`TARGET_GROWTH` units): inputs, then submit on the
+  - [neumann] Watch 4648 and 4649; a killed job is resubmitted unchanged after the owner's ok.
+  - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
+    6 and 9 (given 2026-12-14); clone done and checked.
+  - [neumann] Toy check of the R_NN restraint (`TARGET_GROWTH` units): inputs, then submit on the
     free half of n12 after the owner's ok.
-  - `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
+  - [neumann] `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
     1-4-A from the end of the 4622 EQUIL.
-  - Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
+  - [neumann] Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
     stress on a few seed frames), criterion fixed first; it fixes the single-point label
     input (forces, stress, dipole, charges; ADR-0104) and its cost per frame.
 - Later:
-  - Biased runs 1-4-B, 1-4-T (from 4622) and 1-8-A (from the end of the 4649 EQUIL),
+  - [neumann] Biased runs 1-4-B, 1-4-T (from 4622) and 1-8-A (from the end of the 4649 EQUIL),
     after 1-4-A and the δ test.
-  - Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
+  - [neumann] Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
     must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
-  - Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
+  - [neumann] Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
     `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at BLYP-D3
     (ADR-0104).
-  - Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
+  - [laptop] Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
     (one VPN at a time).
-  - MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
+  - [sdumont] MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
     at 300 K, 1:4 at 350/400 K; Na 1:1/1:4/1:8 at 300 K.
-  - MLIP validation doc (reading rules first), including the MLMD-frame force test at
-    DMIm H+ 1:2, 1:4, 1:8 and Na 1:4, 300 K (BRAINSTORM §8).
-  - Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
+  - [any] MLIP validation doc (reading rules first), including the MLMD-frame force test at
+    DMIm H+ 1:2, 1:4, 1:8 and Na 1:4, 300 K (BRAINSTORM §8), and the frame choice for the
+    corrections (spaced frames or more than one model; owner, 2026-12-14).
+  - [any] Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
     DMIm MLMD.
-  - PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
-  - Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+ (structure).
-  - [8] SI part 2 when a reader can take it; BRAINSTORM tags [Lit] -> [Full] in the
+  - [sdumont] PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
+  - [neumann] Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+ (structure).
+  - [neumann] [8] SI part 2 when a reader can take it; BRAINSTORM tags [Lit] -> [Full] in the
     remaining rows (diff first).
-  - `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
-  - Trim `CLAUDE.md` to ~160 lines (diff first).
+  - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
+  - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
   - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days) and 4619 (269,571 s)
     ran there unkilled; drop the note in `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
@@ -202,8 +208,11 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     interview summary (journal, project start).
   - Aveiro: does Coutinho accept the [4] metathesis route (no free HFSI); residual
     Li+/Cl- limits?
+  - SDumont stack test while neumann labels: MACE(-LES) + LAMMPS-MACE build and ns/day
+    with a foundation checkpoint on a seed geometry (agent's proposal 2026-12-14; uses
+    allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-14, end-of-session commit on top of `f96d9f4`
-- Last sync — sdumont: never (not cloned)
+- Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
