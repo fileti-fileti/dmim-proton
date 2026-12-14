@@ -157,12 +157,13 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-14 — sdumont
+- Updated: 2026-12-14 — neumann
 - State: seeds 4618-4620 (300 K) and 400 K DMIm 1:4 (4622) done, PROD 5 ps each.
   400 K 1:1, job 4648 (n09, 64 MPI x 2), and 400 K 1:8, job 4649 (n12, 112 MPI x 2, half
-  node), submitted 2026-12-14 at `f96d9f4`; running at the neumann end of session (not
-  visible from SDumont). No labels yet: single points with forces, stress, dipole and
-  charges (ADR-0104). MLMD-frame force test in the P1 validations (BRAINSTORM §8).
+  node), submitted 2026-12-14 at `f96d9f4`; running, EQUIL at 16.0 and 5.7 s/step, [Inf]
+  ~67 h and ~24 h in all (journal 2026-12-14, neumann recap). No labels yet: single
+  points with forces, stress, dipole and charges (ADR-0104). MLMD-frame force test in the
+  P1 validations (BRAINSTORM §8).
   Dimer-bias design approved; toy-check inputs not written. SDumont clone checked
   2026-12-14 (fsck, in sync with GitHub, store symlinks, tests); `sdumont.yaml` still has
   `unknown` fields. Tasks carry machine tags (2026-12-14).
@@ -170,8 +171,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [neumann] Watch 4648 and 4649; a killed job is resubmitted unchanged after the owner's ok.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
-  - [neumann] Toy check of the R_NN restraint (`TARGET_GROWTH` units): inputs, then submit on the
-    free half of n12 after the owner's ok.
+  - [neumann] Toy check of the R_NN restraint (`TARGET_GROWTH` units): inputs, then submit on
+    free CPUs of n12 after the owner's ok (n12 full on 2026-12-14: 4649 + hvr-c 4643/4644).
   - [neumann] `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
     1-4-A from the end of the 4622 EQUIL.
   - [neumann] Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
@@ -213,6 +214,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-14, end-of-session commit on top of `f96d9f4`
+- Last sync — neumann: 2026-12-14, end-of-session commit on top of `09662c5`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

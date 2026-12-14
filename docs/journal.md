@@ -15,6 +15,22 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-14 — neumann — Recap; 4648 and 4649 progress
+- Goal: session recap after the SDumont session; check the 400 K jobs.
+- Done: `/start-session`: fast-forward pull `072f6b8..09662c5` (SDumont end-of-session:
+  machine tags, skills). Jobs read from their run dirs at ~1 h elapsed, no ABORT/ERROR
+  lines, empty `slurm-*.err`: 4648 (1:1, n09, 64 x 2) EQUIL step 251/5000, mean 16.04
+  s/step over the last 100 steps, T 390-396 K; 4649 (1:8, n12, 112 x 2) EQUIL step
+  567/5000, 5.72 s/step. EQUIL 5,000 + PROD 10,000 steps: [Inf] ~67 h for 4648, ~24 h for
+  4649 (the 2026-12-14 entry expected [Inf] ~34 h). Ledger: 0 rows added, 8 ended jobs
+  outside the project skipped. No commit besides this entry.
+- Results: none.
+- Decisions: none.
+- Problems: the toy-check task says "free half of n12", but n12 is full (4649 + hvr-c
+  4643/4644, outside the project); no CPU free on n09-n12 (`idle_nodes.py`).
+- Next: [neumann] toy-check inputs (no submit), `src/prep_bias_runs.py` + tests, Phase 0a
+  (i); watch 4648 and 4649.
+
 ## 2026-12-14 — sdumont — Clone checked; machine tags on tasks
 - Goal: check the SDumont clone; how labelling (neumann) and training/MLMD (SDumont)
   interact, and how the agent tells the owner when to switch machines.
