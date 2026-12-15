@@ -4,4 +4,23 @@ runs/phase1-400k/hfsi-dmim-1-8: 700 frames (steps 10-7000, every 10), 2800 H+-fr
   1-8-A window 3.10 +- 0.2: 304 frames, 1 H+ with >= 100 -> not covered
   1-8-A window 3.80 +- 0.2: 0 frames, 0 H+ with >= 100 -> not covered
   1-8-A: runs as designed
+  scan 2.9 +- 0.2: 1891 frames, 4 H+, top H+ 552 -> covered
+  scan 3.0 +- 0.2: 936 frames, 4 H+, top H+ 330 -> covered
+  scan 3.1 +- 0.2: 304 frames, 4 H+, top H+ 109 -> not covered
+  scan 3.2 +- 0.2: 86 frames, 4 H+, top H+ 37 -> not covered
+  scan 3.3 +- 0.2: 7 frames, 3 H+, top H+ 4 -> not covered
+  scan 3.4 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 3.5 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 3.6 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 3.7 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 3.8 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 3.9 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.0 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.1 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.2 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.3 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.4 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.5 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan 4.6 +- 0.2: 0 frames, 0 H+, top H+ 0 -> not covered
+  scan: first uncovered target 3.1
   |delta| bins (R_NN <= 2.8): [32, 47, 96, 183, 380] (need >= 20 each) -> covered
