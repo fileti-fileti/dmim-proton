@@ -87,6 +87,8 @@ labels (ADR-0104).
   target ≤ 2.8 Å (forces every 5 fs). If every 0.1 Å bin of δ in [−0.5, +0.5] Å holds
   ≥ 10 frames, no δ windows are added. Otherwise one extra 1:4 run: 4 pairs held at R_NN
   2.7 Å and δ restrained at −0.3, −0.1, +0.1, +0.3 Å, same protocol.
+  Dropped 2026-12-15 by the dimer census (δ covered in 1:4 and 1:8;
+  `results/phase1-dimer-census/`).
 - **Dimer census before the biased runs** (rule fixed 2026-12-15, before any census output;
   dataset design, exempt from the reading rule; owner's ok 2026-12-15). Why: on the last
   EQUIL frame of 4622 (the 1-4-A start) 5 of the 8 H+ have a neutral N3 at R_NN
@@ -156,3 +158,6 @@ labels (ADR-0104).
   120; (2) the restart carries the grown target; (3) mean R_NN(long) − R_NN(short), steps
   121–200: +0.52 Å. Passed. The Lagrange-multiplier log is zero for restraints and writes
   one file per step: left out of the biased-run inputs.
+- Dimer census (2026-12-15, `results/phase1-dimer-census/`, commit `4fbe6aa`): no run
+  dropped (uncovered: 1-4-A 3.8; 1-4-B 3.4, 4.4; 1-8-A 3.1, 3.8); δ covered in both boxes
+  → δ test and δ run dropped.
