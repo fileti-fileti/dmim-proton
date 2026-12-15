@@ -1,0 +1,48 @@
+# Biased run (docs/phase1-dataset.md, dimer bias): harmonic R_NN restraints on up to four
+# DMImH+...DMIm pairs (colvar.inc, collective.inc). MD block and prints as the 400 K PROD
+# (NVT, Nose 100 fs, 0.5 fs, 400 K; positions every step, forces every 10 steps). Pull: each
+# target moves linearly from its start R_NN to its window in 1,000 steps (TARGET_GROWTH),
+# then TARGET_LIMIT holds it for 4,000 steps. Filled by src/prep_bias_runs.py.
+@INCLUDE force_eval.inc
+&GLOBAL
+  PROJECT BIAS
+  RUN_TYPE MD
+  PRINT_LEVEL LOW
+  FFTW_PLAN_TYPE EXHAUSTIVE
+&END GLOBAL
+&MOTION
+  &MD
+    ENSEMBLE NVT
+    STEPS 5000
+    TIMESTEP 0.5
+    &THERMOSTAT
+      TYPE NOSE
+      &NOSE
+        TIMECON 100.00
+      &END NOSE
+    &END THERMOSTAT
+    TEMPERATURE 400
+  &END MD
+  &CONSTRAINT
+    @INCLUDE collective.inc
+  &END CONSTRAINT
+  &PRINT
+    &RESTART
+      BACKUP_COPIES 0
+      &EACH
+        MD 1
+      &END EACH
+    &END RESTART
+    &RESTART_HISTORY
+      &EACH
+        MD 0
+      &END EACH
+    &END RESTART_HISTORY
+    &FORCES
+      &EACH
+        MD 10
+      &END EACH
+    &END FORCES
+  &END PRINT
+&END MOTION
+@START@
