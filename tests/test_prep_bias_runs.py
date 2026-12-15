@@ -108,6 +108,15 @@ class PairsTest(unittest.TestCase):
         self.assertEqual(left, [3.6])
 
 
+    def test_exclude_atoms(self):
+        pos, acidic, n3 = box()
+        pairs = b.candidate_pairs(pos, acidic, n3, CELL)
+        kept = b.exclude_atoms(pairs, {0, 11})
+        self.assertTrue(kept)
+        self.assertFalse(any({p["d"], p["a"]} & {0, 11} for p in kept))
+        self.assertEqual(b.RUNS["1-4-B"]["exclude"], "1-4-A")
+
+
 class PullTest(unittest.TestCase):
     def test_growth_reaches_the_window_at_step_1000(self):
         t0, g, lim = b.pull(2.70321, 4.4)

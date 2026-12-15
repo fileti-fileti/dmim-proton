@@ -42,14 +42,16 @@ SEED_TEMPLATES = ROOT / "inputs" / "phase0b-seeds"
 TEMPLATES = ROOT / "inputs" / "phase1-bias"
 RUNS_DIR = ROOT / "runs" / "phase1-bias"
 
-# docs/phase1-dataset.md, runs table (training windows changed 2026-12-15 after the census)
+# docs/phase1-dataset.md, runs table (training windows changed 2026-12-15 after the census;
+# 1-4-B 4.6 and 1-8-A 4.3 dropped and 1-4-B excludes the atoms of the 1-4-A pairs, owner
+# 2026-12-15)
 RUNS = {
     "1-4-A": {"box": "1-4", "start": ("restart", "EQUIL", 5000),
               "windows": (3.2, 3.6, 4.0, 4.4), "use": "training"},
     "1-4-B": {"box": "1-4", "start": ("frame", "PROD", 3500),
-              "windows": (3.4, 3.8, 4.2, 4.6), "use": "training"},
+              "windows": (3.4, 3.8, 4.2), "use": "training", "exclude": "1-4-A"},
     "1-8-A": {"box": "1-8", "start": ("restart", "EQUIL", 5000),
-              "windows": (3.1, 3.5, 3.9, 4.3), "use": "training"},
+              "windows": (3.1, 3.5, 3.9), "use": "training"},
     "1-4-T": {"box": "1-4", "start": ("restart", "PROD", 10000),
               "windows": (2.65, 2.85, 3.2, 4.0), "use": "test only"},
 }
@@ -122,6 +124,11 @@ def candidate_pairs(pos, acidic, n3, cell):
             out.append({"d": nd, "h": h, "a": na, "r": d(nd, na), "angle": ang,
                         "aligned": ang <= ALIGN_DEG})
     return out
+
+
+def exclude_atoms(pairs, taken):
+    """Pairs that share no atom (donor N, H*, acceptor N) with the taken set."""
+    return [p for p in pairs if not ({p["d"], p["h"], p["a"]} & taken)]
 
 
 def choose(pairs, windows, pos, cell):
@@ -216,8 +223,14 @@ def select(name):
     n3 = find_n3(list(zip(els, pos)), cell, N3_BOND)
     if len(n3) * 5 != els.count("C"):
         raise SystemExit("found {} N3 for {} C".format(len(n3), els.count("C")))
-    chosen, left = choose(candidate_pairs(pos, acidic, n3, cell), RUNS[name]["windows"],
-                          pos, cell)
+    pairs = candidate_pairs(pos, acidic, n3, cell)
+    excl = RUNS[name].get("exclude")
+    if excl:
+        if RUNS[excl]["box"] != RUNS[name]["box"]:
+            raise SystemExit("refusing: {} excludes pairs of another box".format(name))
+        taken = {x for _, p in select(excl)[7] for x in (p["d"], p["h"], p["a"])}
+        pairs = exclude_atoms(pairs, taken)
+    chosen, left = choose(pairs, RUNS[name]["windows"], pos, cell)
     for w, p in chosen:
         pull(p["r"], w)  # rate check before anything is written
     return src, info, els, pos, rst, label, cell, chosen, left
@@ -225,6 +238,8 @@ def select(name):
 
 def summary(name, label, chosen, left):
     lines = ["{} ({}): start {}".format(name, RUNS[name]["use"], label)]
+    if RUNS[name].get("exclude"):
+        lines.append("  atoms of the {} pairs excluded".format(RUNS[name]["exclude"]))
     for w, p in chosen:
         t0, g, _ = pull(p["r"], w)
         lines.append("  window {:.2f}: donor N {} (H {}), acceptor N {}, R_NN {:.4f}, "
@@ -282,6 +297,7 @@ def prepare(name, partition, node, ntasks, cpt, commit, module, machine):
                 "protocol": {"pull_steps": PULL_STEPS, "hold_steps": 4000,
                              "timestep_fs": TIMESTEP, "K_kcalmol_A2": K},
                 "pairs": pairs, "leftover_windows": left,
+                "excluded_atoms_of": RUNS[name].get("exclude"),
                 "inputs_sha256": {n: sha256(run / n) for n in files}}
     (run / "RUN_INFO.json").write_text(json.dumps(info_out, indent=1) + "\n")
     print(summary(name, label, chosen, left))

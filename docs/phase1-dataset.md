@@ -75,9 +75,9 @@ labels (ADR-0104).
   | Run | Box | Start frame (400 K run of the same box) | Windows | Use |
   |---|---|---|---|---|
   | 1-4-A | 1:4 | end of EQUIL (positions and velocities) | 3.2, 3.6, 4.0, 4.4 | training |
-  | 1-4-B | 1:4 | PROD step 3,500 (velocities redrawn at 400 K) | 3.4, 3.8, 4.2, 4.6 | training |
-  | 1-8-A | 1:8 | end of EQUIL (positions and velocities) | 3.1, 3.5, 3.9, 4.3 | training |
-  | 1-4-T | 1:4 | PROD step 10,000 (test block) | 2.65, 2.85, 3.2, 4.0 | test only |
+  | 1-4-B | 1:4 | PROD step 3,500 (velocities redrawn at 400 K) | 3.4, 3.8, 4.2 | training |
+  | 1-8-A | 1:8 | end of EQUIL (positions and velocities) | 3.1, 3.5, 3.9 | training |
+  | 1-4-T | 1:4 | PROD step 10,000 (test block; positions and velocities) | 2.65, 2.85, 3.2, 4.0 | test only |
 
   Training windows changed 2026-12-15 (owner's ok) after the dimer census: short windows
   were covered by the unbiased 400 K pool, so each training run holds a 0.2 Å grid from the
@@ -85,6 +85,11 @@ labels (ADR-0104).
   3.2 Å, 1:8 3.1 Å), interleaved between 1-4-A and 1-4-B; 1-8-A follows the 1-4-A
   pattern. Max pull ~0.004 Å/fs (toy check: 0.005). 1-4-T unchanged. Residual risk: 1:8
   at 0.4 Å spacing only (no 1-8-B; ADR-0105 round).
+  Owner, 2026-12-15, from the pair selection (`src/prep_bias_runs.py --check`): 1-8-A 4.3
+  dropped (no fourth pair ≥ 7 Å from the others in the 1:8 start frame; its acceptors at
+  10–13 Å exceed the verified pull rate); 1-4-B excludes the atoms of the 1-4-A pairs (3 of
+  4 repeated: the dimers persist over 1.75 ps), which leaves 4.6 without a pair. 1-4-T
+  starts from `PROD-1.restart` (positions and velocities), as 1-4-A.
 
   1-4-T is the held-out biased run of the split above; it starts inside the 400 K test
   block and never enters training or any choice. Its use: δ histograms per window,
