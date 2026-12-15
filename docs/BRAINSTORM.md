@@ -253,7 +253,9 @@ a third of them gas-phase monomers and dimers).
 **Phase 2 — active learning.** Replaced 2026-12-11 by ADR-0103: no iterative active
 learning; the Phase 1 set adds 400 K AIMD (1:1, 1:4, 1:8) and AIMD biased on DMImH+···DMIm
 dimer formation (1:4, 1:8); after training, labels are added only where a P1 validation
-fails, at most two corrections (`docs/phase1-dataset.md`). Then MIm and Im.
+fails, at most two corrections (`docs/phase1-dataset.md`). Amended 2026-12-15 by ADR-0105:
+one planned MLMD round (model 0 → uniform + targeted frames → model 1), a second round only
+after a failure. Then MIm and Im.
 
 **Alkali merge (only if D1 = unified model).** Relabel a decorrelated subsample of the
 legacy NaFSI/DMIm frames at BLYP-D3 (ADR-0102), which matches their GTH-BLYP
@@ -283,9 +285,9 @@ the settings chosen in Phase 0a is measured there.
   transferable H; F(δ) along the transfer vs AIMD at 400 K (1:4 seed segment); RDFs and
   CNs vs AIMD (paper-1 analysis); ns stability; forces on frames from the ns MLMD (owner,
   2026-12-14): single points at the label input on well-separated frames after ~1 ns of
-  DMIm H+ 1:2, 1:4, 1:8 and Na 1:4 at 300 K, error vs the held-out AIMD test; if it rises,
-  those frames are a correction (ADR-0103) and the next model is tested on new MLMD
-  frames; density vs experiment (1:1 from [4], others from Coutinho); σ vs experiment as a
+  DMIm H+ 1:2, 1:4, 1:8 and Na 1:4 at 300 K, error vs the held-out AIMD test; then those
+  frames enter training in a planned round (ADR-0105; all P1 states, plus targeted frames)
+  and the next model is tested on new MLMD frames; density vs experiment (1:1 from [4], others from Coutinho); σ vs experiment as a
   test, never as a fitting target.
 - **Production.** 2,000–5,000 atoms; 10–50 ns per state; 4 compositions × 3 temperatures
   per base; one PIMD/TRPMD check in P1 (Q4). Long enough to fit τ3 inside the run, which

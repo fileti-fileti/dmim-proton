@@ -25,8 +25,9 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0018](0018-idle-node-alert.md) | Idle-node alert: n09-n12 should never sit idle | Accepted |
 | [0101](0101-idle-node-alert.md) | Idle-node alert: n09-n12 should never sit idle (project) | Superseded by 0018 |
 | [0102](0102-label-level-blyp-d3.md) | Label level: BLYP-D3 | Accepted |
-| [0103](0103-targeted-dataset-no-iterative-al.md) | Targeted dataset instead of iterative active learning | Accepted; AIMD forces as labels superseded by 0104 |
+| [0103](0103-targeted-dataset-no-iterative-al.md) | Targeted dataset instead of iterative active learning | Accepted; AIMD forces as labels superseded by 0104; corrections superseded by 0105 |
 | [0104](0104-labels-from-single-points.md) | Labels from single points with stress, dipole and charges | Accepted |
+| [0105](0105-directed-mlmd-round.md) | One planned MLMD round (directed cycle) before production | Accepted |
 
 ## Template
 
