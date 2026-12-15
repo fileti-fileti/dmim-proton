@@ -87,6 +87,29 @@ labels (ADR-0104).
   target ≤ 2.8 Å (forces every 5 fs). If every 0.1 Å bin of δ in [−0.5, +0.5] Å holds
   ≥ 10 frames, no δ windows are added. Otherwise one extra 1:4 run: 4 pairs held at R_NN
   2.7 Å and δ restrained at −0.3, −0.1, +0.1, +0.3 Å, same protocol.
+- **Dimer census before the biased runs** (rule fixed 2026-12-15, before any census output;
+  dataset design, exempt from the reading rule; owner's ok 2026-12-15). Why: on the last
+  EQUIL frame of 4622 (the 1-4-A start) 5 of the 8 H+ have a neutral N3 at R_NN
+  2.64–2.84 Å, and 2 of them sit on another N3 than in `seed.json` (seen 2026-12-15 while
+  preparing the toy check; EQUIL frames are not used). If spontaneous dimers already give
+  a window's frames, the run adds only cost.
+  - Data: training pool of the 400 K PROD only, steps 10, 20, …, 7,000 (5 fs, 700 frames;
+    reading stops at 7,000): 4622 (1:4, 8 H+) → 1-4-A, 1-4-B; 4649 (1:8, 4 H+) → 1-8-A.
+  - Per H+ (seed `seed.json`) and frame: host = nearest N3; partner = the N3 nearest the H
+    among N3 hosting no H+; R_NN = d(host, partner); |δ| = d(H, partner) − d(H, host)
+    (no fixed donor, so δ is folded). An H+ whose nearest heavy atom is not an N3 is
+    counted apart. `src/dimer_census.py` (tests in `tests/test_dimer_census.py`).
+  - Window covered: ≥ 400 H+-frames with R_NN in target ± 0.2 Å (what one window gives:
+    4,000 hold steps at 5 fs), from ≥ 2 H+ with ≥ 100 frames each (a window samples one
+    pair).
+  - A run with all four windows covered is dropped; otherwise it runs as designed (cost is
+    per run). 1-4-T always runs (held-out test).
+  - δ covered: frames with R_NN ≤ 2.8 Å fill every 0.1 Å bin of |δ| over [0, 0.5) with
+    ≥ 20 (the δ test's 10 per signed bin, folded) → δ test and δ run dropped. Otherwise the
+    δ test stays; if 1-4-A is dropped, the δ run is made directly.
+  - Residual risk of a dropped run: fewer pair environments than the windows would add;
+    the planned MLMD round (ADR-0105) covers that.
+  - Output registered as a result; decision in the journal.
 - **Toy check before any biased run** (ask first; `src/prep_toy_restraint.py`,
   `inputs/phase1-toy/`): [DMImH][FSI] + DMIm, 40 atoms, from the end of the 4622 EQUIL
   (donor: the DMImH+ whose N–H is closest to an FSI; acceptor: nearest neutral N3; R_NN
@@ -128,3 +151,8 @@ labels (ADR-0104).
 ## Results
 - Jobs: 4622 (1:4 at 400 K; n12, `EPYC_9734`, 224 MPI × 2; submitted 2026-12-11 07:54;
   run dir at `d7e476d`). No output analysed yet.
+- Toy check, job 4650 (n12, 112 × 2, 27 min, 2026-12-15; run dir at `b4e588f`): (1) the
+  target follows R0 ∓ 0.005 Å/fs (relative error < 1e-6, both signs) and is held from step
+  120; (2) the restart carries the grown target; (3) mean R_NN(long) − R_NN(short), steps
+  121–200: +0.52 Å. Passed. The Lagrange-multiplier log is zero for restraints and writes
+  one file per step: left out of the biased-run inputs.
