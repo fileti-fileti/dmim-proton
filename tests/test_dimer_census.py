@@ -72,6 +72,16 @@ class RulesTest(unittest.TestCase):
         extra = [(1, 2.9, 0.05)] * 100 + [(1, 2.7, 0.55)] * 100 + [(1, None, None)]
         self.assertEqual(dc.delta_rule(recs[1:] + extra)[0], [19, 20, 20, 20, 20])
 
+    def test_scan_finds_the_first_uncovered_target(self):
+        recs = [(h, r, 0.6) for r in (2.9, 3.0, 3.1) for h in (1, 2) for _ in range(200)]
+        res, first = dc.scan(recs, [2.9, 3.0, 3.1, 3.2, 3.3, 3.4])
+        self.assertEqual([res[t][2] for t in (2.9, 3.0, 3.1, 3.2, 3.3, 3.4)],
+                         [True, True, True, True, True, False])  # 3.3: [3.1, 3.5)
+        self.assertEqual(first, 3.4)
+        self.assertIsNone(dc.scan(recs, [3.0])[1])
+        self.assertEqual(dc.SCAN[0], 2.9)
+        self.assertEqual(dc.SCAN[-1], 4.6)
+
 
 class PoolTest(unittest.TestCase):
     def test_stride_and_stop(self):

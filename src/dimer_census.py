@@ -23,6 +23,8 @@ from swap_na_h import find_n3, mic, norm  # noqa: E402
 RUNS = ROOT / "runs"
 STRIDE = 10          # steps (5 fs), as the frames of the biased runs
 LAST_STEP = 7000     # end of the training pool of the 400 K split
+# Windows of the design the census tested (2026-12-11); the windows chosen after it
+# (2026-12-15) live in src/prep_bias_runs.py.
 WINDOWS = {"1-4": {"1-4-A": (2.6, 2.8, 3.1, 3.8), "1-4-B": (2.7, 2.9, 3.4, 4.4)},
            "1-8": {"1-8-A": (2.6, 2.8, 3.1, 3.8)}}
 HALF_WIDTH = 0.2     # A, window bin = target +- HALF_WIDTH
@@ -33,6 +35,7 @@ DELTA_RNN_MAX = 2.8  # A, frames used for the delta rule
 DELTA_BIN = 0.1      # A
 DELTA_NBINS = 5      # |delta| bins over [0, 0.5)
 DELTA_MIN = 20       # frames per |delta| bin (10 per signed bin of the delta test, folded)
+SCAN = [round(2.9 + 0.1 * k, 1) for k in range(18)]  # A, --scan grid 2.9-4.6
 HEAVY = {"C", "N", "O", "S", "F"}
 N3_BOND = 1.9        # A, bond cutoff for recognising N3 (as src/prep_toy_restraint.py)
 
@@ -123,7 +126,13 @@ def run_census(comp):
             "last_step": steps[-1] if steps else None, "records": records}
 
 
-def report(comp, c):
+def scan(records, targets=SCAN):
+    """Window rule on a grid of targets; first uncovered target (None if all covered)."""
+    res, _ = window_rule(records, targets)
+    return res, next((t for t in targets if not res[t][2]), None)
+
+
+def report(comp, c, with_scan=False):
     recs = c["records"]
     off = sum(1 for _, r, _ in recs if r is None)
     out = {"composition": comp, "run": c["run"], "acidic_H_1based": c["acidic_H_1based"],
@@ -144,6 +153,18 @@ def report(comp, c):
                 MIN_H_FRAMES, "covered" if cov else "not covered"))
         lines.append("  {}: {}".format(name, "DROPPED (all windows covered)" if all_cov
                                        else "runs as designed"))
+    if with_scan:
+        res, first = scan(recs)
+        out["scan"] = {"targets": {"{:.1f}".format(t): {"frames": n, "n_H": len(ph),
+                                                        "top_H_frames": max(ph.values()) if ph else 0,
+                                                        "covered": cov}
+                                 for t, (n, ph, cov) in res.items()},
+                     "first_uncovered": first}
+        for t, (n, ph, cov) in res.items():
+            lines.append("  scan {:.1f} +- {}: {} frames, {} H+, top H+ {} -> {}".format(
+                t, HALF_WIDTH, n, len(ph), max(ph.values()) if ph else 0,
+                "covered" if cov else "not covered"))
+        lines.append("  scan: first uncovered target {}".format(first))
     bins, dcov = delta_rule(recs)
     out["delta"] = {"rnn_max": DELTA_RNN_MAX, "bins_frames": bins, "covered": dcov}
     lines.append("  |delta| bins (R_NN <= {}): {} (need >= {} each) -> {}".format(
@@ -160,8 +181,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("comp", choices=sorted(WINDOWS))
     ap.add_argument("--json", help="write the counts here")
+    ap.add_argument("--scan", action="store_true",
+                    help="also apply the window rule on a 0.1 A grid (2.9-4.6 A)")
     a = ap.parse_args(argv)
-    out, text = report(a.comp, run_census(a.comp))
+    out, text = report(a.comp, run_census(a.comp), a.scan)
     print(text)
     if a.json:
         with open(a.json, "w") as f:
