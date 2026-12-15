@@ -1,0 +1,49 @@
+{
+  "name": "phase1-dimer-census",
+  "registered_at": "2026-12-15T11:45:54+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "4fbe6aa2f7f065eb472aeda32daa4cd6aeb56101",
+  "source_dir": "/home/eudes/dmim-proton-store/runs/phase1-census",
+  "patterns": [
+    "census-*",
+    "COMMIT"
+  ],
+  "files": [
+    {
+      "path": "COMMIT",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-census/COMMIT",
+      "sha256": "951e035ad1bbe468e5499506b50b0001a296694c530f3850afc3af2c8d5f5203",
+      "bytes": 41,
+      "source_mtime": "2026-12-15T11:44:50+00:00"
+    },
+    {
+      "path": "census-1-4.json",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-census/census-1-4.json",
+      "sha256": "65b678a2b664b6a95c1cf5017093c505a8710dad4fb0758db3edf9ec76bd558b",
+      "bytes": 2496,
+      "source_mtime": "2026-12-15T11:45:12+00:00"
+    },
+    {
+      "path": "census-1-4.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-census/census-1-4.txt",
+      "sha256": "9625d3a5550516e53447551f9081d53b73dbc8a9f9fc084911fd28039ac75a6d",
+      "bytes": 789,
+      "source_mtime": "2026-12-15T11:45:12+00:00"
+    },
+    {
+      "path": "census-1-8.json",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-census/census-1-8.json",
+      "sha256": "85f3008ab161ee60ab66d909dd9d612972609a51093ee78421ff342fedc876dc",
+      "bytes": 1112,
+      "source_mtime": "2026-12-15T11:45:25+00:00"
+    },
+    {
+      "path": "census-1-8.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-census/census-1-8.txt",
+      "sha256": "f54188185267104fc40f40737879dfa1d1a6d7ec97e63f0be209d99fd9d6f6c0",
+      "bytes": 483,
+      "source_mtime": "2026-12-15T11:45:25+00:00"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "composition": "1-8",
+ "run": "runs/phase1-400k/hfsi-dmim-1-8",
+ "acidic_H_1based": [
+  517,
+  518,
+  519,
+  520
+ ],
+ "frames": 700,
+ "steps": [
+  10,
+  7000
+ ],
+ "stride": 10,
+ "h_frames": 2800,
+ "h_frames_off_n3": 0,
+ "runs": {
+  "1-8-A": {
+   "windows": {
+    "2.6": {
+     "frames": 1864,
+     "per_H_1based": {
+      "517": 484,
+      "518": 370,
+      "519": 539,
+      "520": 471
+     },
+     "covered": true
+    },
+    "2.8": {
+     "frames": 2553,
+     "per_H_1based": {
+      "517": 635,
+      "518": 653,
+      "519": 609,
+      "520": 656
+     },
+     "covered": true
+    },
+    "3.1": {
+     "frames": 304,
+     "per_H_1based": {
+      "517": 68,
+      "518": 109,
+      "519": 52,
+      "520": 75
+     },
+     "covered": false
+    },
+    "3.8": {
+     "frames": 0,
+     "per_H_1based": {},
+     "covered": false
+    }
+   },
+   "dropped": false
+  }
+ },
+ "delta": {
+  "rnn_max": 2.8,
+  "bins_frames": [
+   32,
+   47,
+   96,
+   183,
+   380
+  ],
+  "covered": true
+ },
+ "rnn_hist_0.1A": {
+  "2.4": 8,
+  "2.5": 153,
+  "2.6": 741,
+  "2.7": 962,
+  "2.8": 632,
+  "2.9": 218,
+  "3.0": 79,
+  "3.1": 7
+ }
+}

@@ -1,0 +1,7 @@
+runs/phase1-400k/hfsi-dmim-1-8: 700 frames (steps 10-7000, every 10), 2800 H+-frames, 0 off N3
+  1-8-A window 2.60 +- 0.2: 1864 frames, 4 H+ with >= 100 -> covered
+  1-8-A window 2.80 +- 0.2: 2553 frames, 4 H+ with >= 100 -> covered
+  1-8-A window 3.10 +- 0.2: 304 frames, 1 H+ with >= 100 -> not covered
+  1-8-A window 3.80 +- 0.2: 0 frames, 0 H+ with >= 100 -> not covered
+  1-8-A: runs as designed
+  |delta| bins (R_NN <= 2.8): [32, 47, 96, 183, 380] (need >= 20 each) -> covered
