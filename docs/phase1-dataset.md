@@ -87,13 +87,21 @@ labels (ADR-0104).
   target ≤ 2.8 Å (forces every 5 fs). If every 0.1 Å bin of δ in [−0.5, +0.5] Å holds
   ≥ 10 frames, no δ windows are added. Otherwise one extra 1:4 run: 4 pairs held at R_NN
   2.7 Å and δ restrained at −0.3, −0.1, +0.1, +0.3 Å, same protocol.
-- **Toy check before any biased run** (ask first; neutral cluster [DMImH][FSI] + DMIm,
-  40 atoms, in a ~15 Å box, seed FORCE_EVAL unchanged; ~20 MD steps with the restraint):
-  the units of `TARGET_GROWTH` (declared `internal_cp2k`), from R_NN computed on the
-  positions along the pull. Whether `MOTION/PRINT/FORCES` includes the restraint force no
-  longer matters: AIMD forces are not labels (ADR-0104). Answered from the input
-  reference: form K(x − x0)², `INTERMOLECULAR` exists. Waits for the first free node
-  (owner, 2026-12-11).
+- **Toy check before any biased run** (ask first; `src/prep_toy_restraint.py`,
+  `inputs/phase1-toy/`): [DMImH][FSI] + DMIm, 40 atoms, from the end of the 4622 EQUIL
+  (donor: the DMImH+ whose N–H is closest to an FSI; acceptor: nearest neutral N3; R_NN
+  4.90 Å); 15 Å box (image gap 4.26 Å); seed FORCE_EVAL + the R_NN `COLVAR`; MD block of
+  the 400 K PROD. Two 200-step runs, same start: target R0 ∓ 0.005 Å/fs
+  (`TARGET_GROWTH [angstrom*fs^-1]`) to R0 ∓ 0.3 Å (`TARGET_LIMIT`; step 120 if
+  honoured); `K [kcalmol*angstrom^-2] 40`. Inputs pass `cp2k.psmp --check` (2026-12-15).
+  Readout fixed before the run: (1) target in the restart history: rate within 1 % of
+  0.005 Å/fs, both signs, stops at the limit; (2) does the restart carry the grown target
+  (a resubmitted biased run must resume its pull)? (3) mean R_NN(long) − R_NN(short),
+  steps 121–200, > 0 (`src/rnn_series.py`). Changed 2026-12-15 (owner's ok) from ~20
+  steps read from positions: 10 fs moves R_NN ~0.02 Å [Inf], too little to tell the units
+  apart. Whether `MOTION/PRINT/FORCES` includes the restraint force no longer matters: AIMD
+  forces are not labels (ADR-0104). Answered from the input reference: form K(x − x0)²,
+  `INTERMOLECULAR` exists.
 - **Expected cost** [Inf]: 4 runs × 5,000 steps; n12 with 224 × 2 at ~4.5–5 s/step →
   ~6–7 h per run, ~26 h in all; old nodes at the seed rates → ~21–26 h per run.
 
