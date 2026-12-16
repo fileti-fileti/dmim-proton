@@ -431,6 +431,7 @@ only after a Crossref/arXiv check.
 33. Stoimenovski, Izgorodina, MacFarlane. Ionicity and proton transfer in protic ionic liquids. PCCP 2010 [DOI UNVERIFIED]
 34. UMA: a family of universal models for atoms. arXiv:2506.23971; and OMol25-trained potential for electrolyte solvation, J. Phys. Chem. Lett. (2026). doi:10.1021/acs.jpclett.6c01037
 35. Lenarcik, Ojczenasz. J. Heterocycl. Chem. 39 (2002). doi:10.1002/jhet.5570390206 (as cited in [8] SI; UNVERIFIED)
+36. Kostal, Mason, Martinez-Seara, Jungwirth. Common cations are not polarizable: effects of dispersion correction on hydration structures from ab initio molecular dynamics. J. Phys. Chem. Lett. 14, 4403–4408 (2023). doi:10.1021/acs.jpclett.3c00856 (Crossref-checked 2026-12-16)
 
 ## Search protocol (40 queries, 2026-12-10)
 

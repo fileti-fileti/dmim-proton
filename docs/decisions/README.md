@@ -28,6 +28,7 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0103](0103-targeted-dataset-no-iterative-al.md) | Targeted dataset instead of iterative active learning | Accepted; AIMD forces as labels superseded by 0104; corrections superseded by 0105 |
 | [0104](0104-labels-from-single-points.md) | Labels from single points with stress, dipole and charges | Accepted |
 | [0105](0105-directed-mlmd-round.md) | One planned MLMD round (directed cycle) before production | Accepted |
+| [0106](0106-no-d3-on-metal-cations.md) | No D3 on pairs that involve a metal cation | Accepted |
 
 ## Template
 

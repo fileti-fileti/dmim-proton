@@ -7,7 +7,8 @@ figure" marks values taken from a plot (approximate). None is a project claim. E
 ends with what it changes for P1 (objectivity rule: only what moves a decision).
 
 Status (2026-12-10): read in full [4], [6], [7] (SI in the first reading), [8] (main text,
-SI pp. 1–13 and 27–47), [9] + SI, [12] + SI, [13] + SI, [22] (paper 1). Not read: [8] SI
+SI pp. 1–13 and 27–47), [9] + SI, [12] + SI, [13] + SI, [22] (paper 1); [36]
+(2026-12-16, SI not read). Not read: [8] SI
 pp. ~14–26 (`munoz2026-pnas-si_Parte2.pdf`, 12 MB, too large for the PDF reader; by its
 page range, experimental figures).
 
@@ -209,3 +210,27 @@ only structural path is the relay between N-alkyl bases.
   NaFSI/MIm 1:4 η 13.4 ± 2.0 cP, σ 2.83 ± 0.01 mS/cm.
 - **For P1:** an AIMD H+ vs Na+ comparison can only be structural; Na dynamics must come
   from the MLMD (D1).
+
+## [36] Kostal, Mason, Martinez-Seara, Jungwirth, JPCL 14, 4403 (2023) — D3 on metal cations
+
+Read in full 2026-12-16 (`kostal2023-jpcl.pdf`; SI not read).
+- **Problem:** D3 gives a cation the C6 of its neutral atom; polarizability of Na 24 Å³ vs
+  Na+ 0.18 Å³ (p. 4403). D4 only slightly reduces the artifact (p. 4404, SI).
+- **Gas phase (Fig. 1):** revPBE-D3 vs CCSD(T) (def2-TZVPP, counterpoise): spurious
+  stabilization of 10–30 kJ/mol near the neutral-pair vdW minima, cation–water at 3–4 Å
+  and cation–cation at 4–5 Å; revPBE without D3 follows CCSD(T). Relative effect larger
+  for Na+ and K+ (weaker electrostatics) than for Li+ and Ca2+.
+- **AIMD (Table 1, Figs. 2–3):** CP2K 9.1, revPBE, D3 two-body with zero damping, TZV2P,
+  400 Ry, GTH, NVT 300 K. D3 on Na+: Na–O peak 2.48 vs 2.43 Å (experiment 2.38), CN 6.04
+  vs 5.32 at infinite dilution (experiment 5), 5.63 vs 5.19 in 4 M NaCl; Na–Na first
+  peak much higher; Na–Cl first maximum and minimum shifted by ~0.2–0.3 Å. K+ larger
+  (CN 7.70 vs 6.39, experiment 6.1); K+ structure factor agrees better with neutron data
+  without D3 on K (Fig. 5).
+- **Fix:** zero D3 for every pair that involves the metal cation; keep it for molecules
+  and anions.
+- **For P1:** our D3 is the same variant (`TYPE DFTD3`, zero damping, two-body) and the
+  Na C6 do not depend on the functional, so the artifact is present in BLYP-D3; its size
+  differs through the damping parameters [Inf]. Paper 1 ([22]) ran D3 on Na; the owner's
+  2026 reruns exclude it (`D3_EXCLUDE_KIND 7`, `docs/legacy-data.md`). Not tested on
+  molecular cations (DMImH+). Decision: ADR-0106 (D3 off for pairs with a metal cation
+  in every label).
