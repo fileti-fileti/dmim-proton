@@ -1,0 +1,9 @@
+# Phase 0a (i) single point (docs/phase0a-label-settings.md): frame @FRAME@, run @RUN@.
+# @DESCRIPTION@
+# Written by src/prep_label_test.py from inputs/phase0b-seeds/force_eval.inc.
+&GLOBAL
+  PROJECT @RUN@
+  RUN_TYPE ENERGY_FORCE
+  PRINT_LEVEL LOW
+&END GLOBAL
+@FORCEEVAL@
