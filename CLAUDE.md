@@ -162,23 +162,25 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   400 K 1:1: job 4648 (n09, 64 MPI x 2) cancelled at PROD step 5,503 (owner's ok,
   2026-12-16) and continued from `PROD-1.restart` as job 4661 (n12, 112 MPI x 2; same
   `job.sh`, sbatch flags `-p EPYC_9734 -n 112 --cpus-per-task=2 --nodelist=n12`).
-  Biased runs 1-4-A/T/B, 1-8-A (4651-4654, n12, 112 x 2) done 2026-12-16; toy check 4650
-  passed; δ test dropped by the dimer census (`docs/phase1-dataset.md`). ADR-0105: one
-  planned MLMD round. No labels yet: single points with forces, stress, dipole and
-  charges (ADR-0104). `sdumont.yaml` still has `unknown` fields.
+  PROD step 5,961 at 08:20, 5.4 s/step. Biased runs 1-4-A/T/B, 1-8-A (4651-4654) done.
+  Phase 0a (i) running: jobs 4662-4669 (frames F1-F8, n12, 112 x 2, run dirs at
+  `62b3afe`), doc `docs/phase0a-label-settings.md` approved with its rule fixed. ADR-0105:
+  one planned MLMD round; ADR-0106: no D3 on pairs with a metal cation. No labels yet
+  (ADR-0104). `sdumont.yaml` still has `unknown` fields.
 - Now:
-  - [neumann] Watch 4661; a killed job is resubmitted with the same flags after the owner's ok.
+  - [neumann] Watch 4661 and 4662-4669; a killed job is resubmitted with the same flags after
+    the owner's ok.
+  - [neumann] `src/label_test_report.py` + tests (energies, forces, stress, timings; table and
+    verdict of the Phase 0a rule); run it when F1-F8 end; register
+    `results/phase0a-label-settings/`.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
-  - [neumann] Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
-    stress on a few seed frames), criterion fixed first; it fixes the single-point label
-    input (forces, stress, dipole, charges; ADR-0104) and its cost per frame.
 - Later:
   - [neumann] Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
     must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
   - [neumann] Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
-    `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at BLYP-D3
-    (ADR-0104).
+    `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at the Phase 0a
+    label input (ADR-0104; D3 off on Na, ADR-0106).
   - [laptop] Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
     (one VPN at a time).
   - [sdumont] MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
@@ -208,6 +210,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-16, end-of-session commit on top of `b00f9bf`
+- Last sync — neumann: 2026-12-16, end-of-session commit on top of `62b3afe`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

@@ -48,3 +48,7 @@ One line per term.
 - **Training pool (400 K)**: PROD steps 1–7,000 of each 400 K run, the only part used for training or any choice; 7,001–8,000 unused, 8,001–10,000 test (`docs/phase1-dataset.md`).
 - **Dimer census**: per H+ and frame of a 400 K training pool, R_NN to the nearest free N3 and |δ|; decides which R_NN windows the unbiased AIMD already covers (`src/dimer_census.py`).
 - **Window, pull, hold**: an R_NN target of a biased run; the 1,000 steps in which the restraint target moves from the start R_NN to the window, then the 4,000 steps held there (`docs/phase1-dataset.md`).
+- **Label-settings test (S0–S4, R; F1–F8)**: Phase 0a (i): five basis/cutoff settings against the reference R (TZV2P 600/60 Ry) on eight frames, rule fixed before the runs (`docs/phase0a-label-settings.md`).
+- **Shared-proton frame (F7)**: the 400 K 1:4 training-pool frame with the smallest |δ| among the H+ with R_NN ≤ 2.8 Å (`src/prep_label_test.py`).
+- **Pulay stress**: spurious stress from an incomplete basis set or grid; the suspected cause [Inf] of the large negative pressures at the AIMD settings (`docs/phase0a-label-settings.md`).
+- **Cationic D3 exclusion**: D3 switched off for every pair with a metal cation (`D3_EXCLUDE_KIND`), since D3 gives the cation the C6 of its neutral atom (ref [36]; ADR-0106).

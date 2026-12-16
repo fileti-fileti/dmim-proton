@@ -15,6 +15,31 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-16 — neumann — 4648 moved to n12; Phase 0a doc, ADR-0106; label test submitted
+- Goal: close the 2026-12-15 session; Phase 0a (i) doc, inputs and runs.
+- Done: `/start-session` found 2026-12-15 not closed: push of 9 commits
+  (`b132ec2..b00f9bf`); closing commit `7334e91` (ledger 4648-4654, toy result), pushed.
+  Job 4648 (400 K 1:1, n09, 64 x 2) cancelled at PROD step 5,503 after 1-22:01:45 (owner's
+  ok) and continued from `PROD-1.restart` as 4661 (n12, 112 x 2, same `job.sh` with sbatch
+  flags): restart, `.ener` and positions aligned at 5,503; resumed at 5,504 with no
+  duplicate frame; 5.4 s/step vs 15.0 on n09. `4372162`: `docs/phase0a-label-settings.md`
+  (approved), ADR-0106, ref [36] (Crossref-checked; PDF in `data/background/papers/`).
+  `62b3afe`: `src/prep_label_test.py` + 14 tests, `inputs/phase0a-labels/`; run dirs
+  `runs/phase0a-labels/F1`-`F8` at `62b3afe`, 50 inputs pass `cp2k.psmp --check`. Jobs
+  4662-4669 (F1-F8, n12, 112 x 2) submitted 08:17 (owner's ok): 4662 running, its S0
+  ended in 50 s with energy, forces, stress, dipole and both charge sets printed;
+  4663-4669 pending (n12 full).
+- Results: none (Phase 0a output not read; its rule was fixed first).
+- Decisions (owner, 2026-12-16): move 4648 to n12 at 112 x 2; Phase 0a doc approved
+  (settings S0-S4 and R, TZVP 450/600 added to the BRAINSTORM grid; frames F1-F8; rule;
+  stress check; print keys; EPS_SCF 1e-7); ADR-0106 (D3 off for every pair with a metal
+  cation, after ref [36]).
+- Problems: the 2026 NaFSI reruns at the AIMD settings average −27.3/−16.3/−16.8 kbar
+  (1:1/1:4/1:8; `~/aveiro/DMim/{11,14,18}/PRODUCTION.out`) [Inf: Pulay stress], so stress
+  labels depend on Phase 0a. `BASIS_MOLOPT` has no TZVP/TZV2P for Na: Na stays at
+  DZVP-MOLOPT-SR (residual risk in the doc). n09 and n11 idle: nothing ready for them.
+- Next: `src/label_test_report.py` + tests; read Phase 0a when 4662-4669 end; watch 4661.
+
 ## 2026-12-15 — neumann — Toy check passed; dimer census; four biased runs done
 - Goal: toy check of the R_NN restraint, `prep_bias_runs.py`, then the biased runs.
 - Done: `b4e588f` toy check (inputs, prep, R_NN reader, tests), job 4650 (n12, 112 x 2,
