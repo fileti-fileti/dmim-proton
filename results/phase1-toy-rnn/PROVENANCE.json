@@ -1,0 +1,73 @@
+{
+  "name": "phase1-toy-rnn",
+  "registered_at": "2026-12-15T12:02:31+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "b00f9bfc40332e00b2e40fb65eaa08a1553453a6",
+  "source_dir": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint",
+  "patterns": [
+    "RUN_INFO.json",
+    "TOY-*.inp",
+    "TOY-*-1.ener",
+    "toy-targets.txt",
+    "rnn-*.txt"
+  ],
+  "files": [
+    {
+      "path": "RUN_INFO.json",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/RUN_INFO.json",
+      "sha256": "0494efa020daf8d250665a003dc82bb819f3dec4c57d2145fb3bb60f56eb4eda",
+      "bytes": 1959,
+      "source_mtime": "2026-12-15T11:15:08+00:00"
+    },
+    {
+      "path": "TOY-long-1.ener",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/TOY-long-1.ener",
+      "sha256": "71b9f07d39ecdea8b156d55dfd5f8527c0e15a2bb95031a7aa39bb2dd7e23b83",
+      "bytes": 26462,
+      "source_mtime": "2026-12-15T11:42:33+00:00"
+    },
+    {
+      "path": "TOY-long.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/TOY-long.inp",
+      "sha256": "42597640787b9c320586acf71f9babe572ce0da4d17b5d9ba4cfee2b39c671a7",
+      "bytes": 1380,
+      "source_mtime": "2026-12-15T11:15:07+00:00"
+    },
+    {
+      "path": "TOY-short-1.ener",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/TOY-short-1.ener",
+      "sha256": "a9a436e9f000868bbf47b4e69089edb45ac396274a2b7f2d7bab4f1cdd50152a",
+      "bytes": 26462,
+      "source_mtime": "2026-12-15T11:28:55+00:00"
+    },
+    {
+      "path": "TOY-short.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/TOY-short.inp",
+      "sha256": "fd80be3590279670bebac29aa751454ac77007c4965c17ee8011cf7336f84baa",
+      "bytes": 1382,
+      "source_mtime": "2026-12-15T11:15:07+00:00"
+    },
+    {
+      "path": "rnn-long.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/rnn-long.txt",
+      "sha256": "a66e00ace6ae848869f5b46e1a7fc19279b8b769f3d1445c04387c1033dcb52b",
+      "bytes": 4846,
+      "source_mtime": "2026-12-15T12:02:31+00:00"
+    },
+    {
+      "path": "rnn-short.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/rnn-short.txt",
+      "sha256": "dbb66d93dcc52ef335dd87efc8a10b10b3445fef98dc1ce5a5085942fbdbdf66",
+      "bytes": 4846,
+      "source_mtime": "2026-12-15T12:02:31+00:00"
+    },
+    {
+      "path": "toy-targets.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint/toy-targets.txt",
+      "sha256": "106d863d7956e1970b10fea139c42307bdf31be0ed4330076d5a812e3eca5d41",
+      "bytes": 8343,
+      "source_mtime": "2026-12-15T12:02:31+00:00"
+    }
+  ]
+}

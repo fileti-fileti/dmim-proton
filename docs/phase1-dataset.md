@@ -173,3 +173,9 @@ labels (ADR-0104).
 - Dimer census (2026-12-15, `results/phase1-dimer-census/`, commit `4fbe6aa`): no run
   dropped (uncovered: 1-4-A 3.8; 1-4-B 3.4, 4.4; 1-8-A 3.1, 3.8); δ covered in both boxes
   → δ test and δ run dropped.
+- 400 K 1:8, job 4649 (n12, 112 × 2): COMPLETED 2026-12-15 (EQUIL 5,000 + PROD 10,000).
+  400 K 1:1: job 4648 (n09, 64 × 2) cancelled at PROD step 5,503 (owner's ok,
+  2026-12-16), continued from `PROD-1.restart` as job 4661 (n12, 112 × 2; same `job.sh`,
+  sbatch flags `-p EPYC_9734 -n 112 --cpus-per-task=2 --nodelist=n12`).
+- Biased runs, n12 `EPYC_9734`, 112 MPI × 2, run dirs at `b00f9bf`: 4651 1-4-A, 4652
+  1-4-T, 4653 1-4-B, 4654 1-8-A; 5,000 steps each, COMPLETED 2026-12-15/16. Not analysed.

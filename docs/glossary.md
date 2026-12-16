@@ -40,6 +40,11 @@ One line per term.
 - **Label settings**: basis set, cutoff and SCF settings of the CP2K label input at the fixed label level (ADR-0102; Phase 0a).
 - **Metathesis route**: [DMImH]Cl + LiFSI in water → [DMImH][FSI] + LiCl; makes the PIL without free HFSI (ref [4]).
 - **R_NN**: distance between the donor N3 (of a DMImH+) and the acceptor N3 (of a neutral DMIm); the dimer-formation coordinate biased in Phase 1, symmetric in donor and acceptor, so the proton stays free (`docs/phase1-dataset.md`).
-- **Targeted dataset**: the H+ training set built in one pass from 300 K, 400 K and R_NN-biased AIMD, with labels added only where a validation fails (ADR-0103); replaces iterative active learning.
+- **Targeted dataset**: the H+ training set built in one pass from 300 K, 400 K and R_NN-biased AIMD, with labels added only where a validation fails (ADR-0103); replaces iterative active learning. Amended by ADR-0105 (one planned MLMD round).
 - **Label (single point)**: a CP2K single point at the label input, printing energy, forces, stress, dipole and charges; AIMD supplies only the geometry (ADR-0104).
 - **MLMD-frame force test**: single points on frames from the ns MLMD of the model under test, error compared with the held-out AIMD test; checks that the training set covers what the MLMD visits (BRAINSTORM §8).
+- **Directed cycle (planned MLMD round)**: model 0 runs MLMD at every P1 state; frames picked from positions (U, T) are labelled and train model 1; a second round only after a failed validation (ADR-0105).
+- **U / T frames**: uniform frames at a fixed stride (error estimate, then training) and targeted frames with H+ events or volume extremes (training only) of a planned MLMD round (ADR-0105).
+- **Training pool (400 K)**: PROD steps 1–7,000 of each 400 K run, the only part used for training or any choice; 7,001–8,000 unused, 8,001–10,000 test (`docs/phase1-dataset.md`).
+- **Dimer census**: per H+ and frame of a 400 K training pool, R_NN to the nearest free N3 and |δ|; decides which R_NN windows the unbiased AIMD already covers (`src/dimer_census.py`).
+- **Window, pull, hold**: an R_NN target of a biased run; the 1,000 steps in which the restraint target moves from the start R_NN to the window, then the 4,000 steps held there (`docs/phase1-dataset.md`).

@@ -1,0 +1,56 @@
+# Toy check of the R_NN restraint (docs/phase1-dataset.md, dimer bias): neutral
+# [DMImH][FSI] + DMIm cluster (40 atoms) in a 15 A box, seed FORCE_EVAL plus one COLVAR
+# (R_NN, colvar.inc). MD block as the 400 K PROD (NVT, Nose 100 fs, 0.5 fs, 400 K), 200 steps.
+# The target starts at R_NN of the start frame and moves at TARGET_GROWTH until TARGET_LIMIT;
+# read as A/fs, the limit is reached at step 120 (60 fs). Filled by src/prep_toy_restraint.py.
+@INCLUDE force_eval.inc
+&GLOBAL
+  PROJECT TOY-long
+  RUN_TYPE MD
+  PRINT_LEVEL LOW
+  FFTW_PLAN_TYPE EXHAUSTIVE
+&END GLOBAL
+&MOTION
+  &MD
+    ENSEMBLE NVT
+    STEPS 200
+    TIMESTEP 0.5
+    &THERMOSTAT
+      TYPE NOSE
+      &NOSE
+        TIMECON 100.00
+      &END NOSE
+    &END THERMOSTAT
+    TEMPERATURE 400
+  &END MD
+  &CONSTRAINT
+    &COLLECTIVE
+      COLVAR 1
+      INTERMOLECULAR .TRUE.
+      TARGET [angstrom] 4.9021
+      TARGET_GROWTH [angstrom*fs^-1] 0.0050
+      TARGET_LIMIT [angstrom] 5.2021
+      &RESTRAINT
+        K [kcalmol*angstrom^-2] 40.0
+      &END RESTRAINT
+    &END COLLECTIVE
+    &LAGRANGE_MULTIPLIERS
+      &EACH
+        MD 1
+      &END EACH
+    &END LAGRANGE_MULTIPLIERS
+  &END CONSTRAINT
+  &PRINT
+    &RESTART
+      BACKUP_COPIES 0
+      &EACH
+        MD 1
+      &END EACH
+    &END RESTART
+    &RESTART_HISTORY
+      &EACH
+        MD 10
+      &END EACH
+    &END RESTART_HISTORY
+  &END PRINT
+&END MOTION

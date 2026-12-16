@@ -1,0 +1,93 @@
+{
+ "commit": "665fc7e44b4914e334020d65c01771136665bb10",
+ "created": "2026-12-15T08:15:07",
+ "machine": "neumann",
+ "partition": "EPYC_9734",
+ "node": "n12",
+ "layout": "112 MPI x 2 threads",
+ "cp2k_module": "cp2k/2024.1-gcc-12.2.0-iy4ur5k",
+ "source": {
+  "run": "runs/phase1-400k/hfsi-dmim-1-4",
+  "xyz": "runs/phase1-400k/hfsi-dmim-1-4/EQUIL-pos-1.xyz",
+  "xyz_sha256": "f192a0891100a4af1f7649e22ed6a0c44a4176fac59158c25a66055fedbfc843",
+  "frame": "i =     5000, time =     2500.000, E =     -2837.0638664002",
+  "cell_A": 18.2,
+  "donor_atoms": [
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   559
+  ],
+  "fsi_atoms": [
+   499,
+   500,
+   501,
+   502,
+   503,
+   504,
+   505,
+   506,
+   507
+  ],
+  "acceptor_atoms": [
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   357,
+   358,
+   359,
+   360
+  ],
+  "n_donor": 152,
+  "h": 559,
+  "n_acceptor": 347,
+  "d_h_fsi_A": 1.794
+ },
+ "cluster": {
+  "n_atoms": 40,
+  "box_A": 15.0,
+  "image_gap_A": 4.256,
+  "colvar_atoms": [
+   2,
+   27
+  ],
+  "r_nn_start_A": 4.9021
+ },
+ "expected_if_A_per_fs": {
+  "TOY-short": {
+   "target_A": "4.9021 -0.0050 * t_fs until step 120, then 4.6021"
+  },
+  "TOY-long": {
+   "target_A": "4.9021 +0.0050 * t_fs until step 120, then 5.2021"
+  }
+ },
+ "inputs_sha256": {
+  "force_eval.inc": "2d498bdde850577321d65b8404e4e673612404dc779215e78ae98b8e181cc994",
+  "colvar.inc": "41f4178d0ae0dbdb5fe052873bfa0a22f46d6ff1ac1a973e048acaa85dce294d",
+  "cell.inc": "4ac7683e7f8df56beaeea4736b0a666c26943b21f265c66f479ce282bbb02764",
+  "coords.inc": "e19ced13778933af728f9b62238020bbf39547ecb2317311a9f0755f04c637d7",
+  "job.sh": "ee09ad47bb867aefbc2c9adaf769fd1bc0a4f921aa44cd3e1ea2974e026227bd",
+  "TOY-short.inp": "fd80be3590279670bebac29aa751454ac77007c4965c17ee8011cf7336f84baa",
+  "TOY-long.inp": "42597640787b9c320586acf71f9babe572ce0da4d17b5d9ba4cfee2b39c671a7"
+ }
+}

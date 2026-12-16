@@ -157,30 +157,23 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-14 — neumann
-- State: seeds 4618-4620 (300 K) and 400 K DMIm 1:4 (4622) done, PROD 5 ps each.
-  400 K 1:1, job 4648 (n09, 64 MPI x 2), and 400 K 1:8, job 4649 (n12, 112 MPI x 2, half
-  node), submitted 2026-12-14 at `f96d9f4`; running, EQUIL at 16.0 and 5.7 s/step, [Inf]
-  ~67 h and ~24 h in all (journal 2026-12-14, neumann recap). No labels yet: single
-  points with forces, stress, dipole and charges (ADR-0104). MLMD-frame force test in the
-  P1 validations (BRAINSTORM §8).
-  Dimer-bias design approved; toy-check inputs not written. SDumont clone checked
-  2026-12-14 (fsck, in sync with GitHub, store symlinks, tests); `sdumont.yaml` still has
-  `unknown` fields. Tasks carry machine tags (2026-12-14).
+- Updated: 2026-12-16 — neumann
+- State: seeds 4618-4620 (300 K), 400 K 1:4 (4622) and 1:8 (4649) done, PROD 5 ps each.
+  400 K 1:1: job 4648 (n09, 64 MPI x 2) cancelled at PROD step 5,503 (owner's ok,
+  2026-12-16) and continued from `PROD-1.restart` as job 4661 (n12, 112 MPI x 2; same
+  `job.sh`, sbatch flags `-p EPYC_9734 -n 112 --cpus-per-task=2 --nodelist=n12`).
+  Biased runs 1-4-A/T/B, 1-8-A (4651-4654, n12, 112 x 2) done 2026-12-16; toy check 4650
+  passed; δ test dropped by the dimer census (`docs/phase1-dataset.md`). ADR-0105: one
+  planned MLMD round. No labels yet: single points with forces, stress, dipole and
+  charges (ADR-0104). `sdumont.yaml` still has `unknown` fields.
 - Now:
-  - [neumann] Watch 4648 and 4649; a killed job is resubmitted unchanged after the owner's ok.
+  - [neumann] Watch 4661; a killed job is resubmitted with the same flags after the owner's ok.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
-  - [neumann] Toy check of the R_NN restraint (`TARGET_GROWTH` units): inputs, then submit on
-    free CPUs of n12 after the owner's ok (n12 full on 2026-12-14: 4649 + hvr-c 4643/4644).
-  - [neumann] `src/prep_bias_runs.py` (pair selection, inputs per `docs/phase1-dataset.md`) + tests;
-    1-4-A from the end of the 4622 EQUIL.
   - [neumann] Phase 0a (i): doc + inputs of the label-settings test (basis, cutoff; forces and
     stress on a few seed frames), criterion fixed first; it fixes the single-point label
     input (forces, stress, dipole, charges; ADR-0104) and its cost per frame.
 - Later:
-  - [neumann] Biased runs 1-4-B, 1-4-T (from 4622) and 1-8-A (from the end of the 4649 EQUIL),
-    after 1-4-A and the δ test.
   - [neumann] Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
     must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
   - [neumann] Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
@@ -202,8 +195,9 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
-  - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days) and 4619 (269,571 s)
-    ran there unkilled; drop the note in `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
+  - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days), 4619 (269,571 s) and
+    4648 (1-22:01:45, cancelled by the owner) ran there unkilled; drop the note in
+    `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
   - Im seed on n12: same 224 MPI x 2 as job 4622?
   - D5-D7 (BRAINSTORM §11; D7 now only for the optional error bar); approval of the
     interview summary (journal, project start).
@@ -214,6 +208,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-14, end-of-session commit on top of `09662c5`
+- Last sync — neumann: 2026-12-16, end-of-session commit on top of `b00f9bf`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

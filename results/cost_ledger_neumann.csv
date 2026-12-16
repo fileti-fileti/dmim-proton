@@ -3,3 +3,10 @@ neumann,4618,seed-1-1,batch,COMPLETED,0:0,2026-12-10T23:35:29,2026-12-13T14:41:3
 neumann,4619,seed-1-4,batch,COMPLETED,0:0,2026-12-10T23:35:29,2026-12-14T02:28:20,269571,128,n09,/home/eudes/dmim-proton-store/runs/phase0b-seeds/hfsi-dmim-1-4,9584.7467,core-hours,2026-12-14T13:07:29+00:00
 neumann,4620,seed-1-8,batch,COMPLETED,0:0,2026-12-10T23:35:29,2026-12-13T17:26:23,237054,96,n11,/home/eudes/dmim-proton-store/runs/phase0b-seeds/hfsi-dmim-1-8,6321.4400,core-hours,2026-12-14T13:07:29+00:00
 neumann,4622,400k-1-4,EPYC_9734,COMPLETED,0:0,2026-12-11T07:54:36,2026-12-12T01:10:42,62166,448,n12,/home/eudes/dmim-proton-store/runs/phase1-400k/hfsi-dmim-1-4,7736.2133,core-hours,2026-12-14T13:07:29+00:00
+neumann,4650,toy-rnn,EPYC_9734,COMPLETED,0:0,2026-12-15T08:15:15,2026-12-15T08:42:33,1638,224,n12,/home/eudes/dmim-proton-store/runs/phase1-toy/rnn-restraint,101.9200,core-hours,2026-12-15T12:01:58+00:00
+neumann,4649,400k-1-8,EPYC_9734,COMPLETED,0:0,2026-12-14T09:42:12,2026-12-15T09:37:31,86119,224,n12,/home/eudes/dmim-proton-store/runs/phase1-400k/hfsi-dmim-1-8,5358.5156,core-hours,2026-12-16T10:30:29+00:00
+neumann,4651,bias-1-4-A,EPYC_9734,COMPLETED,0:0,2026-12-15T09:00:01,2026-12-15T18:08:08,32887,224,n12,/home/eudes/dmim-proton-store/runs/phase1-bias/1-4-A,2046.3022,core-hours,2026-12-16T10:30:29+00:00
+neumann,4652,bias-1-4-T,EPYC_9734,COMPLETED,0:0,2026-12-15T09:37:31,2026-12-15T18:46:07,32916,224,n12,/home/eudes/dmim-proton-store/runs/phase1-bias/1-4-T,2048.1067,core-hours,2026-12-16T10:30:29+00:00
+neumann,4653,bias-1-4-B,EPYC_9734,COMPLETED,0:0,2026-12-15T18:08:08,2026-12-16T03:17:32,32964,224,n12,/home/eudes/dmim-proton-store/runs/phase1-bias/1-4-B,2051.0933,core-hours,2026-12-16T10:30:29+00:00
+neumann,4654,bias-1-8-A,EPYC_9734,COMPLETED,0:0,2026-12-15T18:46:07,2026-12-16T03:15:59,30592,224,n12,/home/eudes/dmim-proton-store/runs/phase1-bias/1-8-A,1903.5022,core-hours,2026-12-16T10:30:29+00:00
+neumann,4648,400k-1-1,batch,CANCELLED by 1004,0:0,2026-12-14T09:31:02,2026-12-16T07:32:47,165705,128,n09,/home/eudes/dmim-proton-store/runs/phase1-400k/hfsi-dmim-1-1,5891.7333,core-hours,2026-12-16T10:35:35+00:00

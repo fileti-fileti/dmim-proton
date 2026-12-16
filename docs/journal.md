@@ -15,6 +15,25 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-15 — neumann — Toy check passed; dimer census; four biased runs done
+- Goal: toy check of the R_NN restraint, `prep_bias_runs.py`, then the biased runs.
+- Done: `b4e588f` toy check (inputs, prep, R_NN reader, tests), job 4650 (n12, 112 x 2,
+  27 min); `665fc7e` ADR-0105; `4fbe6aa` dimer census rule + script, `9626ace`/`ece23e8`
+  census registered (0.1 A scan); `5346c9a` training windows after the census; `4a0d393`
+  census outcome; `0237187` `src/prep_bias_runs.py` + tests; `b00f9bf` pair-selection
+  decisions. Biased runs submitted at `b00f9bf` (n12, 112 x 2, two at a time): 4651 1-4-A,
+  4652 1-4-T, 4653 1-4-B, 4654 1-8-A, all COMPLETED 0:0 by 2026-12-16 03:17, 5,000 steps,
+  PROGRAM ENDED, empty .err. 4649 (400 K 1:8) COMPLETED 0:0 2026-12-15 09:37.
+  Session closed on 2026-12-16 (push of the 9 commits, ledger, `results/phase1-toy-rnn/`).
+- Results: toy check passed; census: no run dropped, δ covered in 1:4 and 1:8
+  (`docs/phase1-dataset.md`, Results). Biased-run output not analysed.
+- Decisions (owner, 2026-12-15): ADR-0105; census rule; toy readout changed before the
+  run; training windows on a 0.2 A grid from the first uncovered R_NN; 1-8-A 4.3 and
+  1-4-B 4.6 dropped; 1-4-B excludes the 1-4-A pair atoms; δ test and δ run dropped.
+- Problems: biased runs took 30,592-32,964 s each vs [Inf] 6-7 h in the doc (two
+  112 x 2 jobs sharing n12). Session not closed on 2026-12-15.
+- Next: Phase 0a (i); watch 4648.
+
 ## 2026-12-14 — neumann — Recap; 4648 and 4649 progress
 - Goal: session recap after the SDumont session; check the 400 K jobs.
 - Done: `/start-session`: fast-forward pull `072f6b8..09662c5` (SDumont end-of-session:
