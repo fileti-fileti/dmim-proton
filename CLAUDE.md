@@ -157,22 +157,24 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-16 — neumann
+- Updated: 2026-12-17 — neumann
 - State: seeds 4618-4620 (300 K), 400 K 1:4 (4622) and 1:8 (4649) done, PROD 5 ps each.
-  400 K 1:1: job 4648 (n09, 64 MPI x 2) cancelled at PROD step 5,503 (owner's ok,
-  2026-12-16) and continued from `PROD-1.restart` as job 4661 (n12, 112 MPI x 2; same
-  `job.sh`, sbatch flags `-p EPYC_9734 -n 112 --cpus-per-task=2 --nodelist=n12`).
-  PROD step 5,961 at 08:20, 5.4 s/step. Biased runs 1-4-A/T/B, 1-8-A (4651-4654) done.
-  Phase 0a (i) running: jobs 4662-4669 (frames F1-F8, n12, 112 x 2, run dirs at
-  `62b3afe`), doc `docs/phase0a-label-settings.md` approved with its rule fixed. ADR-0105:
-  one planned MLMD round; ADR-0106: no D3 on pairs with a metal cation. No labels yet
-  (ADR-0104). `sdumont.yaml` still has `unknown` fields.
+  400 K 1:1: job 4661 (n12) NODE_FAIL at PROD step 15,065 (2026-12-16 22:08); steps
+  0-10,000 (5 ps) complete; the continuation overran the PROD total, steps > 10,000 stay out
+  of the pool (journal 2026-12-17). Biased runs 1-4-A/T/B, 1-8-A (4651-4654) done.
+  Phase 0a (i) done (4662-4669); report registered (`results/phase0a-label-settings/`):
+  no setting passes, the reference check (S3 vs S4) fails on stress, so per
+  `docs/phase0a-label-settings.md` R' = TZV2P 800/60 Ry is next. ADR-0105: one planned MLMD
+  round; ADR-0106: no D3 on pairs with a metal cation. No labels yet (ADR-0104).
+  `sdumont.yaml` still has `unknown` fields.
 - Now:
-  - [neumann] Watch 4661 and 4662-4669; a killed job is resubmitted with the same flags after
-    the owner's ok.
-  - [neumann] `src/label_test_report.py` + tests (energies, forces, stress, timings; table and
-    verdict of the Phase 0a rule); run it when F1-F8 end; register
-    `results/phase0a-label-settings/`.
+  - [neumann] Phase 0a R': R' (TZV2P 800/60) inputs in `runs/phase0a-labels/F1`-`F8`
+    (`src/prep_label_test.py` + tests, `cp2k --check`); submit after the owner's ok; rerun
+    the report with R' as reference, R a candidate.
+  - [neumann] Continuation inputs stop at the PROD total (`src/prep_400k_runs.py`,
+    `src/prep_seed_runs.py` + tests; CP2K 2024.1 keyword from its manual, not guessed).
+  - [any] `docs/phase0a-label-settings.md`: P sign (CP2K's +tr/3), the approved reading
+    points, Results section (diff first).
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
@@ -197,6 +199,11 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
+  - Phase 0a R': run it on n09 at 64 x 2 (layout of 4648) or wait for n12 at 112 x 2? Likely
+    outcome [Inf]: only R' passes the stress rule, so the label input costs >~10x S0-S2; the
+    owner sees the cost before the Phase 1 labels.
+  - Na at 350/40 Ry (S0, the paper-1 AIMD setting): Na force RMSE 1,152.81 meV/A vs R on F8
+    (one frame, BLYP; 600 Ry: 5-10). Check the paper-1 Na dynamics? Label input >= 600 Ry?
   - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days), 4619 (269,571 s) and
     4648 (1-22:01:45, cancelled by the owner) ran there unkilled; drop the note in
     `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
@@ -210,6 +217,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-16, end-of-session commit on top of `62b3afe`
+- Last sync — neumann: 2026-12-17, end-of-session commit on top of `f6697ac`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

@@ -49,6 +49,8 @@ One line per term.
 - **Dimer census**: per H+ and frame of a 400 K training pool, R_NN to the nearest free N3 and |δ|; decides which R_NN windows the unbiased AIMD already covers (`src/dimer_census.py`).
 - **Window, pull, hold**: an R_NN target of a biased run; the 1,000 steps in which the restraint target moves from the start R_NN to the window, then the 4,000 steps held there (`docs/phase1-dataset.md`).
 - **Label-settings test (S0–S4, R; F1–F8)**: Phase 0a (i): five basis/cutoff settings against the reference R (TZV2P 600/60 Ry) on eight frames, rule fixed before the runs (`docs/phase0a-label-settings.md`).
+- **Reference check (R′)**: Phase 0a: the rule applied to S3 vs S4 (TZVP, 450 → 600 Ry); a fail means 600 Ry is not converged and R′ = TZV2P 800/60 Ry becomes the reference, R a candidate (`docs/phase0a-label-settings.md`).
+- **Stress check**: Phase 0a: F3 at S0, diagonal numerical vs analytical stress (pass ≤ 0.01 GPa); tests the analytical stress with the NN10-smoothed XC grid.
 - **Shared-proton frame (F7)**: the 400 K 1:4 training-pool frame with the smallest |δ| among the H+ with R_NN ≤ 2.8 Å (`src/prep_label_test.py`).
 - **Pulay stress**: spurious stress from an incomplete basis set or grid; the suspected cause [Inf] of the large negative pressures at the AIMD settings (`docs/phase0a-label-settings.md`).
 - **Cationic D3 exclusion**: D3 switched off for every pair with a metal cation (`D3_EXCLUDE_KIND`), since D3 gives the cation the C6 of its neutral atom (ref [36]; ADR-0106).

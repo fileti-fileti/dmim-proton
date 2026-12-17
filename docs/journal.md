@@ -15,6 +15,47 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-17 — neumann — Phase 0a report: no setting passes; 4661 overran PROD
+- Goal: Phase 0a (i) report (`src/label_test_report.py`), run it on F1-F8, register it.
+- Done: `/start-session`: in sync with origin; 4662-4669 COMPLETED (50/50 outputs ended, no
+  SCF failure, empty `.err`); 4661 NODE_FAIL. `43156fb`: `src/label_test_report.py` + 28
+  tests (suite 146 OK on Python 3.6); parse check of the 50 real outputs (block counts only)
+  before the run. Report run at `43156fb` (clean tree) into `runs/phase0a-labels/report`;
+  registered `results/phase0a-label-settings/` (2 files, checksums OK), `f6697ac`. Ledger:
+  9 rows (4661-4669); 5 ended jobs outside the project skipped (zn-proton, pb-mace).
+- Results (`results/phase0a-label-settings/phase0a-report.txt`; benchmark, no claim):
+  - Rule against R: S0-S4 all FAIL. Reference check S3 vs S4 FAIL: |dP| 0.191-0.246 GPa on
+    F1-F8, F8 force RMSE (all atoms) 20.407 meV/A. Verdict: no label input; per the doc,
+    R' = TZV2P 800/60 Ry on every frame becomes the reference, R joins the candidates.
+  - Force RMSE vs R, all atoms: S0-S2 74-166 meV/A, S3-S4 26-56; transferable H + N3:
+    S0-S2 44-93, S3-S4 20-35. Cutoff barely moves forces; the basis dominates.
+  - |ddE| <= 0.158 meV/atom for every setting and pair.
+  - dP: 450 -> 600 Ry at fixed basis (S1 -> S2, S3 -> S4) moves P by +0.19 to +0.25 GPa;
+    within a box dP is nearly the same on every frame [Inf: an offset per cell and setting].
+  - Stress check PASS: numerical - analytical diagonal +0.0011/+0.0013/+0.0012 GPa.
+  - F8 Na force RMSE vs R (not in the rule): S0 1,152.81, S1 152.89, S3 154.98, S2 10.26,
+    S4 5.42 meV/A. D3 on Na: Na 16.35, O/N first shell 7.28, all 10.83 meV/A; dP -0.0760 GPa.
+  - Cost, core-h per frame (mean F1-F7): S0 3.43, S1 4.70, S2 5.06, S3 22.05, S4 30.99,
+    R 34.60. Phase 0a jobs 4662-4669: 881.3 core-h (ledger).
+- Decisions (owner, 2026-12-17, before the report was run; docstring of
+  `src/label_test_report.py`): dsigma_ij in the rule = off-diagonal elements; P = +tr/3 of
+  the CP2K tensor (the doc's −tr/3 has the opposite sign; the rule uses |dP|); F8 subset =
+  N3 atoms, Na RMSE not in the rule; cost = CP2K timer x 224 CPUs, mean F1-F7; reference
+  check = the whole rule on S3 vs S4; cost tie within 10 % -> cheapest DZVP-MOLOPT-SR.
+- Problems:
+  - 4661 (400 K 1:1, n12) NODE_FAIL at 2026-12-16T22:08:55, PROD step 15,065. Root cause
+    of the overrun: `PROD-cont.inp` restarts the counters (EXT_RESTART default) with STEPS
+    10000, and CP2K ran 10,000 steps from STEP_START_VAL 5,503 (`MD_PAR| Number of time
+    steps 10000`, first step 5,504): target 15,503, not 10,000. Steps 0-10,000 complete;
+    5,065 steps beyond the protocol, 27,417 s of step time x 224 CPUs = ~1,706 core-h
+    (4661 total 3,268.97). Same pattern in `src/prep_400k_runs.py`, `src/prep_seed_runs.py`.
+    Not resubmitted (`job.sh` would continue); steps > 10,000 out of the pool.
+  - Na at 350/40 Ry (S0 = the paper-1 AIMD setting, BLYP-D3 with D3 on Na there;
+    `docs/legacy-data.md`): 1,152.81 meV/A Na force RMSE vs R on one frame [Inf: semicore q9
+    needs a high cutoff]; open for the owner.
+- Next: owner's call on R' (node, layout); R' inputs + tests; fix the continuation inputs;
+  doc update (P sign, reading points, results).
+
 ## 2026-12-16 — neumann — 4648 moved to n12; Phase 0a doc, ADR-0106; label test submitted
 - Goal: close the 2026-12-15 session; Phase 0a (i) doc, inputs and runs.
 - Done: `/start-session` found 2026-12-15 not closed: push of 9 commits
