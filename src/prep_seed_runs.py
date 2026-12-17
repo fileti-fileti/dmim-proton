@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Create the Phase 0b seed run directories (docs/phase0b-seeds.md).
 
-For each composition: Na -> H swap of the paper-1 final frame (src/swap_na_h.py), the CP2K
+For each composition (HFSI:DMIm 1:1, 1:4, 1:8; HFSI:Im 1:4): Na -> H swap of the paper-1
+final frame (src/swap_na_h.py, with the base's N3 rule), the CP2K
 inputs of inputs/phase0b-seeds/, cell.inc, job.sh (node, layout and CP2K module filled in)
 and RUN_INFO.json (commit, source frame, checksums). Refuses a dirty tree and an existing
 run directory. Nothing is submitted. Standard library only; Python >= 3.6.
@@ -26,12 +27,28 @@ TEMPLATES = ROOT / "inputs" / "phase0b-seeds"
 RUNS = ROOT / "runs" / "phase0b-seeds"
 # composition -> (cubic cell in A from the legacy PRODUCTION.inp, node, MPI ranks, threads)
 # node and layout as the owner's legacy REFTRAJ jobs: 2910 (n10, 64x2), 2919 (n09, 64x2),
-# 2920 (n11, 48x2); see docs/legacy-data.md.
+# 2920 (n11, 48x2); see docs/legacy-data.md. im-1-4: legacy imidazol/PRODUCTION.inp (ABC
+# 17.210), on n10 at 64x2 as seed 4618 (owner's ok 2026-12-17).
 COMPS = {
     "1-1": (19.46, "n10", 64, 2),
     "1-4": (18.20, "n09", 64, 2),
     "1-8": (17.53, "n11", 48, 2),
+    "im-1-4": (17.21, "n10", 64, 2),
 }
+
+
+def base_of(comp):
+    return "Im" if comp.startswith("im-") else "DMIm"
+
+
+def ratio_of(comp):
+    return comp[3:] if comp.startswith("im-") else comp
+
+
+def run_name(comp):
+    return "hfsi-{}-{}".format(base_of(comp).lower(), ratio_of(comp))
+
+
 INPUTS = ["force_eval.inc", "GEO.inp", "EQUIL.inp", "EQUIL-cont.inp", "PROD.inp",
           "PROD-cont.inp"]
 
@@ -48,12 +65,13 @@ def sha256(path):
 
 def prepare(comp, commit, module, machine):
     cell, node, ntasks, cpt = COMPS[comp]
-    run = RUNS / "hfsi-dmim-{}".format(comp)
+    run = RUNS / run_name(comp)
     if run.exists():
         raise SystemExit("refusing: {} exists".format(run))
     frame = FRAMES / "{}.xyz".format(comp)
     run.mkdir(parents=True)
-    rc = swap_na_h.main([str(frame), "--cell", str(cell), "--out", str(run / "seed")])
+    rc = swap_na_h.main([str(frame), "--cell", str(cell), "--out", str(run / "seed"),
+                         "--base", base_of(comp)])
     if rc:
         raise SystemExit("swap failed for {}".format(comp))
     nat = int((run / "seed.xyz").read_text().split("\n", 1)[0])
@@ -66,7 +84,8 @@ def prepare(comp, commit, module, machine):
         job = job.replace("@{}@".format(key), str(val))
     (run / "job.sh").write_text(job)
     info = {"commit": commit, "created": datetime.datetime.now().isoformat(timespec="seconds"),
-            "machine": machine, "composition": "HFSI:DMIm " + comp.replace("-", ":"),
+            "machine": machine,
+            "composition": "HFSI:{} {}".format(base_of(comp), ratio_of(comp).replace("-", ":")),
             "node": node, "layout": "{} MPI x {} threads".format(ntasks, cpt),
             "cp2k_module": module, "n_atoms": nat, "cell_A": cell,
             "source_frame": str(frame.relative_to(ROOT)), "source_sha256": sha256(frame),

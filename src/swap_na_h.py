@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Na -> H swap on a NaFSI:DMIm box (Phase 0b seeds, docs/phase0b-seeds.md).
+"""Na -> H swap on a NaFSI:base box, base DMIm or Im (Phase 0b seeds, docs/phase0b-seeds.md).
 
-Each Na is paired with a distinct DMIm N3 (greedy, shortest Na-N3 distance first, minimum
+Each Na is paired with a distinct base N3 (greedy, shortest Na-N3 distance first, minimum
 image in a cubic cell). An H is put on that N3 along the external bisector of its two
 C-N3 bonds, at --dnh from N3, and the Na is removed. The new H atoms are appended after
 the other atoms, in Na order. GEO_OPT relaxes the geometry afterwards.
 
 N3 is recognised by bonding, not by atom order: an N with exactly two C neighbours and no
-other heavy neighbour within --bond (DMIm N1 has three C; FSI N has two S).
+other heavy neighbour within --bond (DMIm N1 has three C; FSI N has two S). For Im, whose
+N1 has two C and an H, N atoms with an H within the base's N-H cutoff are excluded too, and
+every Im must carry exactly one such N-H. Element symbols are read case-insensitively (the
+legacy NaFSI:Im trajectory writes NA).
 
 Writes <prefix>.inc (CP2K &COORD block, as the paper-1 confout files), <prefix>.xyz and
 <prefix>.json (pairs, distances, checks). Standard library only; Python >= 3.6.
@@ -19,6 +22,12 @@ import math
 import sys
 
 HEAVY = {"C", "N", "O", "S", "F"}
+# base -> (C atoms per molecule, N-H cutoff in A that excludes N1-H nitrogens, or None)
+BASES = {"DMIm": (5, None), "Im": (3, 1.3)}
+
+
+def symbol(el):
+    return el[:1].upper() + el[1:].lower()
 
 
 def read_xyz(path):
@@ -29,7 +38,7 @@ def read_xyz(path):
     atoms = []
     for line in lines[2:2 + nat]:
         p = line.split()
-        atoms.append((p[0], [float(p[1]), float(p[2]), float(p[3])]))
+        atoms.append((symbol(p[0]), [float(p[1]), float(p[2]), float(p[3])]))
     if len(atoms) != nat:
         raise ValueError("{}: header says {} atoms, read {}".format(path, nat, len(atoms)))
     return lines[1].strip(), atoms
@@ -52,11 +61,19 @@ def neighbours(atoms, i, cell, cutoff, kinds):
     return out
 
 
-def find_n3(atoms, cell, bond):
-    """Indices of N atoms with exactly two C and no other heavy neighbours."""
+def nh_nitrogens(atoms, cell, nh):
+    """Indices of N atoms with an H within nh."""
+    return [i for i, (el, _) in enumerate(atoms)
+            if el == "N" and neighbours(atoms, i, cell, nh, {"H"})]
+
+
+def find_n3(atoms, cell, bond, nh=None):
+    """Indices of N atoms with exactly two C and no other heavy neighbours; with nh, N atoms
+    with an H within nh are excluded (Im N1). The default keeps protonated N3 (HFSI boxes)."""
+    skip = set(nh_nitrogens(atoms, cell, nh)) if nh else set()
     n3 = []
     for i, (el, _) in enumerate(atoms):
-        if el != "N":
+        if el != "N" or i in skip:
             continue
         heavy = neighbours(atoms, i, cell, bond, HEAVY)
         carbons = [j for j in heavy if atoms[j][0] == "C"]
@@ -90,12 +107,17 @@ def place_h(atoms, n, cell, bond, dnh):
     return [a + dnh * b / lu for a, b in zip(rn, u)]
 
 
-def swap(atoms, cell, bond=1.8, dnh=1.01):
+def swap(atoms, cell, bond=1.8, dnh=1.01, base="DMIm"):
+    c_per, nh = BASES[base]
     na = [i for i, (el, _) in enumerate(atoms) if el == "Na"]
-    n3 = find_n3(atoms, cell, bond)
+    n3 = find_n3(atoms, cell, bond, nh)
     n_c = sum(1 for el, _ in atoms if el == "C")
-    if n_c % 5 or len(n3) != n_c // 5:
-        raise ValueError("found {} N3 for {} C (expected one N3 per DMIm, C5)".format(len(n3), n_c))
+    if n_c % c_per or len(n3) != n_c // c_per:
+        raise ValueError("found {} N3 for {} C (expected one N3 per {}, C{})".format(
+            len(n3), n_c, base, c_per))
+    if nh and len(nh_nitrogens(atoms, cell, nh)) != n_c // c_per:
+        raise ValueError("found {} N-H nitrogens for {} {} (expected one each)".format(
+            len(nh_nitrogens(atoms, cell, nh)), n_c // c_per, base))
     if len(na) > len(n3):
         raise ValueError("{} Na but only {} N3".format(len(na), len(n3)))
     pairs = pair_na_n3(atoms, na, n3, cell)
@@ -136,17 +158,19 @@ def write_outputs(prefix, atoms, cell, comment, meta):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("xyz", help="one-frame xyz of the NaFSI:DMIm box")
+    ap.add_argument("xyz", help="one-frame xyz of the NaFSI:base box")
     ap.add_argument("--cell", type=float, required=True, help="cubic cell edge (A)")
     ap.add_argument("--out", required=True, help="output prefix")
     ap.add_argument("--bond", type=float, default=1.8, help="heavy-atom bond cutoff (A)")
     ap.add_argument("--dnh", type=float, default=1.01, help="N3-H distance of the new H (A)")
+    ap.add_argument("--base", choices=sorted(BASES), default="DMIm")
     a = ap.parse_args(argv)
     comment, atoms = read_xyz(a.xyz)
-    out, report = swap(atoms, a.cell, a.bond, a.dnh)
+    out, report = swap(atoms, a.cell, a.bond, a.dnh, a.base)
     with open(a.xyz, "rb") as f:
         sha = hashlib.sha256(f.read()).hexdigest()
     meta = {"source": a.xyz, "source_sha256": sha, "source_comment": comment,
+            "base": a.base, "nh_cutoff": BASES[a.base][1],
             "cell": a.cell, "bond_cutoff": a.bond, "dnh": a.dnh,
             "n_atoms_in": len(atoms), "n_atoms_out": len(out), "pairs": report}
     write_outputs(a.out, out, a.cell, "Na->H swap of {} | {}".format(a.xyz, comment), meta)
