@@ -158,28 +158,23 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-17 — neumann
-- State: seeds 4618-4620 (300 K), 400 K 1:4 (4622) and 1:8 (4649) done, PROD 5 ps each.
-  400 K 1:1: job 4661 (n12) NODE_FAIL at PROD step 15,065 (2026-12-16 22:08); steps
-  0-10,000 (5 ps) complete; the continuation overran the PROD total, steps > 10,000 stay out
-  of the pool (journal 2026-12-17). Biased runs 1-4-A/T/B, 1-8-A (4651-4654) done.
-  Phase 0a (i) done (4662-4669); report registered (`results/phase0a-label-settings/`):
-  no setting passes, the reference check (S3 vs S4) fails on stress, so per
-  `docs/phase0a-label-settings.md` R' = TZV2P 800/60 Ry is next. ADR-0105: one planned MLMD
-  round; ADR-0106: no D3 on pairs with a metal cation. No labels yet (ADR-0104).
-  `sdumont.yaml` still has `unknown` fields.
+- State: seeds 4618-4620 (300 K), 400 K 1:1 (4661, steps 0-10,000 used), 1:4 (4622), 1:8
+  (4649) and biased runs 4651-4654 done. Phase 0a (i) report registered
+  (`results/phase0a-label-settings/`); ADR-0107: forces and ddE decide the label setting,
+  stress is reported, production MLMD runs NVT at the experimental density. R' round
+  (TZV2P 800/60): 4677 (F1, n09, 64 x 2) running, 4678-4684 queued. Im 1:4 seed: job 4685
+  (n10, 64 x 2) running since 2026-12-17 07:22. Continuations capped by MAX_STEPS since
+  `e541b22`. No labels yet (ADR-0104). `sdumont.yaml` still has `unknown` fields. n12 busy
+  with jobs outside the project.
 - Now:
-  - [neumann] Phase 0a R': R' (TZV2P 800/60) inputs in `runs/phase0a-labels/F1`-`F8`
-    (`src/prep_label_test.py` + tests, `cp2k --check`); submit after the owner's ok; rerun
-    the report with R' as reference, R a candidate.
-  - [neumann] Continuation inputs stop at the PROD total (`src/prep_400k_runs.py`,
-    `src/prep_seed_runs.py` + tests; CP2K 2024.1 keyword from its manual, not guessed).
-  - [any] `docs/phase0a-label-settings.md`: P sign (CP2K's +tr/3), the approved reading
-    points, Results section (diff first).
+  - [neumann] Watch 4677-4684 (R') and 4685 (Im seed); a killed job is resubmitted after the
+    owner's ok.
+  - [neumann] When 4677-4684 end: `src/label_test_report.py --ref Rp --out
+    runs/phase0a-labels/report`; register `results/phase0a-label-settings-rp/`; write the
+    label input (`inputs/labels/`) and show the owner its cost per frame before the labels.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
-  - [neumann] Im 1:4 seed: copy the paper-1 NaFSI:Im final frame (manifest); `src/swap_na_h.py`
-    must exclude N-H nitrogens from N3 (+ test); prep; submit after the owner's ok (n12).
   - [neumann] Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
     `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at the Phase 0a
     label input (ADR-0104; D3 off on Na, ADR-0106).
@@ -199,15 +194,14 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
-  - Phase 0a R': run it on n09 at 64 x 2 (layout of 4648) or wait for n12 at 112 x 2? Likely
-    outcome [Inf]: only R' passes the stress rule, so the label input costs >~10x S0-S2; the
-    owner sees the cost before the Phase 1 labels.
+  - Experimental densities for the production state points (ADR-0107): which ones has
+    Coutinho measured or will measure (HFSI:DMIm 1:1/1:2/1:4/1:8 at 300 K, 1:4 at 350/400 K;
+    NaFSI:DMIm 1:1/1:4/1:8)? 1:1 from [4].
   - Na at 350/40 Ry (S0, the paper-1 AIMD setting): Na force RMSE 1,152.81 meV/A vs R on F8
     (one frame, BLYP; 600 Ry: 5-10). Check the paper-1 Na dynamics? Label input >= 600 Ry?
   - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days), 4619 (269,571 s) and
     4648 (1-22:01:45, cancelled by the owner) ran there unkilled; drop the note in
     `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
-  - Im seed on n12: same 224 MPI x 2 as job 4622?
   - D5-D7 (BRAINSTORM §11; D7 now only for the optional error bar); approval of the
     interview summary (journal, project start).
   - Aveiro: does Coutinho accept the [4] metathesis route (no free HFSI); residual
@@ -217,6 +211,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-17, end-of-session commit on top of `f6697ac`
+- Last sync — neumann: 2026-12-17, end-of-session commit on top of `516e160`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

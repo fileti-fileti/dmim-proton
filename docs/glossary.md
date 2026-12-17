@@ -29,8 +29,8 @@ One line per term.
 - **CACF (vacant-cage autocorrelation function)**: probability that an acceptor site with no H within a cutoff r0 at t = 0 also has none at time t (intermittent; ref [7]).
 - **PIL**: protic ionic liquid, made by proton transfer from a Brønsted acid to a base.
 - **REFTRAJ**: CP2K run type that recomputes energies and forces on a stored trajectory (legacy PBE-D3 labels).
-- **N3**: the unsubstituted ring N of DMIm/MIm, the proton acceptor (N1 carries the methyl).
-- **Seed (Phase 0b)**: an HFSI:DMIm box made by the Na → H swap of a paper-1 frame, relaxed and run briefly with the paper-1 AIMD protocol (`docs/phase0b-seeds.md`).
+- **N3**: the ring N of the neutral base with neither substituent nor H (DMIm, MIm, Im), the proton acceptor (N1 carries the methyl, or in Im the H).
+- **Seed (Phase 0b)**: an HFSI:DMIm or HFSI:Im box made by the Na → H swap of a paper-1 frame, relaxed and run briefly with the paper-1 AIMD protocol (`docs/phase0b-seeds.md`).
 - **Generation 0**: the first training frames, taken before any MLIP exists (from the seeds); later frames come from the targeted dataset and validation-driven corrections (ADR-0103).
 - **Gate (second base)**: the point after the first DMIm MLMD where MIm or Im is chosen by a criterion fixed beforehand (BRAINSTORM §7).
 - **Idle-node alert**: message from `scripts/idle_nodes.py` or the user-level SessionStart hook when n09-n12 have idle CPUs (ADR-0018).
@@ -51,6 +51,8 @@ One line per term.
 - **Label-settings test (S0–S4, R; F1–F8)**: Phase 0a (i): five basis/cutoff settings against the reference R (TZV2P 600/60 Ry) on eight frames, rule fixed before the runs (`docs/phase0a-label-settings.md`).
 - **Reference check (R′)**: Phase 0a: the rule applied to S3 vs S4 (TZVP, 450 → 600 Ry); a fail means 600 Ry is not converged and R′ = TZV2P 800/60 Ry becomes the reference, R a candidate (`docs/phase0a-label-settings.md`).
 - **Stress check**: Phase 0a: F3 at S0, diagonal numerical vs analytical stress (pass ≤ 0.01 GPa); tests the analytical stress with the NN10-smoothed XC grid.
+- **Continuation cap (MAX_STEPS)**: MAX_STEPS = stage total + 1 in every MD input that restarts its counters; in CP2K 2024.1 STEPS counts from the restarted step and MAX_STEPS N stops at step N − 1 (`tests/test_md_continuation.py`).
+- **Production density**: production MLMD runs NVT at the experimental density of each state point; NPT only after a stress check (ADR-0107).
 - **Shared-proton frame (F7)**: the 400 K 1:4 training-pool frame with the smallest |δ| among the H+ with R_NN ≤ 2.8 Å (`src/prep_label_test.py`).
 - **Pulay stress**: spurious stress from an incomplete basis set or grid; the suspected cause [Inf] of the large negative pressures at the AIMD settings (`docs/phase0a-label-settings.md`).
 - **Cationic D3 exclusion**: D3 switched off for every pair with a metal cation (`D3_EXCLUDE_KIND`), since D3 gives the cation the C6 of its neutral atom (ref [36]; ADR-0106).

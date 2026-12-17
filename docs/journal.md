@@ -15,6 +15,45 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-17 — neumann — R′ running; ADR-0107; continuation cap; Im seed submitted
+- Goal: Phase 0a R′ round, stress decision, continuation fix, Im 1:4 seed.
+- Done: `2dfc713`: `src/prep_ref_prime.py` + 5 tests; R′ inputs in F1–F8 (`Rp.inp` differs
+  from `R.inp` only in CUTOFF 800 and its header; `cp2k --check` SUCCESS × 8); jobs
+  4677–4684 (n09, 64 × 2) submitted (owner's ok), 4677 running from 07:00, 4678–4684
+  queued. `f94a358`: ADR-0107; `src/label_test_report.py` `--ref Rp` and
+  `STRESS_IN_RULE = False`, written before any R′ output was read; Phase 0a doc (status,
+  P sign, reading points, amendment, results); ADR index. `e541b22`: MAX_STEPS = STEPS + 1
+  in the seed, 400 K and bias continuation templates + `tests/test_md_continuation.py`;
+  `cp2k --check` SUCCESS on a filled 400 K PROD-cont and a BIAS-cont with real restarts.
+  `516e160`: `src/swap_na_h.py` `--base Im`, `src/prep_seed_runs.py` `im-1-4`, tests;
+  `data/legacy-inputs/paper1-final-frames/im-1-4.xyz` (+ `SOURCE.txt` and manifest lines,
+  `sha256sum -c` OK); `runs/phase0b-seeds/hfsi-im-1-4` (GEO and EQUIL `cp2k --check`
+  SUCCESS); job 4685 (n10, 64 × 2) submitted 07:22 (owner's ok), GEO_OPT at optimization
+  step 1 after ~3 min, empty `.err`. Suite 168 OK. Ledger: 0 rows; 5 jobs outside the
+  project skipped.
+- Results:
+  - CP2K 2024.1 toy check (27 Ar, FIST, headnode): continuation from step 4 with STEPS 10
+    ran to step 14 (4661 reproduced); fresh STEPS 10 + MAX_STEPS 10 ended at step 9; with
+    MAX_STEPS 11 the fresh run ended at 10 (same energy as the plain run, −0.025947568) and
+    the continuation from step 4 ended at 10 with that same final energy.
+  - Swap: the new code reproduces the three DMIm `seed.inc` byte for byte. Im 1:4: 9 Na → H,
+    Na–N3 2.23–2.77 Å, closest new-H contact 1.71 Å (H).
+- Decisions (owner, 2026-12-17): ADR-0107 (forces and ΔΔE decide the label setting; stress
+  reported; production NVT at the experimental density, NPT only after a stress check;
+  TZV2P cost accepted); R′ on n09 at 64 × 2; continuation cap MAX_STEPS = total + 1; Im 1:4
+  seed on n10 at 64 × 2.
+- Problems:
+  - CP2K 2024.1 MAX_STEPS N stops at step N − 1, so the cap is total + 1 (tested above).
+  - The legacy NaFSI:Im trajectory writes the element as NA; the swap now reads symbols
+    case-insensitively.
+  - In the first part of the session the agent called the n10/n11 layouts unknown; the
+    seed table already had them (n10 64 × 2: 2910, 4618; n11 48 × 2: 2920, 4620).
+  - A scratch cleanup with `rm -rf` was denied by the permission rules; the toy runs used
+    separate project names instead (nothing deleted).
+- Next: when 4677–4684 end, `src/label_test_report.py --ref Rp`, register
+  `results/phase0a-label-settings-rp/`, label input in `inputs/labels/`, its cost to the
+  owner; watch 4685.
+
 ## 2026-12-17 — neumann — Phase 0a report: no setting passes; 4661 overran PROD
 - Goal: Phase 0a (i) report (`src/label_test_report.py`), run it on F1-F8, register it.
 - Done: `/start-session`: in sync with origin; 4662-4669 COMPLETED (50/50 outputs ended, no
