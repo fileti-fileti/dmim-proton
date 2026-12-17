@@ -3,6 +3,8 @@
 # (NVT, Nose 100 fs, 0.5 fs, 400 K; positions every step, forces every 10 steps). Pull: each
 # target moves linearly from its start R_NN to its window in 1,000 steps (TARGET_GROWTH),
 # then TARGET_LIMIT holds it for 4,000 steps. Filled by src/prep_bias_runs.py.
+# MAX_STEPS 5001 stops a continuation at step 5000: STEPS counts from the restarted step and
+# MAX_STEPS N stops at step N-1 (CP2K 2024.1 manual and toy check, 2026-12-17).
 @INCLUDE force_eval.inc
 &GLOBAL
   PROJECT BIAS
@@ -14,6 +16,7 @@
   &MD
     ENSEMBLE NVT
     STEPS 5000
+    MAX_STEPS 5001
     TIMESTEP 0.5
     &THERMOSTAT
       TYPE NOSE

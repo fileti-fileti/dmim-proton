@@ -146,8 +146,8 @@ class InputsTest(unittest.TestCase):
         t = (BIAS / "BIAS.inp").read_text()
         prod = (HOT / "PROD.inp").read_text()
         self.assertEqual(block(t, "  &MD\n", "  &END MD\n"),
-                         block(prod, "  &MD\n", "  &END MD\n").replace("STEPS 10000",
-                                                                       "STEPS 5000"))
+                         block(prod, "  &MD\n", "  &END MD\n").replace(
+                             "    STEPS 10000\n", "    STEPS 5000\n    MAX_STEPS 5001\n"))
         self.assertEqual(block(t, "&GLOBAL\n", "&END GLOBAL\n"),
                          block(prod, "&GLOBAL\n", "&END GLOBAL\n").replace("PROJECT PROD",
                                                                            "PROJECT BIAS"))

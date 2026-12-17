@@ -1,5 +1,7 @@
 # Stage 2 (continuation after a kill): paper-1 equilibration settings (legacy EQUIL.inp: NVT, massive Nose 10 fs,
 # 0.5 fs); 5000 steps = the legacy equilibration length (step counter of PRODUCTION-pos-1.xyz).
+# MAX_STEPS 5001 stops a continuation at step 5000: STEPS counts from the restarted step and
+# MAX_STEPS N stops at step N-1 (CP2K 2024.1 manual and toy check, 2026-12-17).
 @INCLUDE force_eval.inc
 &GLOBAL
   PROJECT EQUIL
@@ -11,6 +13,7 @@
   &MD
     ENSEMBLE NVT
     STEPS 5000
+    MAX_STEPS 5001
     TIMESTEP 0.5
     &THERMOSTAT
       TYPE NOSE

@@ -1,4 +1,6 @@
 # 400 K branch, stage 2 (continuation after a kill): as PROD.inp, from PROD-1.restart.
+# MAX_STEPS 10001 stops a continuation at step 10000: STEPS counts from the restarted step and
+# MAX_STEPS N stops at step N-1 (CP2K 2024.1 manual and toy check, 2026-12-17).
 @INCLUDE force_eval.inc
 &GLOBAL
   PROJECT PROD
@@ -10,6 +12,7 @@
   &MD
     ENSEMBLE NVT
     STEPS 10000
+    MAX_STEPS 10001
     TIMESTEP 0.5
     &THERMOSTAT
       TYPE NOSE
