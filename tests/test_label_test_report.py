@@ -21,7 +21,9 @@ EV = 1.0 / r.F_AU  # hartree/bohr per meV/A
 HFSI = ["N", "C", "H", "H"]          # 1-based: N3 = 1, acidic H = 4
 NAFSI = ["N", "C", "Na", "O"]        # 1-based: N3 = 1, Na = 3, first shell = 4
 WALL = {"S0": 50.0, "S1": 60.0, "S2": 80.0, "S3": 200.0, "S4": 300.0, "R": 400.0,
-        "S0-numstress": 130.0, "S0-d3na": 50.0}
+        "S0-numstress": 130.0, "S0-d3na": 50.0, "Rp": 500.0}
+ADR = (ROOT / "docs" / "decisions" /
+       "0107-stress-out-of-label-rule-nvt-at-experimental-density.md")
 STRESS = [[-1.6, -0.27, -0.10], [-0.27, -1.6, 0.06], [-0.10, 0.06, -2.2]]
 
 
@@ -79,8 +81,8 @@ def base_forces(n, frame):
 class FakeRuns(object):
     """Eight frames, every setting identical to R unless a test perturbs it."""
 
-    def __init__(self, layout="112 MPI x 2 threads"):
-        self.layout = layout
+    def __init__(self, layout="112 MPI x 2 threads", rp=False, rp_layout="64 MPI x 2 threads"):
+        self.layout, self.rp, self.rp_layout = layout, rp, rp_layout
         self.spec = {}
         for f in r.FRAMES:
             els = NAFSI if f == "F8" else HFSI
@@ -91,6 +93,8 @@ class FakeRuns(object):
                     "forces": base_forces(len(els), f), "energy": -10.0 - 0.1 * int(f[1:]),
                     "stress": copy.deepcopy(STRESS), "hirsh": [0.1] * len(els),
                     "mu": [29.2, 21.6, 20.3], "wall": WALL[s], "ended": True, "scf_ok": True}
+            self.spec[f]["runs"]["Rp"] = copy.deepcopy(self.spec[f]["runs"]["R"])
+            self.spec[f]["runs"]["Rp"]["wall"] = WALL["Rp"]
 
     def run(self, f, s):
         return self.spec[f]["runs"][s]
@@ -127,13 +131,31 @@ class FakeRuns(object):
                     "runs": runs, "run_order": sp["order"], "atoms_1based": sub,
                     "inputs_sha256": {n: r.sha256(d / n) for n in files}}
             (d / "RUN_INFO.json").write_text(json.dumps(info))
+            if self.rp:
+                self.write_rp(d, f, els)
+
+    def write_rp(self, d, f, els):
+        x = self.spec[f]["runs"]["Rp"]
+        (d / "Rp.inp").write_text("input {} Rp\n".format(f))
+        (d / "job-Rp.sh").write_text("#!/bin/bash\n")
+        (d / "Rp-slurm-2.out").write_text("Job 2 on n09: {}; date\n".format(self.rp_layout))
+        (d / "Rp.out").write_text(fake_out(els, x["forces"], x["energy"], x["stress"],
+                                           "Analytical", x["hirsh"], x["mu"], wall=x["wall"],
+                                           ended=x["ended"], scf_ok=x["scf_ok"]))
+        rp = {"frame": f, "layout": "64 MPI x 2 threads",
+              "runs": {"Rp": {"basis": "TZV2P-MOLOPT-GTH", "cutoff_Ry": 800,
+                              "rel_cutoff_Ry": 60, "stress": "ANALYTICAL", "d3_on_na": False}},
+              "frame_run_info_sha256": r.sha256(d / "RUN_INFO.json"),
+              "inputs_sha256": {n: r.sha256(d / n) for n in
+                                ("coords.inc", "cell.inc", "Rp.inp", "job-Rp.sh")}}
+        (d / "RUN_INFO-Rp.json").write_text(json.dumps(rp))
 
 
-def analyse(fake):
+def analyse(fake, ref="R"):
     with tempfile.TemporaryDirectory() as tmp:
         fake.write(tmp)
-        frames = {n: r.load_frame(Path(tmp) / n) for n in r.FRAMES}
-        return r.analyse(frames)
+        frames = {n: r.load_frame(Path(tmp) / n, ref == "Rp") for n in r.FRAMES}
+        return r.analyse(frames, ref)
 
 
 def shift_forces(run, atom, mev):
@@ -221,9 +243,9 @@ class ChooseTest(unittest.TestCase):
         cost["S2"] = 11.1
         self.assertEqual(r.choose(["S2", "S3"], cost, self.BASIS), "S3")
 
-    def test_none_passing_gives_reference(self):
+    def test_none_passing_gives_none(self):
         cost = {"S0": 3, "S1": 4, "S2": 5, "S3": 9, "S4": 12, "R": 15}
-        self.assertEqual(r.choose([], cost, self.BASIS), "R")
+        self.assertIsNone(r.choose([], cost, self.BASIS))
 
 
 class AnalyseTest(unittest.TestCase):
@@ -272,20 +294,34 @@ class AnalyseTest(unittest.TestCase):
         self.assertEqual(sorted(f[0] for f in fails), ["F3-F7", "F4-F7"])
         self.assertAlmostEqual(res["rule"]["S2"]["pairs"]["F3-F7"], -1.1, places=6)
 
-    def test_stress_failures(self):
+    def test_stress_reported_outside_the_verdict(self):   # ADR-0107
+        self.assertFalse(r.STRESS_IN_RULE)
         fake = FakeRuns()
         fake.run("F5", "S1")["stress"][0][1] += 0.06
         fake.run("F6", "S1")["stress"][2][2] += 0.18     # dP 0.06
         fake.run("F1", "S2")["stress"][1][1] += 0.12     # dP 0.04, diagonal only
         res = analyse(fake)
+        self.assertTrue(res["rule"]["S1"]["pass"])
+        self.assertAlmostEqual(res["rule"]["S1"]["frames"]["F5"]["doff_max"], 0.06)
+        self.assertAlmostEqual(res["rule"]["S1"]["frames"]["F6"]["dP"], 0.06)
+        self.assertAlmostEqual(res["rule"]["S2"]["frames"]["F1"]["ddiag_max"], 0.12)
+        self.assertEqual(res["label"], "S0")
+
+    def test_stress_in_rule_when_switched_on(self):   # the rule of the first report
+        fake = FakeRuns()
+        fake.run("F5", "S1")["stress"][0][1] += 0.06
+        fake.run("F6", "S1")["stress"][2][2] += 0.18
+        r.STRESS_IN_RULE = True
+        try:
+            res = analyse(fake)
+        finally:
+            r.STRESS_IN_RULE = False
         self.assertEqual([f[:2] for f in res["rule"]["S1"]["failures"]],
                          [("F5", "max |dsigma_ij|"), ("F6", "|dP|")])
-        self.assertTrue(res["rule"]["S2"]["pass"])
-        self.assertAlmostEqual(res["rule"]["S2"]["frames"]["F1"]["ddiag_max"], 0.12)
 
     def test_reference_check_failure_blocks_the_choice(self):
         fake = FakeRuns()
-        fake.run("F5", "S3")["stress"][0][0] += 0.3
+        shift_forces(fake.run("F5", "S3"), 3, 16.0 * 12 ** 0.5)
         res = analyse(fake)
         self.assertFalse(res["refcheck"]["pass"])
         self.assertIsNone(res["label"])
@@ -315,6 +351,61 @@ class AnalyseTest(unittest.TestCase):
         self.assertIn("F2 force RMSE all: 16.000 > 15.0", text)
         self.assertIn("Stress check (F3 at S0", text)
         self.assertRegex(text, r"\nF2 +16\.00\*")
+
+
+class RefPrimeTest(unittest.TestCase):
+    def test_identical(self):
+        res = analyse(FakeRuns(rp=True), "Rp")
+        self.assertEqual(res["candidates"], r.CANDIDATES + ["R"])
+        self.assertEqual(res["label"], "S0")
+        self.assertAlmostEqual(res["cost"]["Rp"], 500.0 * 128 / 3600)
+        self.assertAlmostEqual(res["cost"]["R"], 400.0 * 224 / 3600)
+        self.assertEqual(res["layouts"]["Rp"], ["64 MPI x 2 threads"])
+
+    def test_only_R_passes(self):
+        fake = FakeRuns(rp=True)
+        for s in r.CANDIDATES:
+            shift_forces(fake.run("F1", s), 3, 16.0 * 12 ** 0.5)
+        res = analyse(fake, "Rp")
+        self.assertEqual(res["passing"], ["R"])
+        self.assertEqual(res["label"], "R")
+
+    def test_none_passes_gives_ref_prime(self):
+        fake = FakeRuns(rp=True)
+        for s in r.CANDIDATES + ["R"]:
+            shift_forces(fake.run("F6", s), 3, 16.0 * 12 ** 0.5)
+        res = analyse(fake, "Rp")
+        self.assertEqual(res["label"], "Rp")
+        self.assertIn("(no candidate passes)", res["verdict"])
+
+    def test_reference_check_does_not_block(self):
+        fake = FakeRuns(rp=True)
+        shift_forces(fake.run("F5", "S3"), 3, 16.0 * 12 ** 0.5)
+        res = analyse(fake, "Rp")
+        self.assertFalse(res["refcheck"]["pass"])
+        self.assertEqual(res["label"], "S0")
+
+    def test_r_mode_ignores_ref_prime(self):
+        fake = FakeRuns(rp=True)
+        fake.run("F2", "Rp")["ended"] = False
+        self.assertEqual(analyse(fake)["label"], "S0")
+
+    def test_refusals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            FakeRuns().write(tmp)
+            with self.assertRaisesRegex(r.ReportError, "RUN_INFO-Rp.json: missing"):
+                r.load_frame(Path(tmp) / "F1", True)
+        with tempfile.TemporaryDirectory() as tmp:
+            FakeRuns(rp=True, rp_layout="112 MPI x 2 threads").write(tmp)
+            with self.assertRaisesRegex(r.ReportError, "RUN_INFO-Rp.json says 64 MPI x 2"):
+                r.load_frame(Path(tmp) / "F1", True)
+
+    def test_render(self):
+        text = r.render(analyse(FakeRuns(rp=True), "Rp"), "abc", True)
+        self.assertIn("reference Rp", text)
+        self.assertIn("  Rp  TZV2P-MOLOPT-GTH 800/60  (64 MPI x 2 threads)", text)
+        self.assertIn("[reported; the R' round has no further points]", text)
+        self.assertIn("dP and dsigma_ij reported, outside the verdict", text)
 
 
 class LoadRefusalTest(unittest.TestCase):
@@ -363,6 +454,13 @@ class DocTest(unittest.TestCase):
         self.assertEqual(sorted(prep.FRAMES), r.FRAMES)
         self.assertRegex(DOC, r"mean\s+over F1–F7")
         self.assertEqual(r.COST_FRAMES, r.FRAMES[:7])
+
+    def test_adr_0107(self):
+        adr = " ".join(ADR.read_text().split())
+        self.assertIn("decides on forces (all atoms; transferable H + N3; 15 meV/Å) and ΔΔE "
+                      "(1 meV/atom) only", adr)
+        self.assertIn("- Status: Accepted", adr)
+        self.assertFalse(r.STRESS_IN_RULE)
 
     def test_settings_and_extras_match_prep(self):
         self.assertEqual(sorted(prep.SETTINGS), sorted(r.SETTINGS))

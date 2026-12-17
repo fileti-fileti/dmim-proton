@@ -24,7 +24,17 @@ the rule; cost from the CP2K timer x 224 CPUs, mean F1-F7; the reference check a
 whole rule to S3 vs S4 on all frames; a cost tie (within 10 % of the cheapest passing
 setting) goes to the cheapest DZVP-MOLOPT-SR setting.
 
---out DIR writes phase0a-report.txt and phase0a-report.json there (refuses a dirty tree).
+Rule since ADR-0107 (owner, 2026-12-17, after the first report was seen): forces and ddE
+decide; dP and dsigma_ij are reported, outside the verdict. The first report, with stress in
+the rule, is the one of 43156fb (results/phase0a-label-settings/).
+
+R' round (doc, Reference check; ADR-0107): --ref Rp takes R' (TZV2P 800/60 Ry; Rp.inp,
+RUN_INFO-Rp.json and Rp-slurm logs written by src/prep_ref_prime.py) as the reference, and R
+joins the candidates. The label input is the cheapest passing candidate (tie rule above),
+or the reference itself if none passes. Cost per setting uses that setting's own layout;
+R' ran on another node and layout, so its cost is not comparable with the others'.
+
+--out DIR writes phase0a-report[-Rp].txt and .json there (refuses a dirty tree).
 Refuses a run that has not ended, an SCF that did not converge, an input whose checksum
 differs from RUN_INFO.json, a layout that differs from the job log, and atoms that differ
 between settings or frames of a pair. Standard library only; Python >= 3.6.
@@ -50,7 +60,9 @@ E_AU = HA_EV * 1000.0            # meV per hartree
 FRAMES = ["F{}".format(i) for i in range(1, 9)]
 CANDIDATES = ["S0", "S1", "S2", "S3", "S4"]
 REF = "R"
+REF_PRIME = "Rp"         # src/prep_ref_prime.py: the reference after the failed check
 SETTINGS = CANDIDATES + [REF]
+STRESS_IN_RULE = False   # ADR-0107: dP and dsigma_ij reported, outside the verdict
 PAIRS = [("F1", "F2"), ("F3", "F4"), ("F3", "F7"), ("F4", "F7"), ("F5", "F6")]
 COST_FRAMES = FRAMES[:7]
 TOL_F = 15.0       # meV/A, force RMSE (all atoms; transferable H + N3)
@@ -198,17 +210,24 @@ def layout_cpus(text):
     return int(m.group(1)) * int(m.group(2)), m.group(0)
 
 
-def load_frame(run_dir):
-    """RUN_INFO, parsed runs, CPUs of the layout and 0-based atom subsets of one frame."""
-    info = json.loads((run_dir / "RUN_INFO.json").read_text())
+def check_inputs(run_dir, info, info_name, log_glob):
+    """Input checksums and the layout of every job log; (CPUs, layout)."""
     for name, h in sorted(info["inputs_sha256"].items()):
         if sha256(run_dir / name) != h:
-            raise ReportError("{}: checksum differs from RUN_INFO.json".format(run_dir / name))
+            raise ReportError("{}: checksum differs from {}".format(run_dir / name, info_name))
     cpus, layout = layout_cpus(info["layout"])
-    for log in sorted(run_dir.glob("slurm-*.out")):
+    for log in sorted(run_dir.glob(log_glob)):
         _, used = layout_cpus(log.read_text(errors="replace"))
         if used != layout:
-            raise ReportError("{}: ran at {}, RUN_INFO says {}".format(log, used, layout))
+            raise ReportError("{}: ran at {}, {} says {}".format(log, used, info_name, layout))
+    return cpus, layout
+
+
+def load_frame(run_dir, with_ref_prime=False):
+    """RUN_INFO, parsed runs (each with its CPUs and layout) and 0-based atom subsets of one
+    frame; with_ref_prime adds R' from RUN_INFO-Rp.json."""
+    info = json.loads((run_dir / "RUN_INFO.json").read_text())
+    cpus, layout = check_inputs(run_dir, info, "RUN_INFO.json", "slurm-*.out")
     els = coords_elements(run_dir / "coords.inc")
     if len(els) != info["n_atoms"]:
         raise ReportError("{}: {} atoms in coords.inc".format(run_dir, len(els)))
@@ -219,13 +238,29 @@ def load_frame(run_dir):
             runs[r] = numstress_run(path)
             continue
         runs[r] = standard_run(path)
-        if runs[r]["els"] != els or len(runs[r]["hirshfeld"]) != len(els):
-            raise ReportError("{}: atoms differ from coords.inc".format(path))
+    for r in runs:
+        runs[r].update(cpus=cpus, layout=layout)
+    info = dict(info, runs=dict(info["runs"]))
+    if with_ref_prime:
+        rp_path = run_dir / "RUN_INFO-Rp.json"
+        if not rp_path.exists():
+            raise ReportError("{}: missing".format(rp_path))
+        rp = json.loads(rp_path.read_text())
+        if rp["frame_run_info_sha256"] != sha256(run_dir / "RUN_INFO.json"):
+            raise ReportError("{}: RUN_INFO.json changed since R' was prepared".format(run_dir))
+        rp_cpus, rp_layout = check_inputs(run_dir, rp, "RUN_INFO-Rp.json", "Rp-slurm-*.out")
+        runs[REF_PRIME] = standard_run(run_dir / "{}.out".format(REF_PRIME))
+        runs[REF_PRIME].update(cpus=rp_cpus, layout=rp_layout)
+        info["runs"][REF_PRIME] = rp["runs"][REF_PRIME]
+    for r, x in runs.items():
+        if "els" in x and (x["els"] != els or len(x["hirshfeld"]) != len(els)):
+            raise ReportError("{}: atoms differ from coords.inc".format(
+                run_dir / "{}.out".format(r)))
     missing = [s for s in SETTINGS if s not in runs]
     if missing:
         raise ReportError("{}: runs missing: {}".format(run_dir, " ".join(missing)))
     sub = info["atoms_1based"]
-    return {"info": info, "runs": runs, "cpus": cpus, "els": els,
+    return {"info": info, "runs": runs, "els": els,
             "sub": sorted(i - 1 for i in sub["acidic_H"] + sub["N3"]),
             "n_acidic": len(sub["acidic_H"]), "n_n3": len(sub["N3"]),
             "na": [i - 1 for i in sub.get("Na", [])],
@@ -296,9 +331,9 @@ def frame_failures(c):
         f.append(("force RMSE all", c["rmse_all"], TOL_F))
     if c["rmse_sub"] > TOL_F:
         f.append(("force RMSE H+N3", c["rmse_sub"], TOL_F))
-    if abs(c["dP"]) > TOL_S:
+    if STRESS_IN_RULE and abs(c["dP"]) > TOL_S:
         f.append(("|dP|", abs(c["dP"]), TOL_S))
-    if c["doff_max"] > TOL_S:
+    if STRESS_IN_RULE and c["doff_max"] > TOL_S:
         f.append(("max |dsigma_ij|", c["doff_max"], TOL_S))
     return f
 
@@ -313,32 +348,35 @@ def evaluate(frames, s, r):
 
 
 def mean_cost(frames, s, names=COST_FRAMES):
-    """Mean core-h per frame of setting s."""
-    return sum(frames[n]["runs"][s]["wall_s"] * frames[n]["cpus"] / 3600.0
+    """Mean core-h per frame of setting s, at the layout it ran with."""
+    return sum(frames[n]["runs"][s]["wall_s"] * frames[n]["runs"][s]["cpus"] / 3600.0
                for n in names) / len(names)
 
 
 def choose(passing, cost, basis):
-    """Cheapest passing setting; within TIE of it, the TIE_BASIS one (cheapest of them).
-    R passes by definition."""
-    ok = [s for s in passing if s in SETTINGS]
-    if REF not in ok:
-        ok.append(REF)
-    cmin = min(cost[s] for s in ok)
-    tied = [s for s in ok if cost[s] <= (1.0 + TIE) * cmin]
+    """Cheapest passing candidate; within TIE of it, the TIE_BASIS one (cheapest of them).
+    None if no candidate passes: the reference, which passes by definition, is then the
+    label input."""
+    if not passing:
+        return None
+    cmin = min(cost[s] for s in passing)
+    tied = [s for s in passing if cost[s] <= (1.0 + TIE) * cmin]
     pref = [s for s in tied if basis[s] == TIE_BASIS]
-    return min(pref or tied, key=lambda s: (cost[s], SETTINGS.index(s)))
+    return min(pref or tied, key=lambda s: (cost[s], passing.index(s)))
 
 
-def analyse(frames):
-    basis = {s: frames["F1"]["info"]["runs"][s]["basis"] for s in SETTINGS}
-    grid = {s: "{} {}/{}".format(basis[s], frames["F1"]["info"]["runs"][s]["cutoff_Ry"],
-                                 frames["F1"]["info"]["runs"][s]["rel_cutoff_Ry"])
-            for s in SETTINGS}
-    rule = {s: evaluate(frames, s, REF) for s in CANDIDATES}
+def analyse(frames, ref=REF):
+    cands = CANDIDATES + ([REF] if ref == REF_PRIME else [])
+    names = cands + [ref]
+    spec = frames["F1"]["info"]["runs"]
+    basis = {s: spec[s]["basis"] for s in names}
+    grid = {s: "{} {}/{}".format(basis[s], spec[s]["cutoff_Ry"], spec[s]["rel_cutoff_Ry"])
+            for s in names}
+    rule = {s: evaluate(frames, s, ref) for s in cands}
     refcheck = evaluate(frames, REF_CHECK[0], REF_CHECK[1])
-    cost = {s: mean_cost(frames, s) for s in SETTINGS}
-    cost_f8 = {s: mean_cost(frames, s, ["F8"]) for s in SETTINGS}
+    cost = {s: mean_cost(frames, s) for s in names}
+    cost_f8 = {s: mean_cost(frames, s, ["F8"]) for s in names}
+    layouts = {s: sorted({frames[n]["runs"][s]["layout"] for n in FRAMES}) for s in names}
     fn, num_run, an_run = NUMSTRESS
     sn, sa = frames[fn]["runs"][num_run]["stress"], frames[fn]["runs"][an_run]["stress"]
     dii = [sn[i][i] - sa[i][i] for i in range(3)]
@@ -352,11 +390,12 @@ def analyse(frames):
           "rmse_all": rmse(a["forces"], b["forces"]),
           "dP": pressure(a["stress"]) - pressure(b["stress"]),
           "n_na": len(f8["na"]), "n_shell": len(f8["shell"])}
-    passing = [s for s in CANDIDATES if rule[s]["pass"]]
-    if refcheck["pass"]:
-        label = choose(passing, cost, basis)
-        verdict = ("label input: {} ({}); passing: {}; R passes by definition".format(
-            label, grid[label], " ".join(passing) or "none"))
+    passing = [s for s in cands if rule[s]["pass"]]
+    if ref == REF_PRIME or refcheck["pass"]:
+        label = choose(passing, cost, basis) or ref
+        verdict = ("label input: {} ({}){}; passing: {}; {} is the reference".format(
+            label, grid[label], " (no candidate passes)" if label == ref else "",
+            " ".join(passing) or "none", ref))
     else:
         label = None
         verdict = ("no label input: the reference check fails (S3 vs S4), so 600 Ry is not "
@@ -364,7 +403,9 @@ def analyse(frames):
                    "frame and becomes the reference, and R joins the candidates")
     warnings = sorted({w for fr in frames.values() for run in fr["runs"].values()
                        for w in run["warnings"]})
-    return {"grid": grid, "basis": basis, "rule": rule, "refcheck": refcheck, "cost": cost,
+    return {"ref": ref, "candidates": cands, "stress_in_rule": STRESS_IN_RULE,
+            "layouts": layouts,
+            "grid": grid, "basis": basis, "rule": rule, "refcheck": refcheck, "cost": cost,
             "cost_F8": cost_f8, "stress_check": stress_check, "d3_on_na": d3,
             "passing": passing, "label": label, "verdict": verdict, "warnings": warnings,
             "atoms": {n: {"all": len(frames[n]["els"]), "acidic_H": frames[n]["n_acidic"],
@@ -389,14 +430,19 @@ def table(title, rows, cols, get, fmt="{:9.3f}", mark=None):
 
 
 def render(res, commit, clean):
+    ref, cands = res["ref"], res["candidates"]
+    s_note = "rule" if res["stress_in_rule"] else "reported, outside the verdict (ADR-0107)"
     L = ["Phase 0a (i) label-settings report (docs/phase0a-label-settings.md)",
-         "commit {} ({}); reference R; units meV/A, meV/atom, GPa, core-h; '*' = over the "
-         "rule's tolerance".format(commit, "clean" if clean else "DIRTY"),
-         "P = +tr(sigma)/3 of the CP2K tensor (CP2K's sign); the rule uses |dP|, |dsigma_ij|.",
+         "commit {} ({}); reference {}; units meV/A, meV/atom, GPa, core-h; '*' = over the "
+         "tolerance".format(commit, "clean" if clean else "DIRTY", ref),
+         "Rule: forces and ddE{} (tolerances fixed 2026-12-16; ADR-0107 2026-12-17).".format(
+             ", dP and off-diagonal dsigma_ij" if res["stress_in_rule"] else
+             "; dP and dsigma_ij reported, outside the verdict"),
+         "P = +tr(sigma)/3 of the CP2K tensor (CP2K's sign).",
          ""]
-    L.append("Settings")
-    for s in SETTINGS:
-        L.append("  {:3s} {}".format(s, res["grid"][s]))
+    L.append("Settings (layout)")
+    for s in cands + [ref]:
+        L.append("  {:3s} {}  ({})".format(s, res["grid"][s], ", ".join(res["layouts"][s])))
     L.append("")
     L.append("Atoms per frame (all / transferable H / N3 / Na); layout")
     for n in FRAMES:
@@ -405,7 +451,7 @@ def render(res, commit, clean):
                                                           a["N3"], a["Na"], res["layout"][n]))
     L.append("")
     rule = res["rule"]
-    cols = CANDIDATES + ["S3vsS4"]
+    cols = cands + ["S3vsS4"]
 
     def frame_get(key):
         def get(n, c):
@@ -415,46 +461,48 @@ def render(res, commit, clean):
 
     over_f = lambda v: v > TOL_F
     over_s = lambda v: abs(v) > TOL_S
-    L += table("Force RMSE vs R, all atoms (meV/A) [rule <= {}]".format(TOL_F), FRAMES, cols,
-               frame_get("rmse_all"), "{:9.2f}", over_f) + [""]
-    L += table("Force RMSE vs R, transferable H + N3 (meV/A) [rule <= {}]".format(TOL_F),
+    L += table("Force RMSE vs {}, all atoms (meV/A) [rule <= {}]".format(ref, TOL_F), FRAMES,
+               cols, frame_get("rmse_all"), "{:9.2f}", over_f) + [""]
+    L += table("Force RMSE vs {}, transferable H + N3 (meV/A) [rule <= {}]".format(ref, TOL_F),
                FRAMES, cols, frame_get("rmse_sub"), "{:9.2f}", over_f) + [""]
-    L += table("Force RMSE vs R, Na (meV/A) [reported, not in the rule]", ["F8"], cols,
-               frame_get("rmse_na"), "{:9.2f}") + [""]
-    L += table("Max |dF| vs R (meV/A) [reported]", FRAMES, cols, frame_get("max_df"),
-               "{:9.1f}") + [""]
+    L += table("Force RMSE vs {}, Na (meV/A) [reported, not in the rule]".format(ref), ["F8"],
+               cols, frame_get("rmse_na"), "{:9.2f}") + [""]
+    L += table("Max |dF| vs {} (meV/A) [reported]".format(ref), FRAMES, cols,
+               frame_get("max_df"), "{:9.1f}") + [""]
 
     def pair_get(p, c):
         ev = res["refcheck"] if c == "S3vsS4" else rule[c]
         return ev["pairs"][p]
-    L += table("ddE vs R (meV/atom) [rule |ddE| <= {}]".format(TOL_E),
+    L += table("ddE vs {} (meV/atom) [rule |ddE| <= {}]".format(ref, TOL_E),
                ["{}-{}".format(a, b) for a, b in PAIRS], cols, pair_get, "{:9.3f}",
                lambda v: abs(v) > TOL_E) + [""]
-    L += table("dP vs R (GPa) [rule |dP| <= {}]".format(TOL_S), FRAMES, cols,
+    L += table("dP vs {} (GPa) [{} {}]".format(ref, TOL_S, s_note), FRAMES, cols,
                frame_get("dP"), "{:9.3f}", over_s) + [""]
-    L += table("Max off-diagonal |dsigma_ij| vs R (GPa) [rule <= {}]".format(TOL_S), FRAMES,
-               cols, frame_get("doff_max"), "{:9.3f}", over_s) + [""]
-    L += table("Max diagonal |dsigma_ii| vs R (GPa) [reported]", FRAMES, cols,
+    L += table("Max off-diagonal |dsigma_ij| vs {} (GPa) [{} {}]".format(ref, TOL_S, s_note),
+               FRAMES, cols, frame_get("doff_max"), "{:9.3f}", over_s) + [""]
+    L += table("Max diagonal |dsigma_ii| vs {} (GPa) [reported]".format(ref), FRAMES, cols,
                frame_get("ddiag_max"), "{:9.3f}") + [""]
-    L += table("Hirshfeld RMS dq vs R, all atoms (e) [reported]", FRAMES, cols,
+    L += table("Hirshfeld RMS dq vs {}, all atoms (e) [reported]".format(ref), FRAMES, cols,
                frame_get("dq_rms"), "{:9.4f}") + [""]
-    L += table("Dipole |dmu| vs R, modulo the cell quantum (Debye) [reported]", FRAMES, cols,
-               frame_get("dmu"), "{:9.3f}") + [""]
-    L.append("Cost (core-h per frame; CP2K wall time x CPUs of the layout)")
-    L.append("  {:3s} {:>12s} {:>10s}".format("", "mean F1-F7", "F8"))
-    for s in SETTINGS:
-        L.append("  {:3s} {:12.2f} {:10.2f}".format(s, res["cost"][s], res["cost_F8"][s]))
+    L += table("Dipole |dmu| vs {}, modulo the cell quantum (Debye) [reported]".format(ref),
+               FRAMES, cols, frame_get("dmu"), "{:9.3f}") + [""]
+    L.append("Cost (core-h per frame; CP2K wall time x CPUs of the setting's own layout)")
+    L.append("  {:3s} {:>12s} {:>10s}  {}".format("", "mean F1-F7", "F8", "layout"))
+    for s in cands + [ref]:
+        L.append("  {:3s} {:12.2f} {:10.2f}  {}".format(s, res["cost"][s], res["cost_F8"][s],
+                                                       ", ".join(res["layouts"][s])))
     L.append("")
-    L.append("Rule (doc, fixed 2026-12-16): every frame and pair, against R")
-    for s in CANDIDATES:
+    L.append("Rule: every frame and pair, against {}".format(ref))
+    for s in cands:
         ev = rule[s]
         L.append("  {:3s} {}".format(s, "PASS" if ev["pass"] else "FAIL ({} items)".format(
             len(ev["failures"]))))
         for f in ev["failures"]:
             L.append("        {} {}: {:.3f} > {}".format(*f))
     rc = res["refcheck"]
-    L.append("Reference check (S3 vs S4, same rule): {}".format(
-        "PASS" if rc["pass"] else "FAIL ({} items)".format(len(rc["failures"]))))
+    L.append("Reference check (S3 vs S4, same rule): {}{}".format(
+        "PASS" if rc["pass"] else "FAIL ({} items)".format(len(rc["failures"])),
+        "" if ref == REF else " [reported; the R' round has no further points]"))
     for f in rc["failures"]:
         L.append("        {} {}: {:.3f} > {}".format(*f))
     sc = res["stress_check"]
@@ -485,7 +533,9 @@ def git(*args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--runs", default=str(RUNS_DIR), help="dir holding F1-F8")
-    ap.add_argument("--out", help="write phase0a-report.txt and .json here")
+    ap.add_argument("--out", help="write phase0a-report[-Rp].txt and .json here")
+    ap.add_argument("--ref", choices=[REF, REF_PRIME], default=REF,
+                    help="reference: R, or R' (Rp) after the failed reference check")
     a = ap.parse_args(argv)
     commit = git("rev-parse", "HEAD")
     clean = not git("status", "--porcelain")
@@ -493,8 +543,8 @@ def main(argv=None):
         raise SystemExit("refusing: uncommitted changes (a registered report records a "
                          "clean commit)")
     try:
-        frames = {n: load_frame(Path(a.runs) / n) for n in FRAMES}
-        res = analyse(frames)
+        frames = {n: load_frame(Path(a.runs) / n, a.ref == REF_PRIME) for n in FRAMES}
+        res = analyse(frames, a.ref)
     except ReportError as e:
         raise SystemExit("refusing: {}".format(e))
     text = render(res, commit, clean)
@@ -502,13 +552,14 @@ def main(argv=None):
     if a.out:
         out = Path(a.out)
         out.mkdir(parents=True, exist_ok=True)
-        (out / "phase0a-report.txt").write_text(text)
+        stem = "phase0a-report" + ("-Rp" if a.ref == REF_PRIME else "")
+        (out / (stem + ".txt")).write_text(text)
         res = dict(res, commit=commit, runs=str(Path(a.runs).resolve()),
                    tolerances={"force_meV_A": TOL_F, "ddE_meV_atom": TOL_E,
                                "stress_GPa": TOL_S, "stress_check_GPa": TOL_NUM,
-                               "cost_tie": TIE},
+                               "cost_tie": TIE, "stress_in_rule": STRESS_IN_RULE},
                    units={"hartree_eV": HA_EV, "bohr_A": BOHR_A})
-        (out / "phase0a-report.json").write_text(json.dumps(res, indent=1) + "\n")
+        (out / (stem + ".json")).write_text(json.dumps(res, indent=1) + "\n")
     return 0
 
 

@@ -2,7 +2,8 @@
 
 Status: approved. Agent's proposal 2026-12-16; owner, 2026-12-16: "ok, commita e aprova o
 doc da fase 0a" (frames, settings, rule, stress check, print keys). D3 on Na: ADR-0106.
-Nothing has run.
+Ran 2026-12-16 (jobs 4662–4669; report `results/phase0a-label-settings/`). Rule amended
+2026-12-17 after the results were seen (ADR-0107); R′ round running (jobs 4677–4684).
 
 ## Question
 Which basis and cutoff does the single-point label input (BLYP-D3, GTH-BLYP; ADR-0102,
@@ -51,6 +52,9 @@ below is still fixed before any run, as BRAINSTORM (Phase 0a) asks.
 - Reference check: if S3 vs S4 (TZVP, 450 → 600 Ry) fails the rule below on any frame,
   600 Ry is not taken as converged. One more setting, R′ = TZV2P 800/60 Ry, then runs on
   every frame and becomes the reference, and R joins the candidates. No further points.
+  Failed 2026-12-17 (report at `43156fb`): R′ runs on F1–F8 as jobs 4677–4684 (n09,
+  64 × 2; inputs by `src/prep_ref_prime.py` at `2dfc713`); its cost is measured at that
+  layout and is not comparable with the 112 × 2 runs.
 
 ## Frames (fixed before any run)
 | ID | Box | Source | Frame |
@@ -74,8 +78,9 @@ Per frame and setting S, against the reference R on the same frame:
 - Energy: for two frames of one box, ΔΔE = [E_S(a) − E_S(b)] − [E_R(a) − E_R(b)] per atom
   (meV/atom); pairs F1–F2, F3–F4, F3–F7, F4–F7, F5–F6 (F8 has no pair). Absolute energies
   are not compared: per-element offsets go into the model's reference energies [Inf].
-- Stress: ΔP = P_S − P_R with P = −tr(σ)/3 of the analytical stress (GPa), and every
-  off-diagonal Δσ_ij.
+- Stress: ΔP = P_S − P_R with P = +tr(σ)/3 of the analytical stress tensor as CP2K prints
+  it (GPa; CP2K's sign, that of `MD| Pressure`; corrected 2026-12-17 from −tr(σ)/3, which
+  does not change |ΔP|), and every off-diagonal Δσ_ij.
 - Cost: core-hours per frame (wall time of the single point × CPUs of the layout), mean
   over F1–F7, one layout for all.
 - Reported, not in the rule: dipole (Berry phase) and Hirshfeld charges per setting.
@@ -95,6 +100,14 @@ Per frame and setting S, against the reference R on the same frame:
   ~7 %. 1 meV/atom: agent's proposal, of the order of MLIP energy errors on liquids.
   0.05 GPa: ≈ 2.5 % in density for a bulk modulus of ~2 GPa (not measured for these
   mixtures).
+- Reading (owner, 2026-12-17, before the report was run; `src/label_test_report.py`):
+  Δσ_ij = the off-diagonal elements; on F8 the transferable-H + N3 subset is the N3 atoms,
+  and the Na RMSE is reported, not in the rule; cost = CP2K timer × CPUs of the layout; the
+  reference check applies the whole rule; a cost tie goes to the cheapest DZVP-MOLOPT-SR
+  setting.
+- Amended 2026-12-17, after the results were seen (ADR-0107): forces and ΔΔE decide; ΔP
+  and Δσ_ij are reported, outside the verdict. Production MLMD runs NVT at the
+  experimental density.
 - If the chosen basis is not DZVP-MOLOPT-SR, the MLIP vs AIMD checks (F(δ) at 400 K, RDFs;
   BRAINSTORM §8) compare across basis sets; the S0-vs-label differences on F7 are reported
   with them.
@@ -146,4 +159,8 @@ of order 500–1,500 core-h. Measured per setting in the report.
 - The ATOMIC guess makes the measured cost an upper bound.
 
 ## Results
-- None.
+- 2026-12-16 runs, rule with stress, report at `43156fb` (`results/phase0a-label-settings/`;
+  numbers there and in the journal, 2026-12-17): no setting passes; the reference check
+  fails (|ΔP| 0.191–0.246 GPa on F1–F8; F8 force RMSE 20.407 meV/Å), so R′ runs. Stress
+  check passes (+0.0011/+0.0013/+0.0012 GPa).
+- R′ round (amended rule, ADR-0107): pending.
