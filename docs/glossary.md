@@ -56,3 +56,7 @@ One line per term.
 - **Shared-proton frame (F7)**: the 400 K 1:4 training-pool frame with the smallest |δ| among the H+ with R_NN ≤ 2.8 Å (`src/prep_label_test.py`).
 - **Pulay stress**: spurious stress from an incomplete basis set or grid; the suspected cause [Inf] of the large negative pressures at the AIMD settings (`docs/phase0a-label-settings.md`).
 - **Cationic D3 exclusion**: D3 switched off for every pair with a metal cation (`D3_EXCLUDE_KIND`), since D3 gives the cation the C6 of its neutral atom (ref [36]; ADR-0106).
+- **Label input (R)**: `inputs/labels/label_hplus.inp` and `label_na.inp`, the Phase 0a setting R (TZV2P-MOLOPT-GTH 600/60 Ry) written by `src/write_label_input.py`; FORCE_EVAL identical to the Phase 0a `R.inp`.
+- **Uniform label grid**: the Phase 1 frames taken every 50 fs (100 steps) from each pool and test block (`docs/phase1-dataset.md`, Frame selection).
+- **Transfer subset**: Phase 1 pool frames on a 10 fs grid with an H+ at R_NN ≤ 2.8 Å and |δ| < 0.2 Å, at most 50 per run, training side only; fills the transfer region the uniform grid thins out.
+- **Learning curve**: the same training protocol on 25, 50 and 100 % of the Phase 1 pool, read on test errors and observables; its rule is fixed in the MLIP validation doc before model 0.

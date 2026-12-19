@@ -15,6 +15,47 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-19 — neumann — Phase 0a closed (label input R); frame selection; label inputs
+- Goal: R′ report and label input; Phase 1 frame selection; close the 2026-12-17 leftovers.
+- Done: the 2026-12-17 end-of-session edits were found uncommitted and committed as
+  `7b46b1b` (owner's ok), then pushed. R′ report (`src/label_test_report.py --ref Rp`, at
+  `7b46b1b`) registered as `results/phase0a-label-settings-rp/` (`--check` OK), Phase 0a doc
+  Results (`c5142a4`). `9babf67`: frame selection in `docs/phase1-dataset.md` (50 fs grid;
+  300 K and legacy-Na splits; transfer subset; learning curve) and the Later line of the
+  MLIP validation doc. `96946d2`: `src/write_label_input.py`, `inputs/labels/label_hplus.inp`
+  and `label_na.inp`, 6 tests; their FORCE_EVAL equals that of `runs/phase0a-labels/F1/R.inp`
+  and `F8/R.inp`; `cp2k.psmp --check` SUCCESS on both with the F1 and F8 geometries. Suite
+  174 OK. Job 4685 (Im 1:4 seed) COMPLETED 2026-12-19 12:50:35, exit 0:0 (EQUIL 5,000 and
+  PROD 10,000 steps, `PROGRAM ENDED` in both, mean T 300.1 and 299.4 K, no "not converged",
+  no duplicate PROD step); `docs/phase0b-seeds.md` updated. Ledger: 1 row (4685, 6,844.3733
+  core-h); 19 ended jobs outside the project skipped (pb-mace, zn-proton). Glossary: 4 terms.
+- Results:
+  - R′ report (ADR-0107 rule): only R passes, so the label input is R = TZV2P-MOLOPT-GTH
+    600/60 Ry. Force RMSE against R′, all atoms: S0–S2 75.12–167.60, S3–S4 28.34–60.10,
+    R 5.93–11.67 meV/Å; R |ΔΔE| ≤ 0.024 meV/atom; reference check still fails on F8
+    (20.407). Reported: ΔP of R vs R′ −0.114 to −0.369 GPa; Na force RMSE on F8, R 37.71,
+    S0 1,152.35 meV/Å. Cost R 34.60 core-h per frame (F1–F7) and 52.12 (F8), 112 × 2,
+    ATOMIC guess. Details in `docs/phase0a-label-settings.md`, Results.
+  - Frame selection: 1,100 uniform frames (870 pool, 230 test) plus a transfer subset of at
+    most 350 (expected ~100); upper-bound cost 56,477 core-h (~47,800 expected).
+- Decisions (owner, 2026-12-19): commit and push of the 2026-12-17 files; frame selection
+  (50 fs grid, 300 K split as the 400 K one, legacy Na 120 per box from the paper-1
+  production, clusters and conformers after model 0's validations, reuse of the F1–F6 R
+  outputs); transfer subset and learning curve ("ok, inclua essas mudanças", after the
+  agent showed the 50 fs grid thins the |δ| < 0.1 Å census bins to ~6 frames in 1:4 and ~3
+  in 1:8); label inputs as two variants of setting R.
+- Problems:
+  - The 2026-12-17 end-of-session commit and push were interrupted ("Tool permission stream
+    closed before response received"); the edits stayed uncommitted until `7b46b1b`.
+  - The R′ report first refused to run on that dirty tree ("refusing: uncommitted changes").
+  - The owner asked for the "Research protocol: empirical first" section of
+    `~/.claude/CLAUDE.md` and pb-mace ADR-0027: neither exists on neumann (global file of
+    2026-12-10; pb-mace ADRs end at 0026, clone at `0a67965`, not fetched). They live on
+    SDumont; the owner's SDumont session will copy them into this repo.
+  - n09–n12 idle the whole session (hook alert); no job was ready to submit.
+- Next: [neumann] `src/prep_labels.py` + tests, run form and layouts for the owner's ok,
+  then the label jobs. Alignment ADR once the SDumont copy reaches `origin`.
+
 ## 2026-12-17 — neumann — R′ round ended; ledger
 - Goal: recap after the R′ round; close the day.
 - Done: `/start-session` (read-only; clone in sync with `origin`, no pull). No code

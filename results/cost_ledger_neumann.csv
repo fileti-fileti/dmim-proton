@@ -27,3 +27,4 @@ neumann,4681,labels-F5-Rp,batch,COMPLETED,0:0,2026-12-17T10:08:58,2026-12-17T11:
 neumann,4682,labels-F6-Rp,batch,COMPLETED,0:0,2026-12-17T11:03:30,2026-12-17T11:59:03,3333,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F6,118.5067,core-hours,2026-12-18T02:07:57+00:00
 neumann,4683,labels-F7-Rp,batch,COMPLETED,0:0,2026-12-17T11:59:04,2026-12-17T13:06:01,4017,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F7,142.8267,core-hours,2026-12-18T02:07:57+00:00
 neumann,4684,labels-F8-Rp,batch,COMPLETED,0:0,2026-12-17T13:06:01,2026-12-17T14:27:11,4870,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F8,173.1556,core-hours,2026-12-18T02:07:57+00:00
+neumann,4685,seed-im-1-4,batch,COMPLETED,0:0,2026-12-17T07:22:17,2026-12-19T12:50:35,192498,128,n10,/home/eudes/dmim-proton-store/runs/phase0b-seeds/hfsi-im-1-4,6844.3733,core-hours,2026-12-19T22:06:04+00:00

@@ -157,27 +157,25 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-17 — neumann
+- Updated: 2026-12-19 — neumann
 - State: seeds 4618-4620 (300 K), 400 K 1:1 (4661, steps 0-10,000 used), 1:4 (4622), 1:8
-  (4649) and biased runs 4651-4654 done. Phase 0a (i) report registered
-  (`results/phase0a-label-settings/`); ADR-0107: forces and ddE decide the label setting,
-  stress is reported, production MLMD runs NVT at the experimental density. R' round
-  (TZV2P 800/60, n09, 64 x 2): 4677-4684 completed (exit 0:0, in the ledger); report not
-  run yet. Im 1:4 seed: job 4685 (n10, 64 x 2) running since 2026-12-17 07:22 (EQUIL step
-  4,102 of 5,000 at 22:57). Continuations capped by MAX_STEPS since
-  `e541b22`. No labels yet (ADR-0104). `sdumont.yaml` still has `unknown` fields. n12 busy
-  with jobs outside the project.
+  (4649), biased runs 4651-4654 and the Im 1:4 seed (4685) done. Phase 0a closed: label
+  input R = TZV2P-MOLOPT-GTH 600/60 (`results/phase0a-label-settings-rp/`, ADR-0107 rule),
+  written as `inputs/labels/label_hplus.inp` and `label_na.inp` (`96946d2`); 34.60 core-h
+  per H+ frame, 52.12 per Na frame (ATOMIC guess, n12 112 x 2). Frame selection fixed in
+  `docs/phase1-dataset.md` (1,100 uniform frames + transfer subset). Continuations capped
+  by MAX_STEPS since `e541b22`. No labels yet (ADR-0104). `sdumont.yaml` still has
+  `unknown` fields. n09-n12 idle on 2026-12-19.
 - Now:
-  - [neumann] R' report: `src/label_test_report.py --ref Rp --out
-    runs/phase0a-labels/report`; register `results/phase0a-label-settings-rp/`; write the
-    label input (`inputs/labels/`) and show the owner its cost per frame before the labels.
-  - [neumann] Watch 4685 (Im seed); a killed job is resubmitted after the owner's ok.
+  - [neumann] `src/prep_labels.py` + tests (`docs/phase1-dataset.md`, Frame selection):
+    uniform grid, transfer subset, physical filter, reuse of the F1-F6 R outputs,
+    `runs/phase1-labels/`; with it, propose the run form (one job per frame or chained
+    frames) and node layouts; owner's ok before any sbatch.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
-  - [neumann] Phase 1 labels: frames of the seeds, 400 K and biased runs (split fixed in
-    `docs/phase1-dataset.md`) + ~1,000 legacy Na frames, all single points at the Phase 0a
-    label input (ADR-0104; D3 off on Na, ADR-0106).
+  - [neumann] Phase 1 label jobs from `runs/phase1-labels/` (~1,200 frames; <= 56,477
+    core-h upper bound), after `prep_labels.py` and the owner's ok.
   - [laptop] Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
     (one VPN at a time).
   - [sdumont] MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
@@ -195,11 +193,14 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
+  - SDumont session: copy the "Research protocol: empirical first" section of its
+    `~/.claude/CLAUDE.md` and pb-mace ADR-0027 into this repo and push; then the agent
+    proposes the ADR that aligns Hard rules and Task loop with it (diff first).
   - Experimental densities for the production state points (ADR-0107): which ones has
     Coutinho measured or will measure (HFSI:DMIm 1:1/1:2/1:4/1:8 at 300 K, 1:4 at 350/400 K;
     NaFSI:DMIm 1:1/1:4/1:8)? 1:1 from [4].
-  - Na at 350/40 Ry (S0, the paper-1 AIMD setting): Na force RMSE 1,152.81 meV/A vs R on F8
-    (one frame, BLYP; 600 Ry: 5-10). Check the paper-1 Na dynamics? Label input >= 600 Ry?
+  - Paper-1 Na dynamics ran at S0: Na force RMSE 1,152.35 meV/A vs R' on F8 (label input
+    R: 37.71). Check the paper-1 Na dynamics?
   - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days), 4619 (269,571 s) and
     4648 (1-22:01:45, cancelled by the owner) ran there unkilled; drop the note in
     `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
@@ -212,6 +213,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-17, end-of-session commit on top of `351a7d1`
+- Last sync — neumann: 2026-12-19, end-of-session commit on top of `96946d2`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

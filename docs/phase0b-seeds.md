@@ -61,6 +61,8 @@ experiment doc and pending claim.
 - Jobs (submitted 2026-12-10 23:35, commit of the run dirs `900eb6e`): 4618 (1:1, n10),
   4619 (1:4, n09), 4620 (1:8, n11). Frames for labelling: from PROD, stride fixed in
   Phase 1.
-- HFSI:Im 1:4: job 4685 (n10, 64 × 2), submitted 2026-12-17 07:22, run dir at `516e160`.
+- HFSI:Im 1:4: job 4685 (n10, 64 × 2), submitted 2026-12-17 07:22, run dir at `516e160`;
+  COMPLETED 2026-12-19 12:50 (exit 0:0): EQUIL 5,000 and PROD 10,000 steps, `PROGRAM ENDED`
+  in both, mean T 300.1 and 299.4 K, no unconverged SCF; 6,844.3733 core-h (ledger).
 - Planned (owner's ok, 2026-12-10): a 400 K segment of the 1:4 seed after its PROD (length
   TODO(owner)); BRAINSTORM §7.
