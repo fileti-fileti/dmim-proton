@@ -67,6 +67,11 @@ index.
   failure), and the minimum interatomic distance (ADR-0105). A failing frame is dropped and
   counted, not replaced. Thresholds fixed in the prep script and its tests before any frame
   is selected.
+  Fixed 2026-12-19 (owner's ok, before any selection; `src/prep_labels.py`): topology = the
+  bonds of the first frame of each source file within S–F 2.0, S–N 2.0, S–O 1.8, C–N 1.8,
+  C–C 1.8, C–H 1.4 Å, acidic H left out, checked against the formula (FSI 2 S–F, 4 S–O,
+  2 S–N; DMIm 5 C–N, 2 C–C, 8 C–H, methyl–ring bonds included). A frame fails if a topology
+  bond exceeds its limit, an H has no heavy atom within 1.6 Å, or two atoms are < 0.8 Å apart.
 - **Reuse:** a selected frame that already has an R single point in `runs/phase0a-labels/`
   (F1–F6 lie on the grid) takes that output as its label if the label input equals that
   `R.inp` apart from coordinates and header.
@@ -103,6 +108,11 @@ index.
   steps, input checksums); `cp2k.psmp --check` on one input per source. The run form (one
   job per frame or chained frames that reuse the previous wavefunction) and the node
   layouts come with the script, for the owner's ok.
+  Run form (owner's ok 2026-12-19): chunks of ≤ 20 frames per job, one single point per
+  frame in sequence, ATOMIC guess (the Phase 0a input unchanged; wavefunction reuse not
+  adopted, its saving unmeasured); a resubmitted chunk skips the frames that have ended. Layouts
+  (the owner's): n12 112 × 2 (two jobs at a time), n09 and n10 64 × 2, n11 48 × 2; NaFSI
+  chunks on n12 only.
 
 ## 400 K branch
 - **Start:** last frame of the seed GEO_OPT (`runs/phase0b-seeds/hfsi-dmim-<c>/GEO-pos-1.xyz`),
@@ -256,3 +266,10 @@ index.
   sbatch flags `-p EPYC_9734 -n 112 --cpus-per-task=2 --nodelist=n12`).
 - Biased runs, n12 `EPYC_9734`, 112 MPI × 2, run dirs at `b00f9bf`: 4651 1-4-A, 4652
   1-4-T, 4653 1-4-B, 4654 1-8-A; 5,000 steps each, COMPLETED 2026-12-15/16. Not analysed.
+- Phase 1 label prep (2026-12-19, `src/prep_labels.py` at `2fc5910`, `runs/phase1-labels/`):
+  870 pool, 230 test, 191 transfer frames (candidates: 300 K 1:4 62, 1:8 24; 400 K 1:4 52,
+  1:8 28; 1-4-A 18, 1-4-B 19, 1-8-A 2); none dropped by the filter; topology matched the
+  formula in all 13 sources; 6 reused (F1–F6). 1,285 frames in 68 chunks, jobs 4704–4771
+  submitted 2026-12-19 (n12 43, n09 9, n10 9, n11 7). The transfer subset exceeds the
+  expected ~100 because that estimate counted the 400 K census only. Upper-bound cost
+  50,768 core-h (925 × 34.60 + 360 × 52.12).

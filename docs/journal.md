@@ -15,6 +15,51 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-19 — neumann — Phase 1 label prep; 68 label jobs running (stdin fix)
+- Goal: `src/prep_labels.py` + tests, run form and node layouts, then the Phase 1 label jobs.
+- Done: `2fc5910`: `src/prep_labels.py`, `inputs/phase1-labels/job.sh`, 21 tests. `--check`
+  (`logs/prep_labels_check_20261219_192431.log`, ~3.3 min), then the prep at `2fc5910`
+  (`logs/prep_labels_20261219_192811.log`) wrote `runs/phase1-labels/`; all 1,291
+  `label.inp` byte-equal to `inputs/labels/`; `cp2k.psmp --check` SUCCESS on one input per
+  source (13). Jobs 4704–4771 submitted (68 chunks, `submitted.tsv`); 4704 and 4705 ended
+  after one frame each (Problems); 61 pending jobs cancelled (owner's ok). `c62dda4`: fix +
+  regression test (fails on the old template; suite 196 OK). Job scripts regenerated from
+  the fixed template (`RUN_INFO.json` `jobs_regenerated`); the 68 chunks resubmitted as
+  4772–4839 (`submitted-2.tsv`; 4774, 4775, 4815, 4816, 4817 with `afterany` on 4706, 4707,
+  4747, 4748, 4749, still running their first frame). Checked on the cluster: 4772 skipped
+  `s001900`, ran `s002000` (start 1797720746, end 1797721369) and started `s002100`.
+  `docs/phase1-dataset.md`: filter thresholds, run form, prep results (diff shown). Ledger:
+  66 rows (4704, 4705, 4706, 4707, 4749 COMPLETED, 169.68 core-h; 61 CANCELLED, 0); 0 ended
+  jobs outside the project skipped. Glossary: 2 terms.
+- Results:
+  - Selection: 870 pool, 230 test, 191 transfer frames (candidates: 300 K 1:4 62, 1:8 24;
+    400 K 1:4 52, 1:8 28; 1-4-A 18, 1-4-B 19, 1-8-A 2); none dropped by the physical filter;
+    topology matched the formula in all 13 sources; no duplicate step in any source; 6 frames
+    reused (F1–F6, `label.out` byte-equal to `R.out`). 1,285 frames in 68 chunks
+    (n12 43, n09 9, n10 9, n11 7; NaFSI on n12 only). Upper bound 50,768 core-h
+    (925 × 34.60 + 360 × 52.12); estimated wall ~3.2 days [Inf: old-node rate taken as
+    1.59× slower per core, from the 400 K 1:1 AIMD].
+  - First frames (one per job, ledger): n12 112 × 2 29.56–36.71 core-h; n11 48 × 2
+    `seed-1-1/s000100` 1,442 s, 38.45 core-h.
+- Decisions (owner, 2026-12-19): physical filter thresholds (S–F 2.0, S–N 2.0, S–O 1.8,
+  C–N 1.8, C–C 1.8, C–H 1.4 Å; H within 1.6 Å of a heavy atom; no pair < 0.8 Å), before any
+  selection; run form: chunks of ≤ 20 frames, ATOMIC guess, ended frames skipped
+  (wavefunction reuse not adopted); layouts n12 112 × 2 (two jobs), n09 and n10 64 × 2,
+  n11 48 × 2 ("aprovo"); submission ("sim, ocupe todos os nós"); doc diff ("aplica o diff");
+  fix, cancel of the pending jobs and resubmission ("aplica o diff e resubmete").
+- Problems:
+  - 4704 and 4705 COMPLETED after the first frame of their 18-frame chunks
+    (`slurm-lab-seed-1-1-02-4704.out`: `seed-1-1/s001900 end`, then `Finished`). Root cause:
+    OpenMPI `mpirun` forwards stdin to rank 0 and swallowed the chunk list the `while read`
+    loop read on stdin (the Phase 0a template used a `for` loop). Fixed by reading the chunk
+    on fd 3 (`c62dda4`). The pending jobs held the old script (Slurm copies it at submission).
+  - Transfer subset 191 against the ~100 expected: the estimate counted the 400 K census
+    only; within the 350 cap.
+  - The agent's first `cp2k.psmp --check` loop printed no SUCCESS line because of `module
+    purge` in its shell; rerun without it: SUCCESS on all 13.
+- Next: [neumann] watch 4772–4839; resubmit a chunk whose job dies; label extraction script
+  + tests (energy, forces, stress, dipole, charges; converged check) before the jobs end.
+
 ## 2026-12-19 — neumann — Phase 0a closed (label input R); frame selection; label inputs
 - Goal: R′ report and label input; Phase 1 frame selection; close the 2026-12-17 leftovers.
 - Done: the 2026-12-17 end-of-session edits were found uncommitted and committed as

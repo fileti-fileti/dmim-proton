@@ -159,23 +159,21 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-19 — neumann
 - State: seeds 4618-4620 (300 K), 400 K 1:1 (4661, steps 0-10,000 used), 1:4 (4622), 1:8
-  (4649), biased runs 4651-4654 and the Im 1:4 seed (4685) done. Phase 0a closed: label
-  input R = TZV2P-MOLOPT-GTH 600/60 (`results/phase0a-label-settings-rp/`, ADR-0107 rule),
-  written as `inputs/labels/label_hplus.inp` and `label_na.inp` (`96946d2`); 34.60 core-h
-  per H+ frame, 52.12 per Na frame (ATOMIC guess, n12 112 x 2). Frame selection fixed in
-  `docs/phase1-dataset.md` (1,100 uniform frames + transfer subset). Continuations capped
-  by MAX_STEPS since `e541b22`. No labels yet (ADR-0104). `sdumont.yaml` still has
-  `unknown` fields. n09-n12 idle on 2026-12-19.
+  (4649), biased runs 4651-4654 and the Im 1:4 seed (4685) done. Label input R =
+  TZV2P-MOLOPT-GTH 600/60 (`inputs/labels/`, `96946d2`); 34.60 core-h per H+ frame, 52.12 per
+  Na frame (n12 112 x 2). Phase 1 labels running: `src/prep_labels.py` (`2fc5910`, job fix
+  `c62dda4`) selected 870 pool + 230 test + 191 transfer frames, none filtered, 6 reused
+  (F1-F6); 1,285 frames in 68 chunks, jobs 4772-4839 on n09-n12 (submitted 2026-12-19,
+  ~3.2 days [Inf], <= 50,768 core-h). Continuations capped by MAX_STEPS since `e541b22`.
+  `sdumont.yaml` still has `unknown` fields.
 - Now:
-  - [neumann] `src/prep_labels.py` + tests (`docs/phase1-dataset.md`, Frame selection):
-    uniform grid, transfer subset, physical filter, reuse of the F1-F6 R outputs,
-    `runs/phase1-labels/`; with it, propose the run form (one job per frame or chained
-    frames) and node layouts; owner's ok before any sbatch.
+  - [neumann] Watch the Phase 1 label jobs 4772-4839 (`runs/phase1-labels/`, `submitted-2.tsv`);
+    resubmit a chunk whose job dies (ended frames are skipped; owner's ok).
+  - [neumann] Label extraction script + tests (energy, forces, stress, dipole, Hirshfeld and
+    Mulliken charges from `label.out`; converged check), ready before the jobs end.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
-  - [neumann] Phase 1 label jobs from `runs/phase1-labels/` (~1,200 frames; <= 56,477
-    core-h upper bound), after `prep_labels.py` and the owner's ok.
   - [laptop] Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
     (one VPN at a time).
   - [sdumont] MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
@@ -213,6 +211,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-19, end-of-session commit on top of `96946d2`
+- Last sync — neumann: 2026-12-19, end-of-session commit on top of `c62dda4`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
