@@ -15,6 +15,25 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-17 — neumann — R′ round ended; ledger
+- Goal: recap after the R′ round; close the day.
+- Done: `/start-session` (read-only; clone in sync with `origin`, no pull). No code
+  commits. Ledger: 8 rows added (4677–4684, 953.2801 core-hours in all); 10 ended jobs
+  outside the project skipped (work dirs under `zn-proton-store` and `pb-mace-store`).
+  Nothing registered: the R′ report has not run.
+- Results:
+  - R′ jobs 4677–4684 (n09, 64 × 2): COMPLETED, exit 0:0, ended 07:37–14:27. The 8
+    `Rp.out` hold `PROGRAM ENDED`, no "not converged" and no WARNING line; `.err` empty.
+    CP2K timer 2,250.982 s (F1) to 4,854.098 s (F8). Only completion was checked; no R′
+    number has been compared with the other settings.
+  - Job 4685 (Im 1:4 seed, n10): EQUIL step 4,102 of 5,000 at 22:57 (T 312.7 K at that
+    step); GEO ended 08:52.
+- Decisions: none.
+- Problems: none.
+- Next: R′ report (`src/label_test_report.py --ref Rp --out runs/phase0a-labels/report`),
+  register `results/phase0a-label-settings-rp/`, label input in `inputs/labels/` and its
+  cost per frame to the owner; watch 4685 (EQUIL → PROD).
+
 ## 2026-12-17 — neumann — R′ running; ADR-0107; continuation cap; Im seed submitted
 - Goal: Phase 0a R′ round, stress decision, continuation fix, Im 1:4 seed.
 - Done: `2dfc713`: `src/prep_ref_prime.py` + 5 tests; R′ inputs in F1–F8 (`Rp.inp` differs

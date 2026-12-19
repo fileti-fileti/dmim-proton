@@ -19,3 +19,11 @@ neumann,4666,labels-F5,EPYC_9734,COMPLETED,0:0,2026-12-16T10:06:45,2026-12-16T10
 neumann,4667,labels-F6,EPYC_9734,COMPLETED,0:0,2026-12-16T10:33:52,2026-12-16T11:02:00,1688,224,n12,/home/eudes/dmim-proton-store/runs/phase0a-labels/F6,105.0311,core-hours,2026-12-17T09:47:20+00:00
 neumann,4668,labels-F7,EPYC_9734,COMPLETED,0:0,2026-12-16T11:02:00,2026-12-16T11:31:56,1796,224,n12,/home/eudes/dmim-proton-store/runs/phase0a-labels/F7,111.7511,core-hours,2026-12-17T09:47:20+00:00
 neumann,4669,labels-F8,EPYC_9734,COMPLETED,0:0,2026-12-16T11:31:56,2026-12-16T12:13:23,2487,224,n12,/home/eudes/dmim-proton-store/runs/phase0a-labels/F8,154.7467,core-hours,2026-12-17T09:47:20+00:00
+neumann,4677,labels-F1-Rp,batch,COMPLETED,0:0,2026-12-17T07:00:16,2026-12-17T07:37:52,2256,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F1,80.2133,core-hours,2026-12-18T02:07:57+00:00
+neumann,4678,labels-F2-Rp,batch,COMPLETED,0:0,2026-12-17T07:37:52,2026-12-17T08:18:28,2436,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F2,86.6133,core-hours,2026-12-18T02:07:57+00:00
+neumann,4679,labels-F3-Rp,batch,COMPLETED,0:0,2026-12-17T08:18:28,2026-12-17T09:13:52,3324,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F3,118.1867,core-hours,2026-12-18T02:07:57+00:00
+neumann,4680,labels-F4-Rp,batch,COMPLETED,0:0,2026-12-17T09:13:53,2026-12-17T10:08:57,3304,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F4,117.4756,core-hours,2026-12-18T02:07:57+00:00
+neumann,4681,labels-F5-Rp,batch,COMPLETED,0:0,2026-12-17T10:08:58,2026-12-17T11:03:29,3271,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F5,116.3022,core-hours,2026-12-18T02:07:57+00:00
+neumann,4682,labels-F6-Rp,batch,COMPLETED,0:0,2026-12-17T11:03:30,2026-12-17T11:59:03,3333,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F6,118.5067,core-hours,2026-12-18T02:07:57+00:00
+neumann,4683,labels-F7-Rp,batch,COMPLETED,0:0,2026-12-17T11:59:04,2026-12-17T13:06:01,4017,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F7,142.8267,core-hours,2026-12-18T02:07:57+00:00
+neumann,4684,labels-F8-Rp,batch,COMPLETED,0:0,2026-12-17T13:06:01,2026-12-17T14:27:11,4870,128,n09,/home/eudes/dmim-proton-store/runs/phase0a-labels/F8,173.1556,core-hours,2026-12-18T02:07:57+00:00

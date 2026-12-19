@@ -162,16 +162,16 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   (4649) and biased runs 4651-4654 done. Phase 0a (i) report registered
   (`results/phase0a-label-settings/`); ADR-0107: forces and ddE decide the label setting,
   stress is reported, production MLMD runs NVT at the experimental density. R' round
-  (TZV2P 800/60): 4677 (F1, n09, 64 x 2) running, 4678-4684 queued. Im 1:4 seed: job 4685
-  (n10, 64 x 2) running since 2026-12-17 07:22. Continuations capped by MAX_STEPS since
+  (TZV2P 800/60, n09, 64 x 2): 4677-4684 completed (exit 0:0, in the ledger); report not
+  run yet. Im 1:4 seed: job 4685 (n10, 64 x 2) running since 2026-12-17 07:22 (EQUIL step
+  4,102 of 5,000 at 22:57). Continuations capped by MAX_STEPS since
   `e541b22`. No labels yet (ADR-0104). `sdumont.yaml` still has `unknown` fields. n12 busy
   with jobs outside the project.
 - Now:
-  - [neumann] Watch 4677-4684 (R') and 4685 (Im seed); a killed job is resubmitted after the
-    owner's ok.
-  - [neumann] When 4677-4684 end: `src/label_test_report.py --ref Rp --out
+  - [neumann] R' report: `src/label_test_report.py --ref Rp --out
     runs/phase0a-labels/report`; register `results/phase0a-label-settings-rp/`; write the
     label input (`inputs/labels/`) and show the owner its cost per frame before the labels.
+  - [neumann] Watch 4685 (Im seed); a killed job is resubmitted after the owner's ok.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
@@ -211,6 +211,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-17, end-of-session commit on top of `516e160`
+- Last sync — neumann: 2026-12-17, end-of-session commit on top of `351a7d1`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
