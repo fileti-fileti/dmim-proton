@@ -1,0 +1,230 @@
+Phase 0a (i) label-settings report (docs/phase0a-label-settings.md)
+commit 7b46b1bddefce67df887502154bfdd1348d57818 (clean); reference Rp; units meV/A, meV/atom, GPa, core-h; '*' = over the tolerance
+Rule: forces and ddE; dP and dsigma_ij reported, outside the verdict (tolerances fixed 2026-12-16; ADR-0107 2026-12-17).
+P = +tr(sigma)/3 of the CP2K tensor (CP2K's sign).
+
+Settings (layout)
+  S0  DZVP-MOLOPT-SR-GTH 350/40  (112 MPI x 2 threads)
+  S1  DZVP-MOLOPT-SR-GTH 450/60  (112 MPI x 2 threads)
+  S2  DZVP-MOLOPT-SR-GTH 600/60  (112 MPI x 2 threads)
+  S3  TZVP-MOLOPT-GTH 450/60  (112 MPI x 2 threads)
+  S4  TZVP-MOLOPT-GTH 600/60  (112 MPI x 2 threads)
+  R   TZV2P-MOLOPT-GTH 600/60  (112 MPI x 2 threads)
+  Rp  TZV2P-MOLOPT-GTH 800/60  (64 MPI x 2 threads)
+
+Atoms per frame (all / transferable H / N3 / Na); layout
+  F1  500  20  20   0   112 MPI x 2 threads
+  F2  500  20  20   0   112 MPI x 2 threads
+  F3  560   8  32   0   112 MPI x 2 threads
+  F4  560   8  32   0   112 MPI x 2 threads
+  F5  520   4  32   0   112 MPI x 2 threads
+  F6  520   4  32   0   112 MPI x 2 threads
+  F7  560   8  32   0   112 MPI x 2 threads
+  F8  560   0  32   8   112 MPI x 2 threads
+
+Force RMSE vs Rp, all atoms (meV/A) [rule <= 15.0]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1         144.19*   141.69*   140.37*    58.05*    55.17*    11.67     12.31 
+F2         149.60*   146.61*   145.22*    60.10*    57.14*    11.27     11.26 
+F3          97.18*    95.31*    93.70*    40.93*    36.83*     8.85      9.32 
+F4          98.44*    96.19*    94.66*    41.40*    37.37*     8.69      8.83 
+F5          83.59*    80.17*    77.99*    36.01*    29.32*     5.93     11.75 
+F6          79.49*    77.52*    75.12*    35.61*    28.34*     6.15     11.79 
+F7          99.28*    97.10*    95.74*    40.98*    37.16*     9.31      9.17 
+F8         167.60*    94.99*    92.32*    44.95*    37.48*    10.10     20.41*
+
+Force RMSE vs Rp, transferable H + N3 (meV/A) [rule <= 15.0]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1          66.20*    57.28*    51.44*    39.56*    31.69*    11.96      9.51 
+F2          67.86*    58.71*    52.88*    39.76*    31.72*    11.81      9.10 
+F3          89.65*    83.57*    77.36*    36.46*    29.13*     8.69      8.70 
+F4          86.85*    81.17*    75.10*    35.31*    28.32*     8.54      7.69 
+F5          98.26*    89.34*    78.52*    40.55*    28.88*     6.17     12.54 
+F6          94.84*    85.99*    75.99*    40.12*    28.75*     6.16     12.16 
+F7          89.91*    83.84*    77.72*    36.82*    29.63*     8.78      8.72 
+F8          91.87*    85.26*    79.72*    37.62*    31.21*     8.63      7.61 
+
+Force RMSE vs Rp, Na (meV/A) [reported, not in the rule]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F8        1152.35    157.85     38.96    160.32     39.89     37.71    153.16 
+
+Max |dF| vs Rp (meV/A) [reported]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1          662.7     652.0     651.9     268.6     260.5      73.1     108.0 
+F2          721.5     716.5     711.5     305.1     303.9      60.5      97.2 
+F3          628.6     615.0     608.1     256.5     249.0      46.6      74.5 
+F4          648.0     659.0     654.8     273.2     267.9      48.9      64.8 
+F5          578.8     575.8     570.5     225.1     218.2      48.2      49.6 
+F6          644.6     622.0     614.2     256.9     247.5      56.9      63.5 
+F7          667.4     658.6     661.6     274.5     268.8      65.0      60.7 
+F8         1731.9     688.4     686.1     306.0     302.6      90.4     313.8 
+
+ddE vs Rp (meV/atom) [rule |ddE| <= 1.0]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1-F2      -0.043     0.016     0.014     0.062     0.061    -0.008     0.001 
+F3-F4       0.135     0.129     0.113     0.116     0.101     0.016     0.015 
+F3-F7       0.103     0.081     0.042     0.181     0.144     0.024     0.038 
+F4-F7      -0.032    -0.048    -0.071     0.065     0.042     0.008     0.022 
+F5-F6       0.122     0.132     0.141     0.004     0.012     0.002    -0.008 
+
+dP vs Rp (GPa) [0.05 reported, outside the verdict (ADR-0107)]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1         -0.219*    0.094*    0.340*   -0.278*   -0.032    -0.369*   -0.246*
+F2         -0.223*    0.092*    0.338*   -0.280*   -0.034    -0.369*   -0.246*
+F3         -0.139*    0.060*    0.252*   -0.149*    0.041    -0.223*   -0.191*
+F4         -0.143*    0.056*    0.248*   -0.152*    0.039    -0.224*   -0.191*
+F5         -0.205*   -0.009     0.240*   -0.141*    0.105*   -0.114*   -0.246*
+F6         -0.211*   -0.014     0.235*   -0.144*    0.102*   -0.114*   -0.246*
+F7         -0.162*    0.038     0.230*   -0.158*    0.034    -0.224*   -0.191*
+F8         -0.254*   -0.042     0.191*   -0.237*   -0.006    -0.272*   -0.231*
+
+Max off-diagonal |dsigma_ij| vs Rp (GPa) [0.05 reported, outside the verdict (ADR-0107)]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1          0.026     0.023     0.022     0.009     0.008     0.004     0.003 
+F2          0.062*    0.055*    0.051*    0.024     0.020     0.006     0.005 
+F3          0.036     0.035     0.033     0.014     0.012     0.002     0.002 
+F4          0.050*    0.048     0.045     0.020     0.018     0.003     0.003 
+F5          0.032     0.030     0.026     0.013     0.008     0.002     0.005 
+F6          0.033     0.028     0.023     0.016     0.011     0.003     0.006 
+F7          0.025     0.024     0.023     0.007     0.006     0.004     0.003 
+F8          0.025     0.022     0.020     0.008     0.005     0.003     0.002 
+
+Max diagonal |dsigma_ii| vs Rp (GPa) [reported]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1          0.313     0.177     0.416     0.310     0.062     0.376     0.251 
+F2          0.309     0.161     0.402     0.311     0.063     0.373     0.249 
+F3          0.206     0.136     0.320     0.181     0.073     0.231     0.197 
+F4          0.238     0.142     0.325     0.193     0.075     0.233     0.199 
+F5          0.223     0.024     0.253     0.152     0.115     0.118     0.254 
+F6          0.237     0.036     0.251     0.158     0.110     0.117     0.252 
+F7          0.233     0.069     0.257     0.184     0.042     0.234     0.200 
+F8          0.344     0.095     0.225     0.255     0.022     0.278     0.233 
+
+Hirshfeld RMS dq vs Rp, all atoms (e) [reported]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1         0.0024    0.0020    0.0020    0.0018    0.0014    0.0009    0.0007 
+F2         0.0024    0.0021    0.0020    0.0018    0.0014    0.0009    0.0006 
+F3         0.0022    0.0019    0.0017    0.0017    0.0014    0.0007    0.0006 
+F4         0.0023    0.0019    0.0017    0.0018    0.0014    0.0007    0.0006 
+F5         0.0023    0.0019    0.0017    0.0019    0.0012    0.0005    0.0009 
+F6         0.0023    0.0019    0.0016    0.0018    0.0012    0.0005    0.0008 
+F7         0.0022    0.0019    0.0018    0.0017    0.0014    0.0007    0.0006 
+F8         0.0037    0.0039    0.0041    0.0018    0.0014    0.0008    0.0007 
+
+Dipole |dmu| vs Rp, modulo the cell quantum (Debye) [reported]
+                S0        S1        S2        S3        S4         R    S3vsS4
+F1          0.315     0.328     0.337     0.141     0.140     0.017     0.013 
+F2          0.642     0.643     0.643     0.313     0.314     0.013     0.008 
+F3          0.517     0.535     0.549     0.153     0.154     0.020     0.017 
+F4          0.576     0.589     0.602     0.120     0.113     0.027     0.025 
+F5          0.475     0.487     0.498     0.171     0.175     0.006     0.014 
+F6          0.765     0.773     0.782     0.120     0.127     0.006     0.013 
+F7          0.670     0.672     0.674     0.068     0.079     0.013     0.014 
+F8          0.587     0.630     0.670     0.125     0.125     0.040     0.035 
+
+Cost (core-h per frame; CP2K wall time x CPUs of the setting's own layout)
+        mean F1-F7         F8  layout
+  S0          3.43       4.12  112 MPI x 2 threads
+  S1          4.70       5.62  112 MPI x 2 threads
+  S2          5.06       5.93  112 MPI x 2 threads
+  S3         22.05      34.26  112 MPI x 2 threads
+  S4         30.99      46.55  112 MPI x 2 threads
+  R          34.60      52.12  112 MPI x 2 threads
+  Rp        111.28     172.59  64 MPI x 2 threads
+
+Rule: every frame and pair, against Rp
+  S0  FAIL (16 items)
+        F1 force RMSE all: 144.187 > 15.0
+        F1 force RMSE H+N3: 66.204 > 15.0
+        F2 force RMSE all: 149.596 > 15.0
+        F2 force RMSE H+N3: 67.860 > 15.0
+        F3 force RMSE all: 97.184 > 15.0
+        F3 force RMSE H+N3: 89.647 > 15.0
+        F4 force RMSE all: 98.436 > 15.0
+        F4 force RMSE H+N3: 86.847 > 15.0
+        F5 force RMSE all: 83.594 > 15.0
+        F5 force RMSE H+N3: 98.260 > 15.0
+        F6 force RMSE all: 79.492 > 15.0
+        F6 force RMSE H+N3: 94.835 > 15.0
+        F7 force RMSE all: 99.279 > 15.0
+        F7 force RMSE H+N3: 89.910 > 15.0
+        F8 force RMSE all: 167.603 > 15.0
+        F8 force RMSE H+N3: 91.873 > 15.0
+  S1  FAIL (16 items)
+        F1 force RMSE all: 141.693 > 15.0
+        F1 force RMSE H+N3: 57.276 > 15.0
+        F2 force RMSE all: 146.610 > 15.0
+        F2 force RMSE H+N3: 58.709 > 15.0
+        F3 force RMSE all: 95.306 > 15.0
+        F3 force RMSE H+N3: 83.572 > 15.0
+        F4 force RMSE all: 96.195 > 15.0
+        F4 force RMSE H+N3: 81.172 > 15.0
+        F5 force RMSE all: 80.171 > 15.0
+        F5 force RMSE H+N3: 89.345 > 15.0
+        F6 force RMSE all: 77.517 > 15.0
+        F6 force RMSE H+N3: 85.987 > 15.0
+        F7 force RMSE all: 97.099 > 15.0
+        F7 force RMSE H+N3: 83.839 > 15.0
+        F8 force RMSE all: 94.991 > 15.0
+        F8 force RMSE H+N3: 85.261 > 15.0
+  S2  FAIL (16 items)
+        F1 force RMSE all: 140.374 > 15.0
+        F1 force RMSE H+N3: 51.440 > 15.0
+        F2 force RMSE all: 145.224 > 15.0
+        F2 force RMSE H+N3: 52.879 > 15.0
+        F3 force RMSE all: 93.703 > 15.0
+        F3 force RMSE H+N3: 77.359 > 15.0
+        F4 force RMSE all: 94.659 > 15.0
+        F4 force RMSE H+N3: 75.097 > 15.0
+        F5 force RMSE all: 77.988 > 15.0
+        F5 force RMSE H+N3: 78.522 > 15.0
+        F6 force RMSE all: 75.119 > 15.0
+        F6 force RMSE H+N3: 75.987 > 15.0
+        F7 force RMSE all: 95.738 > 15.0
+        F7 force RMSE H+N3: 77.717 > 15.0
+        F8 force RMSE all: 92.317 > 15.0
+        F8 force RMSE H+N3: 79.724 > 15.0
+  S3  FAIL (16 items)
+        F1 force RMSE all: 58.048 > 15.0
+        F1 force RMSE H+N3: 39.558 > 15.0
+        F2 force RMSE all: 60.099 > 15.0
+        F2 force RMSE H+N3: 39.762 > 15.0
+        F3 force RMSE all: 40.932 > 15.0
+        F3 force RMSE H+N3: 36.464 > 15.0
+        F4 force RMSE all: 41.401 > 15.0
+        F4 force RMSE H+N3: 35.308 > 15.0
+        F5 force RMSE all: 36.009 > 15.0
+        F5 force RMSE H+N3: 40.551 > 15.0
+        F6 force RMSE all: 35.611 > 15.0
+        F6 force RMSE H+N3: 40.120 > 15.0
+        F7 force RMSE all: 40.980 > 15.0
+        F7 force RMSE H+N3: 36.824 > 15.0
+        F8 force RMSE all: 44.948 > 15.0
+        F8 force RMSE H+N3: 37.622 > 15.0
+  S4  FAIL (16 items)
+        F1 force RMSE all: 55.172 > 15.0
+        F1 force RMSE H+N3: 31.694 > 15.0
+        F2 force RMSE all: 57.138 > 15.0
+        F2 force RMSE H+N3: 31.718 > 15.0
+        F3 force RMSE all: 36.827 > 15.0
+        F3 force RMSE H+N3: 29.129 > 15.0
+        F4 force RMSE all: 37.371 > 15.0
+        F4 force RMSE H+N3: 28.323 > 15.0
+        F5 force RMSE all: 29.324 > 15.0
+        F5 force RMSE H+N3: 28.877 > 15.0
+        F6 force RMSE all: 28.339 > 15.0
+        F6 force RMSE H+N3: 28.753 > 15.0
+        F7 force RMSE all: 37.156 > 15.0
+        F7 force RMSE H+N3: 29.626 > 15.0
+        F8 force RMSE all: 37.479 > 15.0
+        F8 force RMSE H+N3: 31.213 > 15.0
+  R   PASS
+Reference check (S3 vs S4, same rule): FAIL (1 items) [reported; the R' round has no further points]
+        F8 force RMSE all: 20.407 > 15.0
+Stress check (F3 at S0, numerical - analytical diagonal, GPa): +0.0011 +0.0013 +0.0012 PASS [<= 0.01]
+D3 on Na (F8, S0 with D3 on Na - S0 without; reported): force RMSE Na 16.35 (8 atoms), O/N within 3.0 A of Na 7.28 (30 atoms), all 10.83 meV/A; dP -0.0760 GPa
+
+Verdict: label input: R (TZV2P-MOLOPT-GTH 600/60); passing: R; Rp is the reference
+
+CP2K warnings (unique, all runs):
+  *** WARNING in dbcsr_mm.F:291 :: Using a non-square number of MPI ranks ***

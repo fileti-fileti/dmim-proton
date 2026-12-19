@@ -3,7 +3,8 @@
 Status: approved. Agent's proposal 2026-12-16; owner, 2026-12-16: "ok, commita e aprova o
 doc da fase 0a" (frames, settings, rule, stress check, print keys). D3 on Na: ADR-0106.
 Ran 2026-12-16 (jobs 4662–4669; report `results/phase0a-label-settings/`). Rule amended
-2026-12-17 after the results were seen (ADR-0107); R′ round running (jobs 4677–4684).
+2026-12-17 after the results were seen (ADR-0107); R′ round ran 2026-12-17 (jobs
+4677–4684; report `results/phase0a-label-settings-rp/`, 2026-12-19): label input R.
 
 ## Question
 Which basis and cutoff does the single-point label input (BLYP-D3, GTH-BLYP; ADR-0102,
@@ -163,4 +164,18 @@ of order 500–1,500 core-h. Measured per setting in the report.
   numbers there and in the journal, 2026-12-17): no setting passes; the reference check
   fails (|ΔP| 0.191–0.246 GPa on F1–F8; F8 force RMSE 20.407 meV/Å), so R′ runs. Stress
   check passes (+0.0011/+0.0013/+0.0012 GPa).
-- R′ round (amended rule, ADR-0107): pending.
+- R′ round (amended rule, ADR-0107; report at `7b46b1b`, `results/phase0a-label-settings-rp/`,
+  2026-12-19): only R passes, so the label input is R = TZV2P-MOLOPT-GTH 600/60 Ry.
+  - Force RMSE against R′, all atoms (meV/Å): S0–S2 75.12–167.60, S3–S4 28.34–60.10,
+    R 5.93–11.67; transferable H + N3: R 6.16–11.96. |ΔΔE| of R ≤ 0.024 meV/atom.
+  - Reference check (S3 vs S4) still fails on F8 (20.407 meV/Å); the doc has no further
+    points.
+  - Reported, outside the verdict: ΔP of R against R′ −0.114 to −0.369 GPa (stress labels
+    not converged; production NVT, ADR-0107). Na force RMSE on F8 (Na basis
+    DZVP-MOLOPT-SR in every setting): S0 1,152.35, S1 157.85, S3 160.32, S2 38.96,
+    S4 39.89, R 37.71 meV/Å.
+  - Cost per frame (CP2K timer × CPUs, ATOMIC guess): R 34.60 core-h (mean F1–F7) and
+    52.12 (F8) at 112 × 2; R′ 111.28 and 172.59 at 64 × 2. Jobs 4677–4684: 953.2801
+    core-h (ledger).
+  - The label basis is not DZVP-MOLOPT-SR, so the MLIP vs AIMD checks compare across
+    basis sets (Rule, last point).

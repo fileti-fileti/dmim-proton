@@ -1,0 +1,27 @@
+{
+  "name": "phase0a-label-settings-rp",
+  "registered_at": "2026-12-19T21:47:08+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "9babf67c27a05e00abcedc90ac92b72c5a00dc68",
+  "source_dir": "/home/eudes/dmim-proton-store/runs/phase0a-labels/report",
+  "patterns": [
+    "phase0a-report-Rp.*"
+  ],
+  "files": [
+    {
+      "path": "phase0a-report-Rp.json",
+      "source": "/home/eudes/dmim-proton-store/runs/phase0a-labels/report/phase0a-report-Rp.json",
+      "sha256": "bc33e5043c379c913617b843f2f5250dc3dc9c766c824786c18b595ddec335d4",
+      "bytes": 31013,
+      "source_mtime": "2026-12-19T21:22:45+00:00"
+    },
+    {
+      "path": "phase0a-report-Rp.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/phase0a-labels/report/phase0a-report-Rp.txt",
+      "sha256": "f6c869eb20090c7c24dd447378485f211d24d8cc93c3ee2aa68b796f876a1b8e",
+      "bytes": 12619,
+      "source_mtime": "2026-12-19T21:22:45+00:00"
+    }
+  ]
+}
