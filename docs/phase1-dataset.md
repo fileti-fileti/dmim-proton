@@ -9,10 +9,10 @@ still fixed before any of these runs produce output.
 | Source | Systems | Status |
 |---|---|---|
 | 300 K seed PROD (`docs/phase0b-seeds.md`) | HFSI:DMIm 1:1, 1:4, 1:8 | done (4618–4620) |
-| 400 K AIMD (this doc) | 1:1, 1:4, 1:8 | 1:4 done (4622); 1:1, 1:8 not submitted |
-| AIMD with a bias on DMImH+···DMIm dimer formation (R_NN) | 1:4, 1:8 | design below; inputs not written |
-| Legacy Na frames relabelled at BLYP-D3 (ADR-0102) | NaFSI:DMIm | Phase 1 label plan |
-| Clusters and conformers (BRAINSTORM §7, Phase 1) | dimers, HFSI | Phase 1 label plan |
+| 400 K AIMD (this doc) | 1:1, 1:4, 1:8 | done (1:1 4648 + 4661, 1:4 4622, 1:8 4649) |
+| AIMD with a bias on DMImH+···DMIm dimer formation (R_NN) | 1:4, 1:8 | done (4651–4654) |
+| Legacy Na frames relabelled at BLYP-D3 (ADR-0102) | NaFSI:DMIm | selection below; not labelled |
+| Clusters and conformers (BRAINSTORM §7, Phase 1) | dimers, HFSI | not in the first label batch (below) |
 
 All AIMD at the seed FORCE_EVAL (`inputs/phase0b-seeds/force_eval.inc`: CP2K 2024.1,
 BLYP-D3, DZVP-MOLOPT-SR-GTH, GTH-BLYP, 350/40 Ry, EPS_SCF 1e-6). AIMD supplies
@@ -25,7 +25,84 @@ labels (ADR-0104).
   validation pool; 7,001–8,000 (0.5 ps) → unused gap; 8,001–10,000 (last 1 ps) → test.
 - Biased runs: run 1-4-T (below), started from the 400 K test block, stays out of
   training.
+- 300 K seed PROD, each composition (agent's proposal 2026-12-19; owner's ok 2026-12-19): the
+  400 K blocks, by PROD step index: 1–7,000 → pool; 7,001–8,000 → gap; 8,001–10,000 →
+  test. Fixed after 4618–4620 ended, before any analysis read their frames after step
+  7,000 (journal); F1–F6 of Phase 0a (steps 3,500 and 7,000) lie in the pool.
+- Legacy Na (paper-1 production `~/aveiro/DMim/OLD-simulations/<c>/PRODUCTION-pos-1.xyz`,
+  steps 5,001–65,802, 5,010–65,034 and 4,444–64,881 for 1:1, 1:4, 1:8, by the first and
+  last frames), each composition, with N = last step of the file: steps
+  ≤ N − 3,000 → pool; N − 2,999 to N − 2,001 → gap; N − 2,000 to N − 1 → test. The final
+  frame N (F8 for 1:4) is in no set.
 - Test frames never enter training or any choice (model, hyperparameters, stride).
+
+## Frame selection for the labels (agent's proposal 2026-12-19; owner's ok 2026-12-19)
+Label input: R = TZV2P-MOLOPT-GTH 600/60 Ry, the only passing setting of Phase 0a (i)
+(`runs/phase0a-labels/report/phase0a-report-Rp.txt`, 2026-12-19). Stride 50 fs (100 steps
+at 0.5 fs), the upper end of BRAINSTORM's 20–50 fs; restart duplicates removed by step
+index.
+
+| Source | Runs | Pool frames (training + validation) | Test frames | Frames |
+|---|---|---|---|---|
+| 300 K seed PROD | 4618, 4619, 4620 | steps 100, 200, …, 7,000: 70 per run | steps 8,100, …, 10,000: 20 per run | 270 |
+| 400 K PROD | 4648 + 4661 (1:1), 4622, 4649 | as 300 K: 70 per run | as 300 K: 20 per run | 270 |
+| Biased, training | 4651 (1-4-A), 4653 (1-4-B), 4654 (1-8-A) | steps 100, …, 5,000: 50 per run | — | 150 |
+| Biased, test | 4652 (1-4-T) | — | steps 100, …, 5,000: 50 | 50 |
+| Legacy Na | `OLD-simulations/{1:1,1:4,1:8}` | 100 per box, evenly spaced over the pool (~0.3 ps apart) | steps N − 2,000, …, N − 100: 20 per box | 360 |
+| Total, uniform | | 870 | 230 | 1,100 |
+| Transfer subset (below) | every H+ pool: 300 K and 400 K PROD (1:4, 1:8), 4651, 4653, 4654 | ≤ 50 per run | — | ≤ 350 (expected ~100) |
+
+- **Transfer subset** (owner's ok 2026-12-19, after the stride discussion): the uniform
+  50 fs grid keeps ~1/10 of the census frames near the transfer midpoint (400 K, 5 fs
+  stride, R_NN ≤ 2.8 Å, |δ| in [0, 0.1) and [0.1, 0.2) Å: 59 and 76 H+-frames in 1:4, 32
+  and 47 in 1:8; `results/phase1-dimer-census/`), i.e. ~6 and ~3 frames in the first bin.
+  Candidates: pool frames on a 10 fs grid (steps divisible by 20) with at least one H+ at
+  R_NN ≤ 2.8 Å and |δ| < 0.2 Å, definitions of `src/dimer_census.py`; frames already on the
+  uniform grid are not taken twice. At most 50 per run, evenly spaced over its candidate
+  list; training side only, the test sets are unchanged. 1:1 gives none (no neutral DMIm).
+  Expected ~100 frames [Inf from the census counts above, halved for the 10 fs grid].
+
+- **Physical filter** before labelling, on every selected frame: bonds (S–F, S–N, S–O, ring,
+  C–H), no H without a heavy atom within bonding distance (an H between two N is not a
+  failure), and the minimum interatomic distance (ADR-0105). A failing frame is dropped and
+  counted, not replaced. Thresholds fixed in the prep script and its tests before any frame
+  is selected.
+- **Reuse:** a selected frame that already has an R single point in `runs/phase0a-labels/`
+  (F1–F6 lie on the grid) takes that output as its label if the label input equals that
+  `R.inp` apart from coordinates and header.
+- **Not in this batch:** clusters and conformers (ADR-0103): design and count proposed after
+  model 0's validations, since the round-1 T frames (short R_NN, H+···O(FSI); ADR-0105)
+  target the same configurations in the liquid. HFSI:Im 1:4 (4685): only if the gate picks
+  Im (BRAINSTORM §7).
+- **Why 50 fs** [Inf]: consecutive AIMD frames are correlated over tens of fs; 20 fs costs
+  2.5× for frames that add less, and the planned round (ADR-0105) adds MLMD frames where
+  model 0 is weak. The transfer region, which the grid thins out, has its own subset.
+  More frames from the same 5 ps runs add no slow structural diversity (ion pairing,
+  H-bond network): that comes from the ns MLMD of round 1, which also covers 1:2 and
+  350 K.
+- **Why 120 Na frames per box** instead of ~1,000 in all: the paper-1 dynamics ran at S0,
+  where the Na force error against R′ is 1,152 meV/Å (F8), so these geometries come from a
+  potential that is wrong near Na [Inf]. They seed the Na arm; round 1 labels Na MLMD
+  frames of model 0 at 1:1, 1:4 and 1:8 (ADR-0105).
+- **Cost** (upper bound: ATOMIC guess, n12 112 × 2): H+ 740 × 34.60 = 25,604 core-h; Na
+  360 × 52.12 (F8, the largest Na box) = 18,763 core-h; transfer subset ≤ 350 × 34.60 =
+  12,110 core-h (~3,460 for the expected ~100); ≤ 56,477 core-h in all (~47,800 with ~100
+  transfer frames), ~60 h of the 800 CPUs of n09–n12 at the expected size if every node ran
+  at the n12 rate [Inf: other nodes not measured].
+- **Is it enough?** Judged on data, not fixed here. The MLIP validation doc fixes, before
+  model 0 is trained, a learning curve (the same protocol on 25, 50 and 100 % of the pool)
+  read on the test force RMSE and the §8 observables (RDF, CN, F(δ)), with the rule for
+  "still improving at 100 %" and what it triggers written there; the U frames of round 1
+  (ADR-0105) give the error away from the AIMD.
+- **Residual risk:** every AIMD geometry was sampled at S0 (force error 79–150 meV/Å against
+  R′ on F1–F7, all atoms); ~1,200 frames (1,100 uniform + the transfer subset) is below
+  the 2,000–3,000 of BRAINSTORM. Round 1 (planned) and round 2 (only after a failed
+  validation) cover both; the learning curve says whether Phase 1 itself is short.
+- **Prep:** `src/prep_labels.py` (+ tests), clean tree: selection, filter, one run dir per
+  source under `runs/phase1-labels/` with `RUN_INFO.json` (commit, source checksums, frame
+  steps, input checksums); `cp2k.psmp --check` on one input per source. The run form (one
+  job per frame or chained frames that reuse the previous wavefunction) and the node
+  layouts come with the script, for the owner's ok.
 
 ## 400 K branch
 - **Start:** last frame of the seed GEO_OPT (`runs/phase0b-seeds/hfsi-dmim-<c>/GEO-pos-1.xyz`),

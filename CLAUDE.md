@@ -184,7 +184,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     at 300 K, 1:4 at 350/400 K; Na 1:1/1:4/1:8 at 300 K.
   - [any] MLIP validation doc (reading rules first), including the MLMD-frame force test at
     DMIm H+ 1:2, 1:4, 1:8 and Na 1:4, 300 K (BRAINSTORM §8), and the frame choice for the
-    corrections (spaced frames or more than one model; owner, 2026-12-14).
+    corrections (spaced frames or more than one model; owner, 2026-12-14), and a learning
+    curve on 25/50/100 % of the Phase 1 pool (`docs/phase1-dataset.md`; owner, 2026-12-19).
   - [any] Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
     DMIm MLMD.
   - [sdumont] PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
