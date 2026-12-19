@@ -1,6 +1,7 @@
 """Tests for src/prep_labels.py and inputs/phase1-labels/job.sh."""
 import json
 import math
+import os
 import random
 import re
 import subprocess
@@ -283,6 +284,37 @@ class JobTemplateTest(unittest.TestCase):
             path = Path(d) / "job.sh"
             path.write_text(job)
             self.assertEqual(subprocess.call(["bash", "-n", str(path)]), 0)
+
+    def test_every_frame_of_a_chunk_runs(self):
+        """mpirun forwards stdin to rank 0: jobs 4704 and 4705 (2026-12-19) ran only the first
+        frame of their chunk while the loop read the chunk on stdin."""
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            stubs = d / "bin"
+            stubs.mkdir()
+            (stubs / "module").write_text("#!/bin/sh\nexit 0\n")
+            (stubs / "mpirun").write_text(
+                "#!/bin/sh\ncat > /dev/null\necho 'PROGRAM ENDED AT x' > label.out\n")
+            for x in stubs.iterdir():
+                x.chmod(0o755)
+            frames = ["a/s1", "a/s2", "a/s3"]
+            for f in frames:
+                (d / f).mkdir(parents=True)
+            (d / "a" / "s2" / "label.out").write_text("PROGRAM ENDED AT y\n")
+            (d / "chunk.txt").write_text("\n".join(frames) + "\n")
+            (d / "job.sh").write_text(fill(TEMPLATE, {"NODE": "n12", "PARTITION": "p",
+                                                      "NTASKS": 2, "CPT": 1, "MODULE": "m"}))
+            env = {k: v for k, v in os.environ.items()
+                   if not k.startswith("BASH_FUNC_") and k not in ("BASH_ENV", "ENV")}
+            env.update(PATH=str(stubs) + ":" + env["PATH"], SLURM_CPUS_PER_TASK="1",
+                       SLURM_JOB_ID="1", SLURM_NTASKS="2")
+            r = subprocess.run(["bash", "job.sh", "chunk.txt"], cwd=str(d), env=env,
+                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, universal_newlines=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(all((d / f / "label.out").exists() for f in frames), r.stdout)
+            self.assertIn("a/s2 already ended", r.stdout)
+            self.assertEqual((d / "a" / "s2" / "label.out").read_text(), "PROGRAM ENDED AT y\n")
 
 
 if __name__ == "__main__":

@@ -34,7 +34,9 @@ echo "Job $SLURM_JOB_ID on $(hostname): $SLURM_NTASKS MPI x $OMP_NUM_THREADS thr
 
 run() { mpirun --mca opal_set_max_sys_limits 1 --mca btl ^openib cp2k.psmp -i label.inp -o label.out; }
 
-while read -r f; do
+# The chunk is read on fd 3: mpirun forwards stdin to rank 0 and swallowed the rest of the
+# list when the loop read it on stdin (jobs 4704, 4705: one frame each).
+while read -r f <&3; do
     [ -n "$f" ] || continue
     cd "$top/$f"
     if grep -qs 'PROGRAM ENDED AT' label.out; then
@@ -44,7 +46,7 @@ while read -r f; do
     echo "$f start $(date +%s)"
     run || echo "$f FAILED (exit $?)"
     echo "$f end $(date +%s)"
-done < "$chunk"
+done 3< "$chunk"
 cd "$top"
 
 echo "Finished $(date)"
