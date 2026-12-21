@@ -94,3 +94,41 @@ neumann,4768,lab-400k-1-4-07,batch,CANCELLED by 1004,0:0,None,2026-12-19T19:48:0
 neumann,4769,lab-400k-1-8-01,batch,CANCELLED by 1004,0:0,None,2026-12-19T19:48:02,0,128,None assigned,/home/eudes/dmim-proton-store/runs/phase1-labels,0.0000,core-hours,2026-12-19T23:02:58+00:00
 neumann,4770,lab-bias-1-4-B-04,batch,CANCELLED by 1004,0:0,None,2026-12-19T19:48:02,0,128,None assigned,/home/eudes/dmim-proton-store/runs/phase1-labels,0.0000,core-hours,2026-12-19T23:02:58+00:00
 neumann,4771,lab-bias-1-8-A-02,batch,CANCELLED by 1004,0:0,None,2026-12-19T19:48:02,0,128,None assigned,/home/eudes/dmim-proton-store/runs/phase1-labels,0.0000,core-hours,2026-12-19T23:02:58+00:00
+neumann,4747,lab-seed-1-1-04,batch,COMPLETED,0:0,2026-12-19T19:35:00,2026-12-19T20:04:46,1786,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels,63.5022,core-hours,2026-12-21T19:06:58+00:00
+neumann,4748,lab-seed-1-1-05,batch,COMPLETED,0:0,2026-12-19T19:35:00,2026-12-19T20:04:48,1788,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,63.5733,core-hours,2026-12-21T19:06:58+00:00
+neumann,4772,lab-seed-1-1-02,EPYC_9734,COMPLETED,0:0,2026-12-19T19:52:24,2026-12-19T22:14:04,8500,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,528.8889,core-hours,2026-12-21T19:06:58+00:00
+neumann,4773,lab-seed-1-1-03,EPYC_9734,COMPLETED,0:0,2026-12-19T19:52:45,2026-12-19T22:16:42,8637,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,537.4133,core-hours,2026-12-21T19:06:58+00:00
+neumann,4774,lab-seed-1-4-06,EPYC_9734,COMPLETED,0:0,2026-12-19T22:14:04,2026-12-20T01:06:03,10319,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,642.0711,core-hours,2026-12-21T19:06:58+00:00
+neumann,4775,lab-seed-1-4-07,EPYC_9734,COMPLETED,0:0,2026-12-19T22:16:42,2026-12-20T01:17:02,10820,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,673.2444,core-hours,2026-12-21T19:06:58+00:00
+neumann,4776,lab-seed-1-8-01,EPYC_9734,COMPLETED,0:0,2026-12-20T01:06:03,2026-12-20T05:22:30,15387,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,957.4133,core-hours,2026-12-21T19:06:58+00:00
+neumann,4777,lab-seed-1-8-02,EPYC_9734,COMPLETED,0:0,2026-12-20T01:17:02,2026-12-20T04:36:14,11952,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,743.6800,core-hours,2026-12-21T19:06:58+00:00
+neumann,4778,lab-400k-1-1-01,EPYC_9734,COMPLETED,0:0,2026-12-20T04:36:14,2026-12-20T07:13:55,9461,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,588.6844,core-hours,2026-12-21T19:06:58+00:00
+neumann,4779,lab-400k-1-1-02,EPYC_9734,COMPLETED,0:0,2026-12-20T05:22:30,2026-12-20T07:54:41,9131,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,568.1511,core-hours,2026-12-21T19:06:58+00:00
+neumann,4780,lab-400k-1-1-03,EPYC_9734,COMPLETED,0:0,2026-12-20T07:13:55,2026-12-20T09:45:47,9112,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,566.9689,core-hours,2026-12-21T19:06:58+00:00
+neumann,4781,lab-400k-1-1-04,EPYC_9734,COMPLETED,0:0,2026-12-20T07:54:41,2026-12-20T10:58:53,11052,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,687.6800,core-hours,2026-12-21T19:06:58+00:00
+neumann,4782,lab-400k-1-1-05,EPYC_9734,COMPLETED,0:0,2026-12-20T09:45:47,2026-12-20T12:25:33,9586,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,596.4622,core-hours,2026-12-21T19:06:58+00:00
+neumann,4783,lab-400k-1-8-02,EPYC_9734,COMPLETED,0:0,2026-12-20T10:58:53,2026-12-20T14:30:52,12719,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,791.4044,core-hours,2026-12-21T19:06:58+00:00
+neumann,4784,lab-400k-1-8-03,EPYC_9734,COMPLETED,0:0,2026-12-20T12:25:33,2026-12-20T15:46:19,12046,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,749.5289,core-hours,2026-12-21T19:06:58+00:00
+neumann,4785,lab-400k-1-8-05,EPYC_9734,COMPLETED,0:0,2026-12-20T14:30:52,2026-12-20T17:45:44,11692,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,727.5022,core-hours,2026-12-21T19:06:58+00:00
+neumann,4786,lab-400k-1-8-06,EPYC_9734,COMPLETED,0:0,2026-12-20T15:46:19,2026-12-20T19:11:48,12329,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,767.1378,core-hours,2026-12-21T19:06:58+00:00
+neumann,4787,lab-bias-1-4-A-01,EPYC_9734,COMPLETED,0:0,2026-12-20T17:45:44,2026-12-20T20:51:06,11122,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,692.0356,core-hours,2026-12-21T19:06:58+00:00
+neumann,4788,lab-bias-1-4-A-02,EPYC_9734,COMPLETED,0:0,2026-12-20T19:11:48,2026-12-20T22:07:54,10566,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,657.4400,core-hours,2026-12-21T19:06:58+00:00
+neumann,4789,lab-bias-1-4-A-03,EPYC_9734,COMPLETED,0:0,2026-12-20T20:51:06,2026-12-20T23:43:39,10353,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,644.1867,core-hours,2026-12-21T19:06:58+00:00
+neumann,4790,lab-bias-1-4-A-04,EPYC_9734,COMPLETED,0:0,2026-12-20T22:07:54,2026-12-21T01:04:03,10569,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,657.6267,core-hours,2026-12-21T19:06:58+00:00
+neumann,4791,lab-bias-1-4-B-01,EPYC_9734,COMPLETED,0:0,2026-12-20T23:43:39,2026-12-21T02:51:44,11285,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,702.1778,core-hours,2026-12-21T19:06:58+00:00
+neumann,4792,lab-bias-1-4-B-02,EPYC_9734,COMPLETED,0:0,2026-12-21T01:04:03,2026-12-21T04:02:20,10697,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,665.5911,core-hours,2026-12-21T19:06:58+00:00
+neumann,4793,lab-bias-1-4-B-03,EPYC_9734,COMPLETED,0:0,2026-12-21T02:51:44,2026-12-21T05:59:38,11274,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,701.4933,core-hours,2026-12-21T19:06:58+00:00
+neumann,4794,lab-bias-1-8-A-03,EPYC_9734,COMPLETED,0:0,2026-12-21T04:02:20,2026-12-21T06:55:53,10413,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,647.9200,core-hours,2026-12-21T19:06:58+00:00
+neumann,4795,lab-bias-1-4-T-01,EPYC_9734,COMPLETED,0:0,2026-12-21T05:59:38,2026-12-21T09:03:37,11039,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,686.8711,core-hours,2026-12-21T19:06:58+00:00
+neumann,4796,lab-bias-1-4-T-03,EPYC_9734,COMPLETED,0:0,2026-12-21T06:55:53,2026-12-21T09:45:32,10179,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels,633.3600,core-hours,2026-12-21T19:06:58+00:00
+neumann,4815,lab-seed-1-1-04,batch,COMPLETED,0:0,2026-12-19T20:04:47,2026-12-20T04:17:11,29544,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels,1050.4533,core-hours,2026-12-21T19:06:58+00:00
+neumann,4816,lab-seed-1-1-05,batch,COMPLETED,0:0,2026-12-19T20:04:48,2026-12-20T04:56:03,31875,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,1133.3333,core-hours,2026-12-21T19:06:58+00:00
+neumann,4817,lab-seed-1-1-01,batch,COMPLETED,0:0,2026-12-19T19:59:03,2026-12-20T02:48:21,24558,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels,654.8800,core-hours,2026-12-21T19:06:58+00:00
+neumann,4818,lab-seed-1-4-01,batch,COMPLETED,0:0,2026-12-20T04:17:12,2026-12-20T20:23:20,57968,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels,2061.0844,core-hours,2026-12-21T19:06:58+00:00
+neumann,4819,lab-seed-1-4-02,batch,COMPLETED,0:0,2026-12-20T04:56:03,2026-12-20T16:39:37,42214,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,1500.9422,core-hours,2026-12-21T19:06:58+00:00
+neumann,4820,lab-seed-1-4-03,batch,COMPLETED,0:0,2026-12-20T02:48:21,2026-12-20T14:01:16,40375,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels,1076.6667,core-hours,2026-12-21T19:06:58+00:00
+neumann,4821,lab-seed-1-4-04,batch,COMPLETED,0:0,2026-12-20T20:23:21,2026-12-21T08:21:52,43111,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels,1532.8356,core-hours,2026-12-21T19:06:58+00:00
+neumann,4822,lab-seed-1-4-05,batch,COMPLETED,0:0,2026-12-20T16:39:37,2026-12-21T04:27:30,42473,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,1510.1511,core-hours,2026-12-21T19:06:58+00:00
+neumann,4823,lab-400k-1-4-01,batch,COMPLETED,0:0,2026-12-20T14:01:16,2026-12-21T00:53:09,39113,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels,1043.0133,core-hours,2026-12-21T19:06:58+00:00
+neumann,4825,lab-seed-1-8-04,batch,COMPLETED,0:0,2026-12-21T04:27:30,2026-12-21T15:33:20,39950,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,1420.4444,core-hours,2026-12-21T19:06:58+00:00
+neumann,4826,lab-400k-1-4-06,batch,COMPLETED,0:0,2026-12-21T00:53:09,2026-12-21T12:15:56,40967,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels,1092.4533,core-hours,2026-12-21T19:06:58+00:00

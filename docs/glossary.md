@@ -62,3 +62,4 @@ One line per term.
 - **Learning curve**: the same training protocol on 25, 50 and 100 % of the Phase 1 pool, read on test errors and observables; its rule is fixed in the MLIP validation doc before model 0.
 - **Physical filter**: the check every selected label frame passes before labelling (topology bond lengths, every H within 1.6 Å of a heavy atom, no two atoms closer than 0.8 Å; `docs/phase1-dataset.md`, ADR-0105); a failing frame is dropped and counted, not replaced.
 - **Label chunk**: a list of Phase 1 frame directories (`runs/phase1-labels/chunks/*.txt`) one job runs in sequence, one single point per frame; a resubmitted chunk skips the frames whose `label.out` has ended.
+- **Stalled frame**: a label frame whose outer SCF loop reaches OUTER_SCF MAX_SCF (200) without reaching EPS_SCF; CP2K 2024.1 then aborts (IGNORE_CONVERGENCE_FAILURE not set), so the frame has no label and no `PROGRAM ENDED AT` line, and a resubmitted chunk reruns it.

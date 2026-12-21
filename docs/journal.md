@@ -15,6 +15,37 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-21 — neumann — Phase 1 labels: 700/1,285 frames ended; Na frames stall in the outer SCF
+- Goal: recap and assessment of the Phase 1 label jobs 4772–4839 (owner: assessment only).
+- Done: no commit before this one; no job submitted or cancelled. Ledger: 38 rows (4747, 4748
+  and 36 of 4772–4839, all COMPLETED 0:0, 31,018.27 core-h); 0 ended jobs outside the project
+  skipped. Glossary: 1 term (stalled frame).
+- Results (2026-12-21 16:07 -03):
+  - Frames ended: H+ 680/925, Na 20/360 (plus the 6 reused); 0 H+ frames failed, 1 Na frame
+    failed. Ended frames: median 5 outer SCF iterations (max 32 for H+, `seed-1-8/s000980`;
+    47 for Na, `na-1-1/s010256`).
+  - Core-h per H+ frame (ledger cost / chunk frames, completed jobs): n12 median 38.3 (25 jobs),
+    n11 53.0 (4), n10 74.9 (4), n09 76.6 (3). Ledger total of the Phase 1 labels (4704–4839):
+    31,187.95 core-h.
+  - Projection [Inf]: ~61,000 core-h in all, above the 50,768 upper bound (which priced every
+    frame at the n12 rate), plus ~1,260 per stalled Na frame; H+ on n09–n11 ~44 h more, Na on
+    n12 ~30 h if none stalls. n09–n12 fully allocated, no drain or reservation (`sinfo`).
+- Decisions: none.
+- Problems:
+  - Stalled Na frames: `na-1-1/s019013` (job 4798) ran 201 outer SCF iterations, RMS gradient
+    ~1e-6 against EPS_SCF 1e-7, and CP2K aborted ("SCF run NOT converged. To continue the
+    calculation regardless, please set the keyword IGNORE_CONVERGENCE_FAILURE", qs_scf.F:605)
+    after 20,226 s (~1,258 core-h at 224 CPUs); the job logged `FAILED (exit 1)` and went on
+    to `s019597`. `na-1-1/s014343` (job 4797) was at outer iteration 107 after 3.0 h, same
+    pattern. 2 of 22 Na frames vs 0 of 680 H+. Root cause unknown [Inf: gradient floor just
+    above EPS_SCF].
+  - A failed frame has no `PROGRAM ENDED AT`, so a resubmitted chunk reruns it from the ATOMIC
+    guess. The abort box overwrote the first lines (CP2K header) of its `label.out`.
+  - The status-block bound "<= 50,768 core-h" priced all frames at the n12 rate; replaced in
+    the status block by the measured total and the projection.
+- Next: owner's decision on the Na outer SCF cap and on the stalled frames; label extraction
+  script + tests (converged check, list of FAILED frames); watch 4797–4839.
+
 ## 2026-12-19 — neumann — Phase 1 label prep; 68 label jobs running (stdin fix)
 - Goal: `src/prep_labels.py` + tests, run form and node layouts, then the Phase 1 label jobs.
 - Done: `2fc5910`: `src/prep_labels.py`, `inputs/phase1-labels/job.sh`, 21 tests. `--check`

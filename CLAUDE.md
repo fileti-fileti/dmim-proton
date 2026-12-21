@@ -157,20 +157,22 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-19 — neumann
+- Updated: 2026-12-21 — neumann
 - State: seeds 4618-4620 (300 K), 400 K 1:1 (4661, steps 0-10,000 used), 1:4 (4622), 1:8
   (4649), biased runs 4651-4654 and the Im 1:4 seed (4685) done. Label input R =
   TZV2P-MOLOPT-GTH 600/60 (`inputs/labels/`, `96946d2`); 34.60 core-h per H+ frame, 52.12 per
   Na frame (n12 112 x 2). Phase 1 labels running: `src/prep_labels.py` (`2fc5910`, job fix
   `c62dda4`) selected 870 pool + 230 test + 191 transfer frames, none filtered, 6 reused
-  (F1-F6); 1,285 frames in 68 chunks, jobs 4772-4839 on n09-n12 (submitted 2026-12-19,
-  ~3.2 days [Inf], <= 50,768 core-h). Continuations capped by MAX_STEPS since `e541b22`.
-  `sdumont.yaml` still has `unknown` fields.
+  (F1-F6); 1,285 frames in 68 chunks, jobs 4772-4839 on n09-n12 (submitted 2026-12-19).
+  2026-12-21 16:07: H+ 680/925 and Na 20/360 frames ended, 1 Na frame failed (outer SCF cap);
+  31,187.95 core-h so far; ~61,000 projected [Inf] (n09-n11 cost ~1.4-2x n12 per H+ frame).
+  Continuations capped by MAX_STEPS since `e541b22`. `sdumont.yaml` still has `unknown` fields.
 - Now:
   - [neumann] Watch the Phase 1 label jobs 4772-4839 (`runs/phase1-labels/`, `submitted-2.tsv`);
-    resubmit a chunk whose job dies (ended frames are skipped; owner's ok).
+    resubmit a chunk whose job dies (ended frames are skipped, failed ones rerun; owner's ok).
   - [neumann] Label extraction script + tests (energy, forces, stress, dipole, Hirshfeld and
-    Mulliken charges from `label.out`; converged check), ready before the jobs end.
+    Mulliken charges from `label.out`; converged check; list of FAILED frames), ready before
+    the jobs end.
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
@@ -191,6 +193,10 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
+  - Na label frames stall in the outer SCF (`na-1-1/s019013` aborted at OUTER_SCF MAX_SCF 200,
+    ~1,258 core-h; `s014343` stalling; 2 of 22 Na, 0 of 680 H+): lower the cap (agent: 60) in
+    the Na frames not yet run (new input version, converged frames unchanged), and how to
+    label the stalled ones?
   - SDumont session: copy the "Research protocol: empirical first" section of its
     `~/.claude/CLAUDE.md` and pb-mace ADR-0027 into this repo and push; then the agent
     proposes the ADR that aligns Hard rules and Task loop with it (diff first).
@@ -211,6 +217,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-19, end-of-session commit on top of `c62dda4`
+- Last sync — neumann: 2026-12-21, end-of-session commit on top of `2879c65`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
