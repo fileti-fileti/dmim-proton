@@ -113,6 +113,17 @@ index.
   adopted, its saving unmeasured); a resubmitted chunk skips the frames that have ended. Layouts
   (the owner's): n12 112 × 2 (two jobs at a time), n09 and n10 64 × 2, n11 48 × 2; NaFSI
   chunks on n12 only.
+- **Extraction** (format: agent's proposal 2026-12-24; owner's ok 2026-12-24):
+  `src/extract_labels.py` (+ tests). A frame enters the dataset only if its `label.out`
+  ended, the outer SCF converged and it holds one block of each label over the atoms of its
+  `coords.inc`; any other frame is listed as failed, not replaced. Output in
+  `data/phase1-labels/`: one extended XYZ per source and set
+  (`<source>.{pool,transfer,test}.extxyz`), ASE/MACE units and keys: `REF_energy` (eV),
+  `REF_forces` (eV/Å), `REF_stress` (eV/Å³, Voigt xx yy zz yz xz xy, ASE sign = minus the
+  tensor CP2K prints), `REF_dipole` (Berry phase, e·Å, modulo `dipole_quantum`),
+  `hirshfeld_charges` and `mulliken_charges` (e, per atom); `config_type` = source.
+  `MANIFEST.json`: commit, units, file and `label.out` checksums, failed frames. Not yet
+  checked: MACE's reader of `REF_stress` in Voigt form (SDumont, first training).
 
 ## 400 K branch
 - **Start:** last frame of the seed GEO_OPT (`runs/phase0b-seeds/hfsi-dmim-<c>/GEO-pos-1.xyz`),
@@ -273,3 +284,12 @@ index.
   submitted 2026-12-19 (n12 43, n09 9, n10 9, n11 7). The transfer subset exceeds the
   expected ~100 because that estimate counted the 400 K census only. Upper-bound cost
   50,768 core-h (925 × 34.60 + 360 × 52.12).
+- Phase 1 labels ended: jobs 4772–4839 (resubmission of 4704–4771 after `c62dda4`), all
+  COMPLETED 0:0, the last on 2026-12-24 05:40. 1,278 of 1,285 frames ended; 7 NaFSI frames
+  aborted at the outer SCF cap (200), all on n12: `na-1-1/` s014343, s019013, s028355,
+  s035945 (pool), s065202, s065702 (test); `na-1-8/s023590` (pool). Outer SCF iterations of
+  the converged frames: at most 32 (H+) and 196 (Na); 3 Na frames above 60 (80, 101, 196).
+- Extraction (2026-12-24, `src/extract_labels.py` at `daf93ea`, `data/phase1-labels/`):
+  1,284 frames (1,278 + 6 reused): pool 865, transfer 191, test 228 (the 7 failed: 5 pool,
+  2 test). 29 files, read back by ASE 3.28 with the manifest checksums matching; on
+  `seed-1-4/s000100` and `na-1-4/s005010`, −tr(`REF_stress`)/3 equals CP2K's `1/3 Trace`.
