@@ -1,0 +1,121 @@
+# MLIP training and validation (model 0, model 1)
+
+**Status:** M1–M8 and the reading rules fixed 2026-12-24 (owner: "ok, aprovado M1–M8"),
+before any model was trained; M9 settled the same day (SDumont only); M10 open. Claims
+ID-1 and ID-2 (pending) in `docs/claims.md`. Round-1 rules (ADR-0105) are listed at the
+end, to be fixed before the round-1 MLMD; training does not need them.
+
+## Question
+1. Does a MACE model trained on the Phase 1 labels reproduce the label level (BLYP-D3,
+   setting R; ADR-0102, `docs/phase0a-label-settings.md`) well enough, on held-out AIMD
+   geometries, on its own MLMD geometries and along the proton-transfer coordinate, to run
+   the P1 production MLMD? (Gate for model 1, ADR-0105; the same quantities are reported
+   for model 0.)
+2. Is the Phase 1 pool large enough, or does the error still fall at 100 % of it
+   (`docs/phase1-dataset.md`, "Is it enough?")?
+
+## Decisions (agent's proposals 2026-12-24; M1–M8 owner's ok 2026-12-24)
+- **M1. Architecture (D6; ADR-0109).** Model 0 = the group's established recipe, pb-mace A3
+  (`~/pb-mace/configs/mace/pb_mace_a3.yaml`; production model of pb-mace, ADR-0020 there):
+  short-range MACE fine-tuned from MACE-MP-0b3 medium, no multihead replay, MSE loss. LES
+  is not in model 0: it would add a pipeline not yet built or tested here (SDumont stack
+  test pending), and model 0 only picks round-1 frames. Whether model 1 needs LES is
+  decided from model 0's results (M10), with its own rule.
+- **M2. Training data.** All training-side frames of `data/phase1-labels/` (pool and
+  transfer subsets of the 13 sources) and, if extracted before training, the Im 1:4 pool
+  and transfer frames (`data/phase1-labels-im/`), so that DMIm and Im share one model; the
+  frames recovered by the CG retest only if the retest ends before training.
+- **M3. Validation split (training side).** Per source, the last 10 % of its pool frames
+  by step (contiguous block; at least 2 frames) and every transfer frame whose step falls
+  in that block's step range. A block, not random frames (BRAINSTORM §7: splits by
+  trajectory, never by frame). The same valid set for every model of this doc.
+- **M4. Hyperparameters.** A3's values: E0s `estimated`; loss `weighted`, energy weight
+  1.0, forces 100.0, stress 0.0 (label stress outside the rule, ADR-0107; stress errors
+  reported); lr 2e-4; batch 2; max epochs 150, patience 40, scheduler patience 10;
+  r_max 6.0 Å (the foundation's); EMA 0.99; amsgrad; float64; seed 1. Dipoles and charges
+  stay in the files, unused by model 0.
+- **M5. Learning curve.** The M4 protocol on 25, 50 and 100 % of the training frames
+  (nested: every 4th, every 2nd and every frame of each source by step, valid set
+  excluded first), same valid set, same cap in optimizer steps (the 100 % run's
+  150 epochs).
+- **M6. Gates at the label level, not against the AIMD.** Every AIMD trajectory was
+  sampled at S0 (seeds, 400 K and biased runs at the seed FORCE_EVAL; the legacy Na at the
+  paper-1 input), whose forces differ from R by 79–150 meV/Å (F1–F7, all atoms;
+  `phase1-dataset.md`, Residual risk; Na 1,152 meV/Å on F8). An RDF or F(δ) difference between MLMD and AIMD then mixes the
+  model error with the S0 − R difference. The gates are G1–G3 and S below; RDF, CN and
+  F(δ) against AIMD are reported with that caveat.
+- **M7. Thresholds** (proposals [Inf]; typical values of fine-tuned MACE on AIMD liquids,
+  not measured here): G1 test force RMSE ≤ 60 meV/Å (all atoms) and ≤ 80 meV/Å
+  (transferable H); G2 factor 1.5; G3 0.6 kcal/mol (k_BT at 300 K, the threshold proposed
+  for the D7 error bar); learning-curve threshold 10 %.
+- **M8. G3 frames.** The δ scan uses the two labelled 1-4-T test frames whose restrained
+  R_NN is closest to the 2.65 and 2.85 Å windows (`docs/phase1-dataset.md`, Dimer bias):
+  their DFT single points run on neumann (~630 core-h [Inf], 18 × 34.6).
+- **M9. Where to train.** SDumont (`sequana_gpu`, as pb-mace) when it frees; the RTX PRO
+  4500 of BRAINSTORM §8 is not available (owner, 2026-12-24).
+- **M10. After model 0** (open). Its G1–G3 and S results, with the learning curve, are
+  reported before round 1; the LES question (M1) gets its own rule then.
+
+## Design
+- **Data:** `data/phase1-labels/` (`MANIFEST.json`, commit `daf93ea`): training side 1,056
+  frames (pool 865, transfer 191), test 228; Im (if M2): 120 training-side and 20 test
+  frames. Elements H, C, N, O, F, S, Na. Keys `REF_energy`, `REF_forces`, `REF_stress`;
+  `config_type` = source.
+- **Test sets** (fixed in `docs/phase1-dataset.md`, never used for any choice): the test
+  blocks of the 300 K and 400 K PROD (steps 8,100–10,000), run 1-4-T, the legacy Na test
+  blocks, the Im test block.
+- **Model and training:** M1, M4. The foundation file is copied into `data/foundation/`
+  with its sha256. TODO(owner): MACE version and env on SDumont.
+- **Fair comparison:** the learning-curve models differ only in the training subset (M5);
+  early stopping uses the valid set only; test errors are computed once, after training.
+
+## Reading rule (fixed 2026-12-24, before any model was trained)
+- **Errors:** RMSE of the force components (meV/Å) and of the energy per atom (meV/atom)
+  against `REF_*`, per set; per element; transferable H (N-bonded H) separately; per
+  `config_type`. Stress RMSE reported only.
+- **ID-1, learning curve.** Quantity: G1's all-atom test force RMSE of the 25, 50 and
+  100 % models. "Still improving at 100 %" if RMSE(50 %) − RMSE(100 %) > 0.10 ×
+  RMSE(100 %). Then the round-1 U frames per state are doubled (ADR-0105 round); otherwise
+  they stay at the count fixed with the round-1 rules. One seed per size: the verdict
+  carries no seed error (limit).
+- **ID-2, model acceptance** (gate for model 1; the same numbers reported for model 0):
+  - **G1, test forces:** all-atom RMSE ≤ 60 meV/Å and transferable-H RMSE ≤ 80 meV/Å on
+    the pooled DMIm H+ test frames; Na and Im test errors reported per source.
+  - **G2, MLMD frames:** on the U frames of the model's own MLMD (ADR-0105) labelled at
+    R, the all-atom force RMSE per state ≤ 1.5 × G1's all-atom RMSE.
+  - **G3, transfer barrier at the label level:** in each M8 frame, the H of the
+    restrained pair moved along the N···N line, δ = −0.6 to +0.6 Å in 0.15 Å steps (9
+    points), every other atom fixed; R single points and model energies; quantity = the
+    barrier, highest energy between the two end minima minus the lower minimum. Yes if
+    |ΔE‡(model − R)| ≤ 0.6 kcal/mol in both frames; no if above in either.
+  - **S, stability:** every round-1 state run (~1 ns) passes the physical filter of
+    `src/prep_labels.py` (Im: `src/prep_labels_im.py`) on every saved frame and has no lost atom or non-finite value.
+    S-yes: 0 failing states; S-no: 1 or more.
+  - **Verdict:** yes if G1, G2, G3 and S pass; otherwise no, and round 2 follows
+    (ADR-0105; no round 3).
+  - **Reported only:** RDF/CN vs AIMD with the pb-mace ID-3 rule and its ADR-0019 window
+    (r1 within 0.05 Å, n1 within 5 %, σ = s·√(1 + 1/5) over 5 MLMD replicas of AIMD
+    length), with the S0 caveat of M6; F(δ) per window of 1-4-T, MLMD under the same
+    restraints vs AIMD; energy and stress errors; errors near the transfer (test frames
+    with R_NN ≤ 2.8 Å and |δ| < 0.2 Å).
+- Claims: ID-1 and ID-2 in `docs/claims.md` (pending).
+
+## Round 1 (ADR-0105): to fix before the round-1 MLMD
+- States and box sizes (ADR-0105: all P1 states, AIMD-size boxes), the 1:2 box (no AIMD),
+  length (~1 ns starting value), equilibration skipped, frame stride.
+- Ensemble: ADR-0105 asks for NPT (frames over the volumes production visits), but
+  ADR-0107 puts production at NVT at the experimental density and allows NPT only after a
+  stress check shows the label stress converged. To decide: round 1 at NVT at the
+  experimental density (pending, Waiting on owner) or at the AIMD cell.
+- U count per state and stride (spaced frames; owner, 2026-12-14); T criteria, thresholds
+  and counts (short R_NN, small |δ|, new acceptor, H+···O(FSI), volume extremes if NPT).
+- Im 1:4 as a round-1 state only if the gate picks Im (BRAINSTORM §7).
+
+## How to run
+- Training: a prep script writes `runs/<name>/` (config with absolute data paths, job
+  script from `configs/machines/sdumont.yaml`, data and foundation checksums, commit), as
+  pb-mace's `prep_mace_train.py`. Submitting is ask-first.
+- G3 single points on neumann: the label input, frames from `runs/phase1-labels/`.
+
+## Results
+- Pending.

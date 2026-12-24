@@ -14,4 +14,29 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: link to the doc section. Jobs: IDs. Cost: from the ledger
 ```
 
-(Template repo: no claims.)
+### ID-1. Is the Phase 1 pool large enough, or does the test force error still fall at 100 %? (pending)
+- Rule, fixed before the result (2026-12-24; `docs/mlip-validation.md`, ID-1): the A3
+  protocol (M4) on nested 25, 50 and 100 % subsets of the training frames (M5), the same
+  valid set (M3) and the same cap in optimizer steps. Quantity: all-atom force RMSE on the
+  pooled DMIm H+ test frames. "Still improving at 100 %" if RMSE(50 %) − RMSE(100 %) >
+  0.10 × RMSE(100 %): the round-1 U frames per state are then doubled; otherwise unchanged.
+- Numbers: pending
+- Reading: pending
+- Limits: one seed per size (no seed error); force RMSE only, no observables in the curve.
+- Evidence: pending
+- Method: `docs/mlip-validation.md`. Jobs: pending. Cost: pending
+
+### ID-2. Does the model reproduce the label level well enough for the P1 production MLMD? (pending)
+- Rule, fixed before the result (2026-12-24; `docs/mlip-validation.md`, ID-2): gate for
+  model 1; model 0's numbers are reported under the same rule. G1: test force RMSE on the
+  pooled DMIm H+ test frames ≤ 60 meV/Å (all atoms) and ≤ 80 meV/Å (transferable H).
+  G2: force RMSE on the U frames of the model's own MLMD, per state, ≤ 1.5 × G1's all-atom
+  RMSE. G3: |ΔE‡(model − R)| ≤ 0.6 kcal/mol along the δ scan of both M8 frames. S: no
+  round-1 state fails the physical filter, loses atoms or gives non-finite values. Yes if
+  G1, G2, G3 and S pass; no otherwise (round 2, ADR-0105).
+- Numbers: pending
+- Reading: pending
+- Limits: the thresholds are proposals [Inf], not measured references; RDF, CN and F(δ)
+  against AIMD are reported only, since every AIMD was sampled at S0 (M6).
+- Evidence: pending
+- Method: `docs/mlip-validation.md`. Jobs: pending. Cost: pending

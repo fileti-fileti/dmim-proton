@@ -341,7 +341,9 @@ the 1:4 seed; seeds keep EQUIL 2.5 ps (paper 1 states 5 ps, the legacy files 2.5
 
 **Decided 2026-12-24** (owner's ok; journal 2026-12-24): D7 = ORCA, DLPNO-CCSD(T)/def2-TZVPP
 with counterpoise as the reference of Phase 0a (ii) (ADR-0108); the [DMIm-H···DMIm]+
-binding energy first, the transfer barrier second.
+binding energy first, the transfer barrier second. D6 = model 0 with the group's A3 recipe
+(short-range MACE fine-tuned from MACE-MP-0b3 medium; ADR-0109); LES for model 1 decided
+after model 0 (`docs/mlip-validation.md`, M10).
 
 - **D1. Scope.** H+ arm only, or one model for H+/Li+/Na+/K+? *Proposal:* H+ first, labels
   built so they can be merged later (same level, same input).
