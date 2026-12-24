@@ -144,6 +144,36 @@ index.
     frames to converge.
   - Cost [Inf; CG step cost unmeasured]: test ~200–450 core-h if CG converges in 10–20
     outer iterations, ≤ ~1,350 at the cap; the six ~600–1,300.
+  - Consistency frame (job 4842, 2026-12-24): `na-1-4/s019410` converged with CG in 13
+    outer iterations (80.4 core-h, no SD step) but 7.547 eV (0.2773 Ha) below its DIIS
+    label, force RMSE 149.3 meV/Å (RMS per element: F 964, O 563, S 415 meV/Å; Na
+    Mulliken charges unchanged). By the rule, option A fails on this frame. The DIIS label
+    is the outlier: +9.88 eV from the na-1-4 median (neighbours −0.17 to +1.84 eV), the CG
+    energy +2.33 eV.
+  - Energy screen of `data/phase1-labels/` (per source, > 4 robust MAD from the median,
+    MAD = 1.4826 × median absolute deviation; the threshold was chosen after these numbers
+    were seen): no H+ frame; 6 NaFSI frames, 5 of them slow under DIIS (47–196 outer
+    iterations): `na-1-1/s010256`, `na-1-4/s005010` (6 iterations; the first frame of its
+    file), `na-1-4/s019410`, `na-1-4/s064834` (test), `na-1-8/s005604`, `na-1-8/s063081`
+    (test).
+- **NaFSI frames: CG relabel** (agent's proposal 2026-12-24; owner's ok 2026-12-24; fixed
+  before any run of it). It replaces option B above, whose premise (a converged DIIS label
+  is the right state) the consistency frame refuted. `src/prep_label_cg.py`, run dir
+  `runs/phase1-labels-na-cg/`, the CG input, n12 112 × 2.
+  - Method check: two normal NaFSI frames, `na-1-1/s054628` and `na-1-8/s016628` (pool,
+    ≤ 7 DIIS outer iterations, energy closest to the source median), must reproduce their
+    DIIS labels: force RMSE ≤ 1 meV/Å and |ΔE| ≤ 0.01 meV/atom.
+  - Relabel: the 7 stalled and the 6 flagged frames. A CG label is accepted if it
+    converged and either lies within 4 MAD of its source median (median and MAD without
+    the 13) or reproduces its DIIS label (method-check tolerances); otherwise the frame is
+    dropped and counted.
+  - Method check fails: no CG label is used, and the 13 frames are dropped (the 6 flagged
+    DIIS labels too).
+  - Frames job 4842 ran with the same input are reused (checksums checked); the six rest
+    frames of `runs/phase1-labels-na-retry/` are not run. Until the relabel ends, the 6
+    flagged frames stay out of any training; the dataset is extracted again after it.
+  - Cost [Inf]: ~1,000–2,600 core-h for the 13 frames to run (80.4 core-h for
+    `s019410`; the na-1-1 box is larger), ~1,000 core-h for a frame that reaches the cap.
 - **HFSI:Im 1:4 labels** (agent's proposal 2026-12-24; owner's ok 2026-12-24). Why now: the
   gate (BRAINSTORM §7, fixed 2026-12-10) puts Im in the P1 MLMD if the structural part of
   the proton MSD in DMIm 1:4 at 300 K has a 95 % interval that includes zero, the likely
