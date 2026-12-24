@@ -124,6 +124,26 @@ index.
   `hirshfeld_charges` and `mulliken_charges` (e, per atom); `config_type` = source.
   `MANIFEST.json`: commit, units, file and `label.out` checksums, failed frames. Not yet
   checked: MACE's reader of `REF_stress` in Voigt form (SDumont, first training).
+- **Stalled NaFSI frames: CG retest** (agent's proposal 2026-12-24; owner's ok 2026-12-24;
+  rule fixed before any retest output). The 7 frames that aborted at the outer SCF cap
+  spent 1,915–2,175 inner steps in the steepest-descent fallback of OT DIIS (fixed step
+  0.15), with the RMS gradient between 1.8e-7 and 5.7e-5 in their last 3 outer iterations
+  (EPS_SCF 1e-7); the slow converged Na frames show the same fallback (665–2,071 SD steps
+  at 80–196 outer iterations; 0 in a normal frame). Option A:
+  `inputs/labels/label_na_cg.inp` = `label_na.inp` with OT `MINIMIZER CG`, `LINESEARCH
+  2PNT` and `OUTER_SCF MAX_SCF 60`; preconditioner, `EPS_SCF` and the inner `MAX_SCF`
+  unchanged, so a converged label is the same state as the others.
+  Run dir `runs/phase1-labels-na-retry/` (`src/prep_label_retry.py`, n12 112 × 2).
+  - Test chunk: `na-1-4/s019410` (converged with DIIS after 196 outer iterations) must
+    converge with CG and reproduce its label: force RMSE ≤ 1 meV/Å and |ΔE| ≤ 0.01
+    meV/atom; `na-1-1/s019013` (stalled) must converge within the cap.
+  - Both pass → CG on the other 6 stalled frames (second job, owner's ok); a frame of the
+    six that still fails is dropped and counted, not replaced. Either fails → option B
+    (CG with `PRECONDITIONER FULL_ALL`) on the same two frames, same rule. B fails → the 7
+    frames are dropped (5 pool, 2 test); residual risk: the Na test set loses its hardest
+    frames to converge.
+  - Cost [Inf; CG step cost unmeasured]: test ~200–450 core-h if CG converges in 10–20
+    outer iterations, ≤ ~1,350 at the cap; the six ~600–1,300.
 
 ## 400 K branch
 - **Start:** last frame of the seed GEO_OPT (`runs/phase0b-seeds/hfsi-dmim-<c>/GEO-pos-1.xyz`),
