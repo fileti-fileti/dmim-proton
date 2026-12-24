@@ -30,6 +30,7 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0105](0105-directed-mlmd-round.md) | One planned MLMD round (directed cycle) before production | Accepted |
 | [0106](0106-no-d3-on-metal-cations.md) | No D3 on pairs that involve a metal cation | Accepted |
 | [0107](0107-stress-out-of-label-rule-nvt-at-experimental-density.md) | Stress out of the label-settings rule; production MLMD at the experimental density | Accepted |
+| [0108](0108-orca-dlpno-reference-for-the-error-bar.md) | ORCA DLPNO-CCSD(T) as the reference of the BLYP-D3 error bar (D7) | Accepted |
 
 ## Template
 

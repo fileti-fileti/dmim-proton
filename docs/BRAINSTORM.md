@@ -339,6 +339,10 @@ relabelled at BLYP-D3; Phase 0a = label-settings convergence (+ optional error b
 HFSI:Im 1:4 seed now and the gate criterion of §7; one PIMD check in P1; 400 K segment of
 the 1:4 seed; seeds keep EQUIL 2.5 ps (paper 1 states 5 ps, the legacy files 2.5 ps).
 
+**Decided 2026-12-24** (owner's ok; journal 2026-12-24): D7 = ORCA, DLPNO-CCSD(T)/def2-TZVPP
+with counterpoise as the reference of Phase 0a (ii) (ADR-0108); the [DMIm-H···DMIm]+
+binding energy first, the transfer barrier second.
+
 - **D1. Scope.** H+ arm only, or one model for H+/Li+/Na+/K+? *Proposal:* H+ first, labels
   built so they can be merged later (same level, same input).
 - **D2. Acid.** HFSI (anion matches the alkali series) or HTFSI (easier experiment)?

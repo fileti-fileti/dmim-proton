@@ -144,6 +144,30 @@ index.
     frames to converge.
   - Cost [Inf; CG step cost unmeasured]: test ~200–450 core-h if CG converges in 10–20
     outer iterations, ≤ ~1,350 at the cap; the six ~600–1,300.
+- **HFSI:Im 1:4 labels** (agent's proposal 2026-12-24; owner's ok 2026-12-24). Why now: the
+  gate (BRAINSTORM §7, fixed 2026-12-10) puts Im in the P1 MLMD if the structural part of
+  the proton MSD in DMIm 1:4 at 300 K has a 95 % interval that includes zero, the likely
+  outcome ([6, 7, 8, 13]); n09–n11 were idle while SDumont is full. The cost is lost if the
+  gate picks MIm. Source: the Im seed PROD (job 4685,
+  `runs/phase0b-seeds/hfsi-im-1-4/PROD-pos-1.xyz`, 414 atoms, 36 Im, 9 FSI, 9 excess H).
+  - Protocol of the 300 K seeds above: split by PROD step (1–7,000 pool, 7,001–8,000 gap,
+    8,001–10,000 test; fixed 2026-12-24, before any analysis read the Im frames; the prep
+    reads them only for the physical filter), 50 fs grid (70 pool, 20 test), the same
+    filter, `inputs/labels/label_hplus.inp` unchanged, chunks of ≤ 20 frames.
+  - Transfer subset, Im definition: the excess proton changes identity at each relay step
+    in Im, so the census takes every H bonded to an N in the first frame (36 N1–H + the 9
+    excess H) and every Im N as a site; host = nearest heavy atom, partner = the nearest
+    site hosting no H; the R_NN, |δ|, 10 fs grid and ≤ 50 limits of the DMIm subset
+    (`src/prep_labels_im.py`, `census_frame` of `src/dimer_census.py`).
+  - Prep (`src/prep_labels_im.py` at `d30fc51`, `runs/phase1-labels-im/`): bonds and N–H
+    counts match the formula (72 Im N sites, 45 N–H); 80 transfer candidates, 50 kept;
+    none dropped by the filter; 140 frames in 7 chunks; layouts n09 and n10 64 × 2, n11
+    48 × 2 (the Phase 1 job scripts). Their use in training is fixed in the MLIP
+    validation doc.
+  - Cost [Inf]: ≤ ~10,700 core-h (140 × 76.6, the n09 median per DMIm H+ frame; the Im box
+    is smaller, 414 vs 500–560 atoms); ≤ ~36 h of wall time on n09–n11 at that rate.
+  - Residual risk: Im has 300 K seed frames only (no 400 K or biased runs); round 1
+    (ADR-0105) adds MLMD frames if the gate picks Im.
 
 ## 400 K branch
 - **Start:** last frame of the seed GEO_OPT (`runs/phase0b-seeds/hfsi-dmim-<c>/GEO-pos-1.xyz`),
