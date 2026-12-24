@@ -15,6 +15,60 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-24 — neumann — Phase 1 labels extracted; slow DIIS Na labels on a wrong SCF state; Im labels; MLIP validation doc
+- Goal: recap; label extraction; the stalled Na frames; fill the idle nodes; the MLIP
+  validation doc.
+- Done:
+  - `daf93ea`: `src/extract_labels.py` (+ 18 tests); `data/phase1-labels/` written: 29
+    extxyz files + `MANIFEST.json`, 1,284 frames, ASE 3.28 reads all, checksums match.
+    `1a2474c`: Phase 1 doc, labels ended and extraction.
+  - `04b34f0`, `bcd78ac`: CG retest (`inputs/labels/label_na_cg.inp`,
+    `src/prep_label_retry.py`, 14 tests) and its rule; job 4842 (n12, 112 × 2) submitted
+    08:21 (owner's ok).
+  - `e6f6f33`, `d30fc51`, `ed3b73e`: Im 1:4 label prep (`src/prep_labels_im.py`, 7 tests),
+    ADR-0108, Phase 1 doc; jobs 4843–4849 (n09: 4843, 4846, 4849; n10: 4844, 4847; n11:
+    4845, 4848) submitted 08:37 (owner's ok).
+  - `b270321`: `docs/mlip-validation.md` (M1–M8 fixed), ADR-0109, claims ID-1 and ID-2
+    (pending).
+  - `c465ee7`, `2b88986`: CG relabel (`src/prep_label_cg.py`, 10 tests) and its rule; not
+    prepared yet (it reuses job 4842's frames).
+  - Ledger: 32 rows (4797–4814, 4824, 4827–4839, all COMPLETED 0:0); 1 ended job outside
+    the project skipped. Phase 1 labels (4704–4839): 79,769.4751 core-h over 136 jobs; Na
+    chunks 4797–4814: 29,595.0043. Suite 245 OK on Python 3.6 (1 skipped: ASE).
+  - Glossary: 3 terms (energy screen, method check, wrong SCF state).
+- Results:
+  - Phase 1 labels: 1,278 of 1,285 frames ended; 7 NaFSI frames aborted at OUTER_SCF
+    MAX_SCF 200, all on n12 (`na-1-1/` s014343, s019013, s028355, s035945, s065202,
+    s065702; `na-1-8/s023590`). Extracted: pool 865, transfer 191, test 228.
+  - The 7 spent 1,915–2,175 inner steps in the steepest-descent fallback of OT DIIS; the
+    slow converged Na frames 665–2,071 (80–196 outer iterations); a normal frame 0.
+  - CG retest, consistency frame: `na-1-4/s019410` converged in 13 outer iterations (80.4
+    core-h) 7.547 eV (0.2773 Ha) below its DIIS label, force RMSE 149.3 meV/Å; the DIIS
+    label lies +9.88 eV from the na-1-4 median (neighbours −0.17 to +1.84 eV), the CG
+    energy +2.33 eV. By the fixed rule option A fails on this frame; its premise (a
+    converged DIIS label is the right state) is refuted.
+  - Energy screen (> 4 robust MAD; threshold chosen after these numbers): no H+ frame;
+    6 NaFSI frames (`na-1-1/s010256`, `na-1-4/s005010`, `na-1-4/s019410`,
+    `na-1-4/s064834`, `na-1-8/s005604`, `na-1-8/s063081`); they stay out of training.
+  - Im 1:4 prep: 36 Im, 72 N sites, 45 N–H; 80 transfer candidates, 50 kept; 140 frames,
+    none dropped by the filter.
+  - n09: job 4818 ran 16:06:08 there and completed.
+- Decisions (owner's ok, 2026-12-24): extraction format (REF_ keys, ASE units and stress
+  sign); CG retest option A and its stop rule; D7 = ORCA DLPNO-CCSD(T)/def2-TZVPP
+  (ADR-0108); Im 1:4 labels now, Phase 1 protocol, census with every N–H and every Im N;
+  MLIP validation M1–M8, D6 for model 0 (ADR-0109); CG relabel rule (method check on 2
+  normal frames, 13 frames, 4 MAD or DIIS reproduced); M9: SDumont only (RTX PRO 4500
+  not available). Li/K stay in P3 (agent's assessment; D1 unchanged).
+- Problems:
+  - Slow OT DIIS NaFSI frames reach a higher SCF state; root cause unknown. The agent's
+    earlier proposal (outer cap 60 on Na) would have dropped 3 converged frames, whose
+    labels are now suspect anyway.
+  - A Bash call with `rm -rf` was denied by the permission rules (not needed; rerun
+    without it).
+  - The session's waiter for 4842 was stopped at the end; the lab-na-cg submission moves
+    to Now.
+- Next: as the status block (Now).
+
 ## 2026-12-21 — neumann — Phase 1 labels: 700/1,285 frames ended; Na frames stall in the outer SCF
 - Goal: recap and assessment of the Phase 1 label jobs 4772–4839 (owner: assessment only).
 - Done: no commit before this one; no job submitted or cancelled. Ledger: 38 rows (4747, 4748

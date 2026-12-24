@@ -157,35 +157,39 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-21 — neumann
-- State: seeds 4618-4620 (300 K), 400 K 1:1 (4661, steps 0-10,000 used), 1:4 (4622), 1:8
-  (4649), biased runs 4651-4654 and the Im 1:4 seed (4685) done. Label input R =
-  TZV2P-MOLOPT-GTH 600/60 (`inputs/labels/`, `96946d2`); 34.60 core-h per H+ frame, 52.12 per
-  Na frame (n12 112 x 2). Phase 1 labels running: `src/prep_labels.py` (`2fc5910`, job fix
-  `c62dda4`) selected 870 pool + 230 test + 191 transfer frames, none filtered, 6 reused
-  (F1-F6); 1,285 frames in 68 chunks, jobs 4772-4839 on n09-n12 (submitted 2026-12-19).
-  2026-12-21 16:07: H+ 680/925 and Na 20/360 frames ended, 1 Na frame failed (outer SCF cap);
-  31,187.95 core-h so far; ~61,000 projected [Inf] (n09-n11 cost ~1.4-2x n12 per H+ frame).
-  Continuations capped by MAX_STEPS since `e541b22`. `sdumont.yaml` still has `unknown` fields.
+- Updated: 2026-12-24 — neumann
+- State: Phase 1 labels ended (4772–4839, COMPLETED 0:0; 4704–4839: 79,769.48 core-h):
+  1,278 of 1,285 frames, 7 NaFSI aborted at the outer SCF cap. Extracted to
+  `data/phase1-labels/` (`src/extract_labels.py`, `daf93ea`; 1,284 frames, MANIFEST). 6 NaFSI
+  labels fail the energy screen (wrong SCF state under slow DIIS): out of training until the
+  CG relabel (`src/prep_label_cg.py`, `c465ee7`; rule `2b88986`). CG retest 4842 (n12):
+  `na-1-4/s019410` 7.55 eV below its DIIS label; `na-1-1/s019013` running. Im 1:4 labels:
+  140 frames, jobs 4843–4849 on n09–n11 (`runs/phase1-labels-im/`). MLIP validation doc
+  fixed (M1–M8, `b270321`; claims ID-1, ID-2 pending); D6 (ADR-0109), D7 (ADR-0108)
+  decided. `sdumont.yaml` still has `unknown` fields.
 - Now:
-  - [neumann] Watch the Phase 1 label jobs 4772-4839 (`runs/phase1-labels/`, `submitted-2.tsv`);
-    resubmit a chunk whose job dies (ended frames are skipped, failed ones rerun; owner's ok).
-  - [neumann] Label extraction script + tests (energy, forces, stress, dipole, Hirshfeld and
-    Mulliken charges from `label.out`; converged check; list of FAILED frames), ready before
-    the jobs end.
+  - [neumann] When 4842 ends: `src/prep_label_retry.py --compare`; then in a clean tree
+    `src/prep_label_cg.py --layout n12:EPYC_9734:112:2` and, in `runs/phase1-labels-na-cg/`,
+    `sbatch -J lab-na-cg job-n12.sh chunks/cg.txt` (owner's ok 2026-12-24).
+  - [any] Training prep script, as pb-mace `prep_mace_train.py`: valid split M3, subsets
+    M5, A3 config, data and foundation checksums (`docs/mlip-validation.md`; owner: next
+    session).
+  - [neumann] Watch the Im jobs 4843–4849; when they end, `src/extract_labels.py --runs
+    runs/phase1-labels-im --out data/phase1-labels-im`.
+  - [neumann] After the CG relabel: `src/prep_label_cg.py --compare`, then extract again
+    with the accepted CG labels (retry option in `extract_labels.py`; diff first).
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
     6 and 9 (given 2026-12-14); clone done and checked.
 - Later:
-  - [laptop] Dataset to SDumont: one package with a sha256 manifest, two hops through the laptop
-    (one VPN at a time).
-  - [sdumont] MACE(-LES) on SDumont (no active learning, ADR-0103); MLMD: DMIm H+ 1:1/1:2/1:4/1:8
-    at 300 K, 1:4 at 350/400 K; Na 1:1/1:4/1:8 at 300 K.
-  - [any] MLIP validation doc (reading rules first), including the MLMD-frame force test at
-    DMIm H+ 1:2, 1:4, 1:8 and Na 1:4, 300 K (BRAINSTORM §8), and the frame choice for the
-    corrections (spaced frames or more than one model; owner, 2026-12-14), and a learning
-    curve on 25/50/100 % of the Phase 1 pool (`docs/phase1-dataset.md`; owner, 2026-12-19).
+  - [laptop] Dataset to SDumont: one package with a sha256 manifest (Phase 1 after the
+    relabel, Im, foundation checkpoint), two hops through the laptop (one VPN at a time).
+  - [sdumont] Model 0 (A3 recipe, ADR-0109) and the learning curve (ID-1) when SDumont frees.
+  - [neumann] G3 δ-scan single points (M8, ~630 core-h): script for frames and inputs.
+  - [any] Round-1 rules in `docs/mlip-validation.md` (states, 1:2 box, ensemble: ADR-0105
+    NPT vs ADR-0107 NVT, U/T counts) before the round-1 MLMD.
   - [any] Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
     DMIm MLMD.
+  - [any] Error-bar doc (ADR-0108: geometries, ORCA settings, rule) once ORCA is installed.
   - [sdumont] PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
   - [neumann] Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+ (structure).
   - [neumann] [8] SI part 2 when a reader can take it; BRAINSTORM tags [Lit] -> [Full] in the
@@ -193,10 +197,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
-  - Na label frames stall in the outer SCF (`na-1-1/s019013` aborted at OUTER_SCF MAX_SCF 200,
-    ~1,258 core-h; `s014343` stalling; 2 of 22 Na, 0 of 680 H+): lower the cap (agent: 60) in
-    the Na frames not yet run (new input version, converged frames unchanged), and how to
-    label the stalled ones?
+  - ORCA on neumann for the error bar (ADR-0108): version and install path.
+  - Register `data/phase1-labels/MANIFEST.json` (403 KB) as a result, or keep it in `data/` only?
   - SDumont session: copy the "Research protocol: empirical first" section of its
     `~/.claude/CLAUDE.md` and pb-mace ADR-0027 into this repo and push; then the agent
     proposes the ADR that aligns Hard rules and Task loop with it (diff first).
@@ -205,18 +207,15 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     NaFSI:DMIm 1:1/1:4/1:8)? 1:1 from [4].
   - Paper-1 Na dynamics ran at S0: Na force RMSE 1,152.35 meV/A vs R' on F8 (label input
     R: 37.71). Check the paper-1 Na dynamics?
-  - n09: does it still kill CP2K after ~11-13 h? Jobs 2919 (22 days), 4619 (269,571 s) and
-    4648 (1-22:01:45, cancelled by the owner) ran there unkilled; drop the note in
-    `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
-  - D5-D7 (BRAINSTORM §11; D7 now only for the optional error bar); approval of the
-    interview summary (journal, project start).
+  - n09: jobs 2919 (22 days), 4619 (269,571 s), 4648 (1-22:01:45) and 4818 (16:06:08) ran
+    there unkilled; drop the ~11-13 h note in `neumann.yaml` (and in `~/.claude/CLAUDE.md`)?
+  - D5 (grid; BRAINSTORM §11); approval of the interview summary (journal, project start).
   - Aveiro: does Coutinho accept the [4] metathesis route (no free HFSI); residual
     Li+/Cl- limits?
-  - SDumont stack test while neumann labels: MACE(-LES) + LAMMPS-MACE build and ns/day
-    with a foundation checkpoint on a seed geometry (agent's proposal 2026-12-14; uses
-    allocation)?
+  - SDumont stack test: MACE (A3 recipe) + LAMMPS-MACE build and ns/day with the
+    foundation checkpoint on a seed geometry (uses allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-21, end-of-session commit on top of `2879c65`
+- Last sync — neumann: 2026-12-24, end-of-session commit on top of `2b88986`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
