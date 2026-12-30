@@ -318,6 +318,102 @@ class TestCollect(unittest.TestCase):
             x.collect(self.fake.write())
 
 
+class TestRelabel(unittest.TestCase):
+    """--relabel: check frame seed-1-4/s000200; relabel na-1-1/ s005001 (wrong state,
+    replaced), s005585 (stalled, recovered), s063802 (far from the median, dropped)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.runs = FakeRuns(Path(self.tmp.name) / "runs").write()
+        self.cg = Path(self.tmp.name) / "cg"
+        self.outs = {"seed-1-4/s000200": fake_out(HFSI, energy=-2839.2),
+                     "na-1-1/s005001": fake_out(NAFSI, energy=-2839.5, outer=13),
+                     "na-1-1/s005585": fake_out(NAFSI, energy=-2839.51, outer=14),
+                     "na-1-1/s063802": fake_out(NAFSI, energy=-2838.0)}
+
+    def write(self, source_runs=None):
+        frames = {}
+        for d, out in self.outs.items():
+            src, fdir = self.runs / d, self.cg / d
+            fdir.mkdir(parents=True)
+            (fdir / "label.inp").write_text("CG input\n")
+            for name in ("coords.inc", "cell.inc"):
+                (fdir / name).write_text((src / name).read_text())
+            if out is not None:
+                (fdir / "label.out").write_text(out)
+            old = src / "label.out"
+            frames[d] = {"role": "check" if d.startswith("seed") else "relabel",
+                         "reason": "test", "coords_sha256": x.sha256(src / "coords.inc"),
+                         "original_label_sha256": x.sha256(old) if old.exists() else None}
+        ref = {"median_eV": -2839.5 * x.HA_EV, "mad_eV": 1.0}
+        (self.cg / "RUN_INFO.json").write_text(json.dumps({
+            "source_runs": str(source_runs or self.runs), "label_input": "cg.inp",
+            "label_input_sha256": sha("CG input\n"), "frames": frames,
+            "references": {"seed-1-4": ref, "na-1-1": ref}}))
+
+    def collect(self):
+        with quiet():
+            return x.collect(self.runs, self.cg)
+
+    def test_accepted_and_dropped(self):
+        self.write()
+        res = self.collect()
+        ok = {f["frame"]: f for f in res["ok"]}
+        self.assertEqual(len(ok), 6)
+        for d, e in (("na-1-1/s005001", -2839.5), ("na-1-1/s005585", -2839.51)):
+            self.assertAlmostEqual(ok[d]["energy"], e * x.HA_EV, places=6)
+            self.assertEqual(ok[d]["label_sha256"], sha(self.outs[d]))
+        self.assertEqual(ok["na-1-1/s005585"]["set"], "pool")
+        self.assertEqual([(f["frame"], f["reasons"]) for f in res["failed"]],
+                         [("na-1-1/s063802", ["dropped by the CG relabel rule"])])
+        self.assertIn("relabelled frames: 2 accepted, 1 dropped", x.summary(res))
+
+    def test_method_check_fails_drops_all(self):
+        self.outs["seed-1-4/s000200"] = fake_out(HFSI, energy=-2839.3)
+        self.write()
+        res = self.collect()
+        self.assertEqual(sorted(f["frame"] for f in res["failed"]),
+                         ["na-1-1/s005001", "na-1-1/s005585", "na-1-1/s063802"])
+        self.assertEqual(len(res["ok"]), 4)   # the check frame keeps its first label
+
+    def test_refusals(self):
+        self.write(source_runs=self.runs / "other")
+        with self.assertRaises(SystemExit) as cm:
+            self.collect()
+        self.assertIn("relabels", str(cm.exception))
+
+    def test_unfinished_refuses(self):
+        self.outs["na-1-1/s005585"] = None
+        self.write()
+        with self.assertRaises(SystemExit) as cm:
+            self.collect()
+        self.assertIn("has not finished", str(cm.exception))
+
+    def test_other_cell_refuses(self):
+        self.write()
+        (self.cg / "na-1-1/s005001/cell.inc").write_text("ABC 18.3 18.3 18.3\n")
+        with self.assertRaises(SystemExit) as cm:
+            self.collect()
+        self.assertIn("cell.inc of the relabel differs", str(cm.exception))
+
+    def test_manifest(self):
+        self.write()
+        git = x.git
+        self.addCleanup(setattr, x, "git", git)
+        x.git = lambda *a: "" if a[0] == "status" else "abc123"
+        out = Path(self.tmp.name) / "out"
+        first = x.sha256(self.runs / "na-1-1/s005001/label.out")
+        with quiet():
+            x.main(["--out", str(out), "--runs", str(self.runs), "--relabel", str(self.cg)])
+        rel = json.loads((out / "MANIFEST.json").read_text())["relabel"]
+        self.assertEqual({d: f["accepted"] for d, f in rel["frames"].items()},
+                         {"na-1-1/s005001": True, "na-1-1/s005585": True,
+                          "na-1-1/s063802": False})
+        self.assertEqual(rel["frames"]["na-1-1/s005001"]["first_label_sha256"], first)
+        self.assertEqual(len(read_extxyz((out / "na-1-1.pool.extxyz").read_text())), 2)
+
+
 class TestWrite(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

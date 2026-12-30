@@ -23,8 +23,13 @@ nothing. --out DIR writes <source>.<set>.extxyz (set: pool, transfer, test) and 
 (commit, units, files with sha256, every frame with its label.out sha256, failed frames); it
 refuses a dirty tree and an existing DIR. Both refuse a label.inp whose checksum differs from
 its RUN_INFO.json, a reused label.out whose checksum differs from its record, and frame
-counts that differ from runs/phase1-labels/RUN_INFO.json. Standard library only;
-Python >= 3.6.
+counts that differ from runs/phase1-labels/RUN_INFO.json.
+
+--relabel DIR (runs/phase1-labels-na-cg/) applies the CG relabel rule as
+src/prep_label_cg.py --compare does: an accepted frame takes its label from DIR, a dropped
+one is listed as failed (its first label is not used either); the manifest lists both. It
+refuses a relabel that has not finished, one made from another --runs, and a frame whose
+geometry differs. Standard library only; Python >= 3.6.
 """
 import argparse
 import datetime
@@ -152,8 +157,32 @@ def read_label(fdir):
             "label_sha256": sha256(path)}, []
 
 
-def collect(runs):
-    """Every selected frame of every source: ok labels and failed frames."""
+def read_relabel(rdir, runs):
+    """The CG relabel rule (src/prep_label_cg.py) applied to rdir: accepted and dropped
+    frames, with the record for the manifest."""
+    import prep_label_cg as cg   # here, not at the top: it imports this module
+    info = json.loads((rdir / "RUN_INFO.json").read_text())
+    if Path(info["source_runs"]).resolve() != runs.resolve():
+        raise SystemExit("refusing: {} relabels {}, not {}".format(
+            rdir, info["source_runs"], runs))
+    res, verdict = cg.compare(rdir)
+    if verdict == "not finished":
+        raise SystemExit("refusing: the relabel in {} has not finished".format(rdir))
+    passed = verdict.startswith("method check passes")
+    frames = {d: {"accepted": passed and bool(r.get("accepted")), "reason": r["reason"],
+                  "first_label_sha256": info["frames"][d]["original_label_sha256"]}
+              for d, r in res.items() if r["role"] == "relabel"}
+    return {"dir": str(rdir.resolve()), "run_info_sha256": sha256(rdir / "RUN_INFO.json"),
+            "label_input": info["label_input"],
+            "label_input_sha256": info["label_input_sha256"], "verdict": verdict,
+            "frames": frames}
+
+
+def collect(runs, relabel=None):
+    """Every selected frame of every source: ok labels and failed frames. relabel: the CG
+    relabel run dir, or None."""
+    rel = read_relabel(relabel, runs) if relabel else None
+    todo = dict(rel["frames"]) if rel else {}
     top = json.loads((runs / "RUN_INFO.json").read_text())
     sources = sorted(d for d in runs.iterdir() if (d / "RUN_INFO.json").is_file())
     ok, failed, n_dirs, n_reused, dropped = [], [], 0, 0, 0
@@ -178,7 +207,17 @@ def collect(runs):
             meta = {"frame": fr["dir"], "source": info["source"], "set": fr["set"],
                     "step": fr["step"], "composition": info["composition"],
                     "reused": "reused_from" in fr}
-            lab, reasons = read_label(fdir)
+            new = todo.pop(fr["dir"], None)
+            if new is None:
+                lab, reasons = read_label(fdir)
+            elif new["accepted"]:
+                for name in ("coords.inc", "cell.inc"):
+                    if sha256(relabel / fr["dir"] / name) != sha256(fdir / name):
+                        raise SystemExit("refusing: {}: {} of the relabel differs".format(
+                            fr["dir"], name))
+                lab, reasons = read_label(relabel / fr["dir"])
+            else:
+                lab, reasons = None, ["dropped by the CG relabel rule"]
             if lab is None:
                 failed.append(dict(meta, reasons=reasons))
             else:
@@ -187,7 +226,10 @@ def collect(runs):
         raise SystemExit("refusing: {} frame dirs ({} reused); {} says {} to run + {} "
                          "reused".format(n_dirs, n_reused, runs / "RUN_INFO.json",
                                          top["to_run"], top["reused"]))
-    return {"ok": ok, "failed": failed, "dropped": dropped,
+    if todo:
+        raise SystemExit("refusing: relabelled frames not in {}: {}".format(
+            runs, ", ".join(sorted(todo))))
+    return {"ok": ok, "failed": failed, "dropped": dropped, "relabel": rel,
             "sources": [s.name for s in sources]}
 
 
@@ -234,6 +276,10 @@ def summary(res):
     if res["ok"]:
         L.append("max |sigma_ij - sigma_ji| {:.3e} GPa".format(
             max(f["stress_asym_GPa"] for f in res["ok"])))
+    if res["relabel"]:
+        acc = [f["accepted"] for f in res["relabel"]["frames"].values()]
+        L.append("relabelled frames: {} accepted, {} dropped".format(
+            sum(acc), len(acc) - sum(acc)))
     L.append("failed frames: {}".format(len(res["failed"])))
     L += ["  {} ({}): {}".format(f["frame"], f["set"], "; ".join(f["reasons"]))
           for f in res["failed"]]
@@ -270,7 +316,7 @@ def write(res, out, commit, runs):
                                       "(minus the tensor CP2K prints)",
                         "REF_dipole": "Berry phase, modulo dipole_quantum per axis"},
         "files": files, "dropped_by_filter": res["dropped"],
-        "failed": res["failed"],
+        "failed": res["failed"], "relabel": res["relabel"],
         "frames": [{k: f[k] for k in keep} for f in sorted(res["ok"],
                                                            key=lambda f: f["frame"])]}
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n")
@@ -283,6 +329,8 @@ def main(argv=None):
     g.add_argument("--check", action="store_true", help="parse and check, write nothing")
     g.add_argument("--out", help="write the extxyz files and MANIFEST.json to this new dir")
     ap.add_argument("--runs", default=str(RUNS_DIR), help="the Phase 1 label run dir")
+    ap.add_argument("--relabel", help="the CG relabel run dir; its accepted labels replace "
+                                      "the first ones")
     a = ap.parse_args(argv)
     if a.out:
         if git("status", "--porcelain"):
@@ -291,7 +339,7 @@ def main(argv=None):
         if Path(a.out).exists():
             raise SystemExit("refusing: {} exists".format(a.out))
     runs = Path(a.runs)
-    res = collect(runs)
+    res = collect(runs, Path(a.relabel) if a.relabel else None)
     sys.stdout.write(summary(res))
     if a.out:
         files = write(res, Path(a.out), git("rev-parse", "HEAD"), runs)
