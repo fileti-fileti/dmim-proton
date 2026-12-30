@@ -15,6 +15,38 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-30 — neumann — CG relabel accepted; labels v2 and Im extracted; model 0 training data
+- Goal: finish the labelling (CG relabel, Im extraction), then prepare the model 0 training.
+- Done:
+  - Job 4865 (`lab-na-cg`, n12, 112 × 2; run dir at `998f75c`; owner's ok): COMPLETED 0:0,
+    07:02–11:19, 958.8444 core-h.
+  - `data/phase1-labels-im/` extracted at `998f75c` (jobs 4843–4849, COMPLETED 0:0).
+  - `36dc319`: `src/extract_labels.py --relabel` (6 new tests); `data/phase1-labels-v2/`
+    written; checksums match.
+  - `c305b54`: `src/prep_train_data.py` (M3 split, M5 subsets), `configs/mace/dmim_m0*.yaml`
+    (A3 values), `scripts/prep_mace_train.py` and its test (verbatim from pb-mace);
+    `data/model0-train/` written at `95c9dea` (85 MB, `SHA256SUMS` checked).
+  - `95c9dea`: Phase 1 results and MLIP validation doc (data v2, M5 patience).
+  - Ledger: 9 rows (4842–4849, 4865); 17 ended jobs outside the project skipped. Suite 278
+    OK on Python 3.6 (1 skipped: ASE).
+- Results (`docs/phase1-dataset.md`, Results):
+  - CG relabel: method check passes (force RMSE 0.011 and 0.013 meV/Å); 13 of 13 frames
+    accepted. 5 of the 6 flagged DIIS labels were on a wrong SCF state (7.3–8.1 eV too
+    high, force RMSE 121–188 meV/Å); `na-1-4/s005010` reproduces its DIIS label (+4.8 MAD).
+  - Labels: v2 1,291 frames (pool 870, transfer 191, test 230), none failed; Im 140 (70, 50,
+    20), none failed. v2 differs from v1 in the 13 frames only.
+  - Model 0 data: train 1,067 / 537 / 272 frames (100 / 50 / 25 %) at 150 / 298 / 587
+    epochs; valid 114; no test frame.
+- Decisions (owner's ok, 2026-12-30): `--relabel` and a new v2 dir (v1 kept, the relabel's
+  reference); M5 amended before any training: patience/scheduler_patience 40/10, 80/20,
+  160/40 at 100, 50, 25 %, since MACE counts them in epochs.
+- Problems:
+  - n10 and n11 DOWN in Slurm ("Not responding", 2026-12-26T11:42:34), also n01–n06 and
+    n08; `scripts/idle_nodes.py` does not report down nodes. Cause unknown.
+  - `prep_label_retry.py --compare` still prints "option B"; superseded by the CG relabel
+    rule (2026-12-24).
+- Next: as the status block (Now).
+
 ## 2026-12-24 — neumann — Phase 1 labels extracted; slow DIIS Na labels on a wrong SCF state; Im labels; MLIP validation doc
 - Goal: recap; label extraction; the stalled Na frames; fill the idle nodes; the MLIP
   validation doc.

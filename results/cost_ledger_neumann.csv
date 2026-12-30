@@ -164,3 +164,12 @@ neumann,4836,lab-400k-1-4-07,batch,COMPLETED,0:0,2026-12-23T05:43:00,2026-12-23T
 neumann,4837,lab-400k-1-8-01,batch,COMPLETED,0:0,2026-12-23T01:52:46,2026-12-23T13:59:49,43623,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,1551.0400,core-hours,2026-12-24T11:56:25+00:00
 neumann,4838,lab-bias-1-4-B-04,batch,COMPLETED,0:0,2026-12-23T18:13:22,2026-12-24T04:43:04,37782,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels,1343.3600,core-hours,2026-12-24T11:56:25+00:00
 neumann,4839,lab-bias-1-8-A-02,batch,COMPLETED,0:0,2026-12-23T13:59:50,2026-12-24T00:33:31,38021,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels,1351.8578,core-hours,2026-12-24T11:56:25+00:00
+neumann,4842,lab-na-retry-test,EPYC_9734,COMPLETED,0:0,2026-12-24T08:21:08,2026-12-24T09:00:23,2355,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels-na-retry,146.5333,core-hours,2026-12-30T21:22:17+00:00
+neumann,4843,lab-im-1-4-01,batch,COMPLETED,0:0,2026-12-24T08:37:22,2026-12-24T19:06:44,37762,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels-im,1342.6489,core-hours,2026-12-30T21:22:17+00:00
+neumann,4844,lab-im-1-4-02,batch,COMPLETED,0:0,2026-12-24T08:37:22,2026-12-24T16:57:47,30025,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels-im,1067.5556,core-hours,2026-12-30T21:22:17+00:00
+neumann,4845,lab-im-1-4-03,batch,COMPLETED,0:0,2026-12-24T08:37:22,2026-12-24T16:08:10,27048,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels-im,721.2800,core-hours,2026-12-30T21:22:17+00:00
+neumann,4846,lab-im-1-4-04,batch,COMPLETED,0:0,2026-12-24T19:06:44,2026-12-25T03:25:19,29915,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels-im,1063.6444,core-hours,2026-12-30T21:22:17+00:00
+neumann,4847,lab-im-1-4-05,batch,COMPLETED,0:0,2026-12-24T16:57:48,2026-12-25T00:51:01,28393,128,n10,/home/eudes/dmim-proton-store/runs/phase1-labels-im,1009.5289,core-hours,2026-12-30T21:22:17+00:00
+neumann,4848,lab-im-1-4-06,batch,COMPLETED,0:0,2026-12-24T16:08:11,2026-12-24T23:17:26,25755,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels-im,686.8000,core-hours,2026-12-30T21:22:17+00:00
+neumann,4849,lab-im-1-4-07,batch,COMPLETED,0:0,2026-12-25T03:25:19,2026-12-25T11:18:26,28387,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels-im,1009.3156,core-hours,2026-12-30T21:22:17+00:00
+neumann,4865,lab-na-cg,EPYC_9734,COMPLETED,0:0,2026-12-30T07:02:50,2026-12-30T11:19:40,15410,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels-na-cg,958.8444,core-hours,2026-12-30T21:22:17+00:00

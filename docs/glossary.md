@@ -66,3 +66,5 @@ One line per term.
 - **Energy screen**: per label source, the frames whose energy lies more than 4 robust MAD (1.4826 × median absolute deviation) from the source median; flags labels on a wrong SCF state (`src/prep_label_cg.py`, `docs/phase1-dataset.md`).
 - **Method check**: a rerun of normal frames with a changed SCF method that must reproduce their labels (force RMSE ≤ 1 meV/Å, |ΔE| ≤ 0.01 meV/atom) before the method relabels other frames.
 - **Wrong SCF state**: a label that met EPS_SCF in a higher-energy SCF solution than another minimizer finds for the same input and geometry (slow OT DIIS NaFSI frames, 2026-12-24); its forces differ from the lower state's.
+- **Labels v2**: `data/phase1-labels-v2/`, the Phase 1 labels with the accepted CG labels in place (`src/extract_labels.py --relabel`); training and tests read it, not `data/phase1-labels/`.
+- **Valid block**: the validation frames of one label source: the last 10 % of its pool by step plus the transfer frames in that step range (M3, `src/prep_train_data.py`).

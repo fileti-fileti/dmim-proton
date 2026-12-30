@@ -157,34 +157,27 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-24 — neumann
-- State: Phase 1 labels ended (4772–4839, COMPLETED 0:0; 4704–4839: 79,769.48 core-h):
-  1,278 of 1,285 frames, 7 NaFSI aborted at the outer SCF cap. Extracted to
-  `data/phase1-labels/` (`src/extract_labels.py`, `daf93ea`; 1,284 frames, MANIFEST). 6 NaFSI
-  labels fail the energy screen (wrong SCF state under slow DIIS): out of training until the
-  CG relabel (`src/prep_label_cg.py`, `c465ee7`; rule `2b88986`). CG retest 4842 (n12):
-  `na-1-4/s019410` 7.55 eV below its DIIS label; `na-1-1/s019013` running. Im 1:4 labels:
-  140 frames, jobs 4843–4849 on n09–n11 (`runs/phase1-labels-im/`). MLIP validation doc
-  fixed (M1–M8, `b270321`; claims ID-1, ID-2 pending); D6 (ADR-0109), D7 (ADR-0108)
-  decided. `sdumont.yaml` still has `unknown` fields.
+- Updated: 2026-12-30 — neumann
+- State: Phase 1 and Im 1:4 labels complete. CG relabel (4865) accepted 13 of 13 NaFSI
+  frames; `data/phase1-labels-v2/` (1,291 frames, `36dc319`) replaces `data/phase1-labels/`
+  for training and tests; `data/phase1-labels-im/` 140 frames. Model 0 training data in
+  `data/model0-train/` (train 1,067/537/272, valid 114; `src/prep_train_data.py`), configs
+  `configs/mace/dmim_m0*.yaml`, run prep `scripts/prep_mace_train.py`; M5 patience amended
+  (`docs/mlip-validation.md`). Nothing trained; ID-1, ID-2 pending. n10 and n11 DOWN in
+  Slurm since 2026-12-26. `sdumont.yaml` still has `unknown` fields.
 - Now:
-  - [neumann] When 4842 ends: `src/prep_label_retry.py --compare`; then in a clean tree
-    `src/prep_label_cg.py --layout n12:EPYC_9734:112:2` and, in `runs/phase1-labels-na-cg/`,
-    `sbatch -J lab-na-cg job-n12.sh chunks/cg.txt` (owner's ok 2026-12-24).
-  - [any] Training prep script, as pb-mace `prep_mace_train.py`: valid split M3, subsets
-    M5, A3 config, data and foundation checksums (`docs/mlip-validation.md`; owner: next
-    session).
-  - [neumann] Watch the Im jobs 4843–4849; when they end, `src/extract_labels.py --runs
-    runs/phase1-labels-im --out data/phase1-labels-im`.
-  - [neumann] After the CG relabel: `src/prep_label_cg.py --compare`, then extract again
-    with the accepted CG labels (retry option in `extract_labels.py`; diff first).
+  - [laptop] Copy `data/model0-train/` (85 MB, `SHA256SUMS`) neumann → laptop → SDumont (one
+    VPN at a time).
   - [sdumont] `configs/machines/sdumont.yaml` from the outputs of the owner's setup steps 2,
-    6 and 9 (given 2026-12-14); clone done and checked.
+    6 and 9 (given 2026-12-14); `python.conda_sh` is needed by the training prep (pb-mace's
+    YAML has it).
+  - [sdumont] Foundation: copy pb-mace's `data/foundation/v3/mace-mp-0b3-medium.model` to
+    `data/foundation/` with a `SHA256SUMS` (sha256 in `configs/mace/dmim_m0.yaml`).
+  - [sdumont] Smoke run of `dmim_m0.yaml` (2 epochs, `sequana_gpu_dev`; ask first): memory and
+    time per epoch; then model 0 and the learning curve (ID-1; ask first).
+  - [neumann] G3 δ-scan single points (M8, ~630 core-h): script for frames and inputs (v2
+    test frames of 1-4-T).
 - Later:
-  - [laptop] Dataset to SDumont: one package with a sha256 manifest (Phase 1 after the
-    relabel, Im, foundation checkpoint), two hops through the laptop (one VPN at a time).
-  - [sdumont] Model 0 (A3 recipe, ADR-0109) and the learning curve (ID-1) when SDumont frees.
-  - [neumann] G3 δ-scan single points (M8, ~630 core-h): script for frames and inputs.
   - [any] Round-1 rules in `docs/mlip-validation.md` (states, 1:2 box, ensemble: ADR-0105
     NPT vs ADR-0107 NVT, U/T counts) before the round-1 MLMD.
   - [any] Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
@@ -198,7 +191,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
 - Waiting on owner:
   - ORCA on neumann for the error bar (ADR-0108): version and install path.
-  - Register `data/phase1-labels/MANIFEST.json` (403 KB) as a result, or keep it in `data/` only?
+  - n10 and n11 (and n01–n06, n08) DOWN, "Not responding": bring them back (admin)?
+  - Register `data/phase1-labels-v2/MANIFEST.json` as a result, or keep it in `data/` only?
   - SDumont session: copy the "Research protocol: empirical first" section of its
     `~/.claude/CLAUDE.md` and pb-mace ADR-0027 into this repo and push; then the agent
     proposes the ADR that aligns Hard rules and Task loop with it (diff first).
@@ -216,6 +210,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     foundation checkpoint on a seed geometry (uses allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-24, end-of-session commit on top of `2b88986`
+- Last sync — neumann: 2026-12-30, end-of-session commit on top of `95c9dea`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
