@@ -56,7 +56,8 @@ end, to be fixed before the round-1 MLMD; training does not need them.
   for the D7 error bar); learning-curve threshold 10 %.
 - **M8. G3 frames.** The δ scan uses the two labelled 1-4-T test frames whose restrained
   R_NN is closest to the 2.65 and 2.85 Å windows (`docs/phase1-dataset.md`, Dimer bias):
-  their DFT single points run on neumann (~630 core-h [Inf], 18 × 34.6).
+  their DFT single points run on neumann (~760 core-h [Inf], 22 × 34.6; 18 points before
+  the G3 amendment of 2026-12-30).
 - **M9. Where to train.** SDumont (`sequana_gpu`, as pb-mace) when it frees; the RTX PRO
   4500 of BRAINSTORM §8 is not available (owner, 2026-12-24).
 - **M10. After model 0** (open). Its G1–G3 and S results, with the learning curve, are
@@ -92,10 +93,16 @@ end, to be fixed before the round-1 MLMD; training does not need them.
   - **G2, MLMD frames:** on the U frames of the model's own MLMD (ADR-0105) labelled at
     R, the all-atom force RMSE per state ≤ 1.5 × G1's all-atom RMSE.
   - **G3, transfer barrier at the label level:** in each M8 frame, the H of the
-    restrained pair moved along the N···N line, δ = −0.6 to +0.6 Å in 0.15 Å steps (9
+    restrained pair moved along the N···N line, δ = −0.75 to +0.75 Å in 0.15 Å steps (11
     points), every other atom fixed; R single points and model energies; quantity = the
-    barrier, highest energy between the two end minima minus the lower minimum. Yes if
-    |ΔE‡(model − R)| ≤ 0.6 kcal/mol in both frames; no if above in either.
+    barrier, highest energy between the two end minima (the lowest points with δ < 0 and
+    with δ > 0) minus the lower minimum. If the R profile has no barrier (no point between
+    the two end minima above both), the quantity is E(+0.75) − E(−0.75) instead, for R and
+    for the model. Yes if |Δ(model − R)| of the frame's quantity ≤ 0.6 kcal/mol in both
+    frames; no if above in either.
+    Amended 2026-12-30, before any G3 point was run (owner's ok): the range was ±0.6 Å,
+    which ends at N–H 1.124 Å in the 2.85 Å frame, short of the minimum (~1.05–1.07 Å
+    [Inf]); the no-barrier case was undefined.
   - **S, stability:** every round-1 state run (~1 ns) passes the physical filter of
     `src/prep_labels.py` (Im: `src/prep_labels_im.py`) on every saved frame and has no lost atom or non-finite value.
     S-yes: 0 failing states; S-no: 1 or more.
@@ -130,7 +137,9 @@ end, to be fixed before the round-1 MLMD; training does not need them.
   and its test are verbatim copies of pb-mace's (last changed there in `1cb32a6`). It needs
   `data/foundation/mace-mp-0b3-medium.model` with a `SHA256SUMS`, and `python.conda_sh` in
   `sdumont.yaml`. Submitting is ask-first.
-- G3 single points on neumann: the label input, frames from `runs/phase1-labels/`.
+- G3 single points (neumann): `python3 src/prep_g3_scan.py --check` prints the frames and
+  points; `--layout NODE:PARTITION:NTASKS:CPT` (clean tree) writes `runs/g3-delta-scan/`
+  with the label input and the frames of `runs/phase1-labels/`. Submitting is ask-first.
 
 ## Results
 - Pending.

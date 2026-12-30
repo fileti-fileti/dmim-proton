@@ -31,7 +31,9 @@ result and never changed afterwards; a changed rule makes a new claim.
   model 1; model 0's numbers are reported under the same rule. G1: test force RMSE on the
   pooled DMIm H+ test frames ≤ 60 meV/Å (all atoms) and ≤ 80 meV/Å (transferable H).
   G2: force RMSE on the U frames of the model's own MLMD, per state, ≤ 1.5 × G1's all-atom
-  RMSE. G3: |ΔE‡(model − R)| ≤ 0.6 kcal/mol along the δ scan of both M8 frames. S: no
+  RMSE. G3: |ΔE‡(model − R)| ≤ 0.6 kcal/mol along the δ scan of both M8 frames (amended
+  2026-12-30, before any G3 point: δ to ±0.75 Å; without a barrier in R, the end-to-end
+  energy difference). S: no
   round-1 state fails the physical filter, loses atoms or gives non-finite values. Yes if
   G1, G2, G3 and S pass; no otherwise (round 2, ADR-0105).
 - Numbers: pending
