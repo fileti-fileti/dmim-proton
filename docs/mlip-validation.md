@@ -25,6 +25,9 @@ end, to be fixed before the round-1 MLMD; training does not need them.
   transfer subsets of the 13 sources) and, if extracted before training, the Im 1:4 pool
   and transfer frames (`data/phase1-labels-im/`), so that DMIm and Im share one model; the
   frames recovered by the CG retest only if the retest ends before training.
+  Outcome (2026-12-30): both ended before training, so the data are
+  `data/phase1-labels-v2/` (13 CG relabels in; `docs/phase1-dataset.md`, Results) and
+  `data/phase1-labels-im/`. `data/phase1-labels/` is kept only as the relabel's reference.
 - **M3. Validation split (training side).** Per source, the last 10 % of its pool frames
   by step (contiguous block; at least 2 frames) and every transfer frame whose step falls
   in that block's step range. A block, not random frames (BRAINSTORM §7: splits by
@@ -37,7 +40,10 @@ end, to be fixed before the round-1 MLMD; training does not need them.
 - **M5. Learning curve.** The M4 protocol on 25, 50 and 100 % of the training frames
   (nested: every 4th, every 2nd and every frame of each source by step, valid set
   excluded first), same valid set, same cap in optimizer steps (the 100 % run's
-  150 epochs).
+  150 epochs). Amended 2026-12-30, before any training (owner's ok): MACE counts patience in
+  epochs, so `patience`/`scheduler_patience` are 40/10 at 100 %, 80/20 at 50 % and 160/40 at
+  25 %, about the same number of steps; with 40/10 everywhere the small models could stop or
+  lower the learning rate earlier, which would inflate the gain from more data.
 - **M6. Gates at the label level, not against the AIMD.** Every AIMD trajectory was
   sampled at S0 (seeds, 400 K and biased runs at the seed FORCE_EVAL; the legacy Na at the
   paper-1 input), whose forces differ from R by 79–150 meV/Å (F1–F7, all atoms;
@@ -57,10 +63,12 @@ end, to be fixed before the round-1 MLMD; training does not need them.
   reported before round 1; the LES question (M1) gets its own rule then.
 
 ## Design
-- **Data:** `data/phase1-labels/` (`MANIFEST.json`, commit `daf93ea`): training side 1,056
-  frames (pool 865, transfer 191), test 228; Im (if M2): 120 training-side and 20 test
-  frames. Elements H, C, N, O, F, S, Na. Keys `REF_energy`, `REF_forces`, `REF_stress`;
-  `config_type` = source.
+- **Data:** `data/phase1-labels-v2/` (`MANIFEST.json`, commit `36dc319`): training side 1,061
+  frames (pool 870, transfer 191), test 230; `data/phase1-labels-im/` (commit `998f75c`): 120
+  training-side and 20 test frames. Split by `src/prep_train_data.py` (M3, M5): valid 114
+  frames (pool 94, transfer 20); train 1,067 (100 %), 537 (50 %), 272 (25 %), at 150, 298
+  and 587 epochs (79,950, 79,864 and 79,832 optimizer steps at batch 2). Elements H, C, N,
+  O, F, S, Na. Keys `REF_energy`, `REF_forces`, `REF_stress`; `config_type` = source.
 - **Test sets** (fixed in `docs/phase1-dataset.md`, never used for any choice): the test
   blocks of the 300 K and 400 K PROD (steps 8,100–10,000), run 1-4-T, the legacy Na test
   blocks, the Im test block.
@@ -112,9 +120,16 @@ end, to be fixed before the round-1 MLMD; training does not need them.
 - Im 1:4 as a round-1 state only if the gate picks Im (BRAINSTORM §7).
 
 ## How to run
-- Training: a prep script writes `runs/<name>/` (config with absolute data paths, job
-  script from `configs/machines/sdumont.yaml`, data and foundation checksums, commit), as
-  pb-mace's `prep_mace_train.py`. Submitting is ask-first.
+- Training data (neumann, clean tree): `python3 src/prep_train_data.py --check` prints the
+  split and checks the configs; `--out data/model0-train` writes the train and valid files
+  with `SHA256SUMS`.
+- Training (SDumont, clean tree): `python3 scripts/prep_mace_train.py
+  configs/mace/dmim_m0.yaml --partition sequana_gpu` (then `dmim_m0_f050.yaml`,
+  `dmim_m0_f025.yaml`) writes `runs/<name>/` (config with absolute data paths, job script
+  from `configs/machines/sdumont.yaml`, data and foundation checksums, commit). The script
+  and its test are verbatim copies of pb-mace's (last changed there in `1cb32a6`). It needs
+  `data/foundation/mace-mp-0b3-medium.model` with a `SHA256SUMS`, and `python.conda_sh` in
+  `sdumont.yaml`. Submitting is ask-first.
 - G3 single points on neumann: the label input, frames from `runs/phase1-labels/`.
 
 ## Results

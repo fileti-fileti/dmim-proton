@@ -367,3 +367,21 @@ index.
   1,284 frames (1,278 + 6 reused): pool 865, transfer 191, test 228 (the 7 failed: 5 pool,
   2 test). 29 files, read back by ASE 3.28 with the manifest checksums matching; on
   `seed-1-4/s000100` and `na-1-4/s005010`, −tr(`REF_stress`)/3 equals CP2K's `1/3 Trace`.
+- CG retest, second frame (job 4842, COMPLETED 2026-12-24): `na-1-1/s019013` converged in 14
+  outer iterations (65.5 core-h).
+- CG relabel (job 4865, n12 112 × 2, COMPLETED 0:0 2026-12-30, 4 h 17 min; run dir at
+  `998f75c`; 13 frames run, 2 reused from 4842). Method check passes: `na-1-1/s054628` and
+  `na-1-8/s016628` reproduce their DIIS labels (force RMSE 0.011 and 0.013 meV/Å, |ΔE| <
+  0.0001 meV/atom). All 13 relabelled frames converged (11–15 outer iterations) and are
+  accepted, none dropped: the 7 stalled within 0.6 MAD of their source medians; 5 of the 6
+  flagged 7.3–8.1 eV below their DIIS labels (force RMSE 121–188 meV/Å), now within 2.9 MAD:
+  their DIIS labels were on a wrong SCF state. `na-1-4/s005010` reproduces its DIIS label
+  (0.006 meV/Å) at +4.8 MAD: a true high-energy frame, accepted by the second clause.
+  Residual risk: a wrong state less than 4 MAD from the median passes the screen.
+- HFSI:Im 1:4 labels (jobs 4843–4849, COMPLETED 0:0, the last on 2026-12-25): 140 of 140
+  frames ended, none failed. Extracted 2026-12-30 at `998f75c` to `data/phase1-labels-im/`:
+  pool 70, transfer 50, test 20; largest energy deviation 2.4 MAD.
+- Extraction v2 (2026-12-30, `src/extract_labels.py --relabel` at `36dc319`,
+  `data/phase1-labels-v2/`): 1,291 frames, none failed: pool 870, transfer 191, test 230.
+  Against `data/phase1-labels/`: 7 new and 6 replaced frames (the 13), the other 1,278
+  identical. The Na test sets changed too (2 new, 2 replaced): tests read v2.
