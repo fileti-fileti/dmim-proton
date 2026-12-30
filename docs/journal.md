@@ -15,6 +15,31 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-30 — neumann — G3 δ scan: rule amended, prep and report scripts, job 4866 submitted
+- Goal: prepare and start the G3 single points (M8) while the training waits for SDumont.
+- Done:
+  - `df45d8a`: `src/prep_g3_scan.py` and its 6 tests; G3 amended in `docs/mlip-validation.md`
+    and `docs/claims.md` (ID-2).
+  - Job 4866 (`g3-scan`, n12 `EPYC_9734`, 112 × 2; run dir `runs/g3-delta-scan/` at
+    `df45d8a`; owner's ok): started 18:34, running at the end of the session.
+  - `05b75b2`: `src/g3_report.py` and its 9 tests: R profiles, G3 quantity, energy–force
+    check of the SCF state, export for `mace_eval_configs`, verdict from `MACE_energy`.
+  - Ledger: 0 rows added; 7 ended jobs outside the project skipped. Suite 293 OK on Python
+    3.6 (1 skipped).
+- Results: none yet. Frames picked by the M8 rule: `bias-1-4-T/s004700` (window 2.65 Å, R_NN
+  2.6499 Å) and `s000500` (2.85 Å, 2.8483 Å). First point (`w2.65/dm075`) ended in 539 s,
+  outer SCF converged; its energy was not read against anything.
+- Decisions (owner's ok, 2026-12-30, before any G3 point was run): δ range ±0.75 Å instead of
+  ±0.6 Å (22 points instead of 18), since ±0.6 Å stops at N–H 1.124 Å in the 2.85 Å frame,
+  short of the minimum; when the R profile has no barrier, the quantity is E(+0.75) −
+  E(−0.75). R decides which quantity is used, for R and for the model.
+- Problems:
+  - `src/g3_report.py` was not tested on a real `mace_eval_configs` output (none found under
+    `~/pb-mace`); it refuses a file without `frame` or `REF_energy`.
+  - Five older test files import `scripts/` through the path other tests set; run one by one
+    they need `PYTHONPATH=scripts:src:tests` (the whole suite passes as documented).
+- Next: read job 4866 with `python3 src/g3_report.py`; otherwise as the status block (Now).
+
 ## 2026-12-30 — neumann — CG relabel accepted; labels v2 and Im extracted; model 0 training data
 - Goal: finish the labelling (CG relabel, Im extraction), then prepare the model 0 training.
 - Done:

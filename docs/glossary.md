@@ -68,3 +68,4 @@ One line per term.
 - **Wrong SCF state**: a label that met EPS_SCF in a higher-energy SCF solution than another minimizer finds for the same input and geometry (slow OT DIIS NaFSI frames, 2026-12-24); its forces differ from the lower state's.
 - **Labels v2**: `data/phase1-labels-v2/`, the Phase 1 labels with the accepted CG labels in place (`src/extract_labels.py --relabel`); training and tests read it, not `data/phase1-labels/`.
 - **Valid block**: the validation frames of one label source: the last 10 % of its pool by step plus the transfer frames in that step range (M3, `src/prep_train_data.py`).
+- **G3 δ scan**: R single points of the two M8 frames with the H of the restrained pair moved along the N···N line, δ = −0.75 to +0.75 Å; the model must reproduce the barrier (`docs/mlip-validation.md`, ID-2; `src/prep_g3_scan.py`, `src/g3_report.py`).

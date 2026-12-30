@@ -163,8 +163,9 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   for training and tests; `data/phase1-labels-im/` 140 frames. Model 0 training data in
   `data/model0-train/` (train 1,067/537/272, valid 114; `src/prep_train_data.py`), configs
   `configs/mace/dmim_m0*.yaml`, run prep `scripts/prep_mace_train.py`; M5 patience amended
-  (`docs/mlip-validation.md`). Nothing trained; ID-1, ID-2 pending. n10 and n11 DOWN in
-  Slurm since 2026-12-26. `sdumont.yaml` still has `unknown` fields.
+  (`docs/mlip-validation.md`). Nothing trained; ID-1, ID-2 pending. G3 R single points
+  running (job 4866, n12, `runs/g3-delta-scan/`, 22 points; δ to ±0.75 Å, rule amended
+  2026-12-30). n10 and n11 DOWN in Slurm since 2026-12-26. `sdumont.yaml` still has `unknown` fields.
 - Now:
   - [laptop] Copy `data/model0-train/` (85 MB, `SHA256SUMS`) neumann → laptop → SDumont (one
     VPN at a time).
@@ -175,8 +176,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     `data/foundation/` with a `SHA256SUMS` (sha256 in `configs/mace/dmim_m0.yaml`).
   - [sdumont] Smoke run of `dmim_m0.yaml` (2 epochs, `sequana_gpu_dev`; ask first): memory and
     time per epoch; then model 0 and the learning curve (ID-1; ask first).
-  - [neumann] G3 δ-scan single points (M8, ~630 core-h): script for frames and inputs (v2
-    test frames of 1-4-T).
+  - [neumann] G3: when job 4866 ends, `python3 src/g3_report.py` (SCF check, R profiles),
+    then `--extxyz` for the model energies on SDumont; register the run dir (ask).
 - Later:
   - [any] Round-1 rules in `docs/mlip-validation.md` (states, 1:2 box, ensemble: ADR-0105
     NPT vs ADR-0107 NVT, U/T counts) before the round-1 MLMD.
@@ -188,7 +189,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - [neumann] [8] SI part 2 when a reader can take it; BRAINSTORM tags [Lit] -> [Full] in the
     remaining rows (diff first).
   - [any] `docs/references.bib` after a Crossref check ([4] volume/pages, [12], [13], [35]).
-  - [any] Trim `CLAUDE.md` to ~160 lines (diff first).
+  - [any] Trim `CLAUDE.md` to ~160 lines and drop "not cloned yet" (SDumont) in Project (diff
+    first).
 - Waiting on owner:
   - ORCA on neumann for the error bar (ADR-0108): version and install path.
   - n10 and n11 (and n01–n06, n08) DOWN, "Not responding": bring them back (admin)?
@@ -210,6 +212,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     foundation checkpoint on a seed geometry (uses allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-30, end-of-session commit on top of `95c9dea`
+- Last sync — neumann: 2026-12-30, end-of-session commit on top of `05b75b2`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->
