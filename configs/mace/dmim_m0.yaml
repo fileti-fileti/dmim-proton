@@ -1,0 +1,39 @@
+# dmim_m0: model 0 (ADR-0109; docs/mlip-validation.md, M1-M5), also the 100 % point of the
+# learning curve (claim ID-1). Values of pb-mace configs/mace/pb_mace_a3.yaml (A3); only
+# name, paths and data differ. Foundation sha256 (pb-mace docs/mace-v3.md):
+# 2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012
+# Paths under data/ are relative to the repo root; scripts/prep_mace_train.py writes absolute
+# paths into runs/<name>/config.yaml. Do not run mace_run_train on this file.
+model: "MACE"
+name: "dmim_m0"
+foundation_model: data/foundation/mace-mp-0b3-medium.model
+train_file: data/model0-train/train_f100.extxyz
+valid_file: data/model0-train/valid.extxyz
+energy_key: "REF_energy"
+forces_key: "REF_forces"
+E0s: "estimated"
+multiheads_finetuning: False
+loss: "weighted"
+energy_weight: 1.0
+forces_weight: 100.0
+stress_weight: 0.0
+lr: 0.0002
+batch_size: 2
+valid_batch_size: 2
+max_num_epochs: 150
+patience: 40
+scheduler_patience: 10
+seed: 1
+r_max: 6.0
+ema: true
+ema_decay: 0.99
+amsgrad: true
+default_dtype: float64
+device: cuda
+enable_cueq: False
+model_dir: MACE_models
+log_dir: MACE_models
+results_dir: MACE_models
+checkpoints_dir: MACE_models
+save_all_checkpoints: False
+restart_latest: true

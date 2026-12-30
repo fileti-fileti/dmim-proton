@@ -1,0 +1,37 @@
+# dmim_m0_f050: learning curve, 50 % of the training frames (docs/mlip-validation.md, M5; claim
+# ID-1). dmim_m0.yaml with another train_file, the epochs that fit in the same optimizer
+# steps, and patience and scheduler_patience x2 (counted in epochs), for about the same
+# number of steps (src/prep_train_data.py --check verifies them).
+model: "MACE"
+name: "dmim_m0_f050"
+foundation_model: data/foundation/mace-mp-0b3-medium.model
+train_file: data/model0-train/train_f050.extxyz
+valid_file: data/model0-train/valid.extxyz
+energy_key: "REF_energy"
+forces_key: "REF_forces"
+E0s: "estimated"
+multiheads_finetuning: False
+loss: "weighted"
+energy_weight: 1.0
+forces_weight: 100.0
+stress_weight: 0.0
+lr: 0.0002
+batch_size: 2
+valid_batch_size: 2
+max_num_epochs: 298
+patience: 80
+scheduler_patience: 20
+seed: 1
+r_max: 6.0
+ema: true
+ema_decay: 0.99
+amsgrad: true
+default_dtype: float64
+device: cuda
+enable_cueq: False
+model_dir: MACE_models
+log_dir: MACE_models
+results_dir: MACE_models
+checkpoints_dir: MACE_models
+save_all_checkpoints: False
+restart_latest: true
