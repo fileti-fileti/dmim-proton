@@ -39,6 +39,8 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Numbers: pending
 - Reading: pending
 - Limits: the thresholds are proposals [Inf], not measured references; RDF, CN and F(δ)
-  against AIMD are reported only, since every AIMD was sampled at S0 (M6).
+  against AIMD are reported only, since every AIMD was sampled at S0 (M6). G3 at 2.65 Å:
+  R has no barrier, so the quantity is E(+0.75) − E(−0.75), and +0.75 Å is on the
+  repulsive wall (N–H ~0.95 Å): it tests the wall more than the transfer.
 - Evidence: pending
 - Method: `docs/mlip-validation.md`. Jobs: pending. Cost: pending

@@ -28,6 +28,6 @@ modules:
   gromacs: unknown
   lammps: unknown     # TODO(owner): LAMMPS+MACE build
 python:
-  conda_sh: unknown   # TODO(owner)
+  conda_sh: /scratch/acmes/eudes.fileti3/miniconda3/etc/profile.d/conda.sh   # from pb-mace's sdumont.yaml
   envs:
     - /scratch/acmes/eudes.fileti3/projects/shared/envs/mace_env   # owner-reported; untouchable
