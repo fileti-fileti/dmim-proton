@@ -160,8 +160,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-31 — sdumont
-- State: model 0 = job 11804050 (`runs/dmim_m0-r2`, `sequana_gpu_long`, at `51541f9`), pending;
-  its first run (11804039) FAILED, out of GPU memory by fragmentation. 50 % (11804040) and 25 %
+- State: model 0 = job 11804050 (`runs/dmim_m0-r2`, `sequana_gpu_long`, at `51541f9`), running
+  since 2026-12-31 07:49; its first run (11804039) FAILED, out of GPU memory by fragmentation. 50 % (11804040) and 25 %
   (11804041) running at `dd140b4` without the fix, same risk. Smoke 11804032 OK. Data and foundation in `data/`, checksums OK; test sets not on
   SDumont. ID-1, ID-2 pending. ADR-0110 (empirical first) and ADR-0111 (round 1: NVT, two
   volumes, 2 × 100 ps) accepted; round-1 rules in `docs/mlip-validation.md`. n10 and n11 DOWN
@@ -212,5 +212,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
-- Last sync — sdumont: 2026-12-31, end-of-session commit on top of `51541f9`
+- Last sync — sdumont: 2026-12-31, end-of-session commit on top of `970a3e1`
 <!-- END STATUS -->
