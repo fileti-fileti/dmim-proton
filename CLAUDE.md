@@ -212,6 +212,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     foundation checkpoint on a seed geometry (uses allocation)?
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
-- Last sync — neumann: 2026-12-31, end-of-session commit on top of `4b08746`
+- Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
 - Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
 <!-- END STATUS -->

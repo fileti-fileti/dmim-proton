@@ -15,6 +15,28 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-31 — neumann — SDumont training steps documented; job path fix; smoke at 1 epoch
+- Goal: check that everything the training needs can be read from the repo on SDumont.
+- Done:
+  - `a22aabf`: "How to run" of `docs/mlip-validation.md` holds the four training steps with their
+    commands (data check, foundation, smoke, full runs), what to read from the smoke, the
+    expected times and the MACE version; `scripts/prep_mace_train.py` writes the store path
+    of `runs/` into the job (new test; no longer a verbatim copy of pb-mace's).
+  - Suite 294 OK, run by file in parallel. In a scratch clone, the prep of the smoke and of
+    the three full runs worked with the real data and a stand-in foundation file; nothing was
+    tested on SDumont.
+  - Ledger: 0 rows added; 11 ended jobs outside the project skipped.
+- Results: none.
+- Decisions (owner's ok, 2026-12-31): smoke at 1 epoch, replacing the 2 epochs of the entry
+  below: the job keeps 5 of the 20 min of `sequana_gpu_dev`, setup took ~7.5 min in pb-mace,
+  so 2 epochs of the 25 % set would need ~14.8 of 15 min [Inf].
+- Problems:
+  - The job script used the clone path; `sdumont.yaml` puts the clone in `/prj`, which SDumont
+    compute nodes may not mount (pb-mace ADR-0014, not verified). Fixed by the store path.
+  - Open risk: batches of up to 1,120 atoms, against ~385 on average in pb-mace A3 on the
+    same V100 32 GB; the smoke shows whether memory suffices.
+- Next: as the status block (Now); next task on the laptop (data copy).
+
 ## 2026-12-31 — neumann — G3 R profiles read and registered; what model 0 training still needs
 - Goal: session recap; close the DFT side of G3; list what is missing before the training.
 - Done:
