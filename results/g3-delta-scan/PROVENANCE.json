@@ -1,0 +1,679 @@
+{
+  "name": "g3-delta-scan",
+  "registered_at": "2026-12-31T09:34:49+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "6f0dc329f6d7ac3aaa57618f91cba00d508f2e82",
+  "source_dir": "/home/eudes/dmim-proton-store/runs/g3-delta-scan",
+  "patterns": [
+    "RUN_INFO.json",
+    "job-n12.sh",
+    "chunks/*.txt",
+    "slurm-g3-scan-4866.*",
+    "g3-report.txt",
+    "w2.*/*/label.inp",
+    "w2.*/*/coords.inc",
+    "w2.*/*/cell.inc",
+    "w2.*/*/label.out"
+  ],
+  "files": [
+    {
+      "path": "RUN_INFO.json",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/RUN_INFO.json",
+      "sha256": "1a719a4f023f80f167a6bf36fd0ed45e8257b66f7db4e8b42bec3d531540472c",
+      "bytes": 8787,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "chunks/g3.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/chunks/g3.txt",
+      "sha256": "b22be0dc85f15b58328cf940f3909c7818547923428fcb178ab011f4f94eba3b",
+      "bytes": 264,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "g3-report.txt",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/g3-report.txt",
+      "sha256": "9c3d6672c1a8346190454e16d48e98ad9d358da8f10259ed3f5f3a9ab7392d9c",
+      "bytes": 1589,
+      "source_mtime": "2026-12-31T09:34:48+00:00"
+    },
+    {
+      "path": "job-n12.sh",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/job-n12.sh",
+      "sha256": "aa93e53549101d58829b6db970360822f71cc380c572e9c4dbe84667c8b69765",
+      "bytes": 1784,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "slurm-g3-scan-4866.err",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/slurm-g3-scan-4866.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "source_mtime": "2026-12-30T21:34:41+00:00"
+    },
+    {
+      "path": "slurm-g3-scan-4866.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/slurm-g3-scan-4866.out",
+      "sha256": "5f54564a51ded31a6c48688556a96871fd0dceba4470be007e84bc654ef63d15",
+      "bytes": 1352,
+      "source_mtime": "2026-12-31T01:10:53+00:00"
+    },
+    {
+      "path": "w2.65/dm015/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm015/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm015/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm015/coords.inc",
+      "sha256": "779f10fe7707caf3b161d2149177be61e9ff5035b9c9950d694591d87064100f",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm015/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm015/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm015/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm015/label.out",
+      "sha256": "69b3c9345d939f2222390f789d7e585540035c15e34f88dedc89b4000b06317e",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T22:19:47+00:00"
+    },
+    {
+      "path": "w2.65/dm030/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm030/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm030/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm030/coords.inc",
+      "sha256": "2a1b3517466db8fa7b32adce08f5d7e0e4843681ee8bc81b044f45a299e05157",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm030/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm030/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm030/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm030/label.out",
+      "sha256": "fd37b1231b60e8cbe002067e5275ac1d0080d0a9166e48a00334d746a03fe270",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T22:10:49+00:00"
+    },
+    {
+      "path": "w2.65/dm045/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm045/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm045/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm045/coords.inc",
+      "sha256": "9eb1889bec83d22a532355db4cc5afaf9c9d62d4c941f846d11b1ef4e5ad8135",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm045/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm045/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm045/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm045/label.out",
+      "sha256": "a69ebd1d016c089eb6f278f2e84dd66af71e37741b72d7ecaea13555c5dbe8a9",
+      "bytes": 175118,
+      "source_mtime": "2026-12-30T22:01:51+00:00"
+    },
+    {
+      "path": "w2.65/dm060/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm060/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm060/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm060/coords.inc",
+      "sha256": "1b691f165f1a31849e81f32ccb1c94f50cc2afac7ac3ef3fbe82fbb815e36a7d",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm060/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm060/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm060/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm060/label.out",
+      "sha256": "471dd396419f2785d351231869c5a42a876716010b34aab2c83074312f045e8d",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T21:52:49+00:00"
+    },
+    {
+      "path": "w2.65/dm075/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm075/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm075/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm075/coords.inc",
+      "sha256": "efd22b276c967bc07ce90d26530992b50a5775059633879fa92525ba70338b75",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm075/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm075/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dm075/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dm075/label.out",
+      "sha256": "11c9a4f316590554cfcaeb066d2c7fc3dfd6db6a4a9d41bd1b968ea4e3b9e94f",
+      "bytes": 175118,
+      "source_mtime": "2026-12-30T21:43:44+00:00"
+    },
+    {
+      "path": "w2.65/dp000/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp000/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp000/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp000/coords.inc",
+      "sha256": "eb144cef9f79ef132bba2e3879bd8e83a9bf203eb9ce8c48225a476e0d0dbf11",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp000/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp000/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp000/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp000/label.out",
+      "sha256": "e6a31b247cb90133bd049d2293afc184f2a6ba087d650ebac9e50fde25130f32",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T22:28:45+00:00"
+    },
+    {
+      "path": "w2.65/dp015/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp015/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp015/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp015/coords.inc",
+      "sha256": "d79916a0dc547a0ea2f9f167c8fb362e780961e29965eb0aaad5e092a7f1cbc5",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp015/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp015/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp015/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp015/label.out",
+      "sha256": "2a710d79cb5a83725aa01055c20d080fa42a1d34498153e1d3c3a70d70008923",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T22:37:44+00:00"
+    },
+    {
+      "path": "w2.65/dp030/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp030/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp030/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp030/coords.inc",
+      "sha256": "074473ede84d39e44960939da7290b191ff74114b6da5edded1f6a05a3319339",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp030/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp030/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp030/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp030/label.out",
+      "sha256": "a0dea40595c7110f8174cb4702893fca8b773ae029e008b477bb62bae8b59263",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T22:46:44+00:00"
+    },
+    {
+      "path": "w2.65/dp045/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp045/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp045/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp045/coords.inc",
+      "sha256": "cec92bbeb03181f9d05e1beaa0d8c3d0b4e5ee4c604096332847c6bac13002ae",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp045/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp045/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp045/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp045/label.out",
+      "sha256": "ee1be9a4df24f7618b4e6f85ad5036df4b50cfa970dbb817a4d4e10a59a26d8a",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T22:55:52+00:00"
+    },
+    {
+      "path": "w2.65/dp060/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp060/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp060/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp060/coords.inc",
+      "sha256": "a1fb35515d7be98a8aacea6d727395f73071d694074223bd74260dd7ae8bbfbe",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp060/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp060/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp060/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp060/label.out",
+      "sha256": "b5cc1260bca809e8430cbc70c76e0f66c334b6dcc14116d07aded7b3153a1665",
+      "bytes": 175118,
+      "source_mtime": "2026-12-30T23:05:06+00:00"
+    },
+    {
+      "path": "w2.65/dp075/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp075/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp075/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp075/coords.inc",
+      "sha256": "5e0d6854d8a8580c9b4676ad151c451e92faebf05b867ade683be4921542874d",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp075/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp075/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.65/dp075/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.65/dp075/label.out",
+      "sha256": "a1a86747c98951fc92acd723c540a9b8ecca07dc6fb1d18a1ad7fa1cb5b6a86c",
+      "bytes": 175199,
+      "source_mtime": "2026-12-30T23:14:23+00:00"
+    },
+    {
+      "path": "w2.85/dm015/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm015/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm015/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm015/coords.inc",
+      "sha256": "456bb758921216899468fff1a1f9d81cc6f52b1f331202e1ebac311b1cb2be3d",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm015/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm015/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm015/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm015/label.out",
+      "sha256": "74cf5e384259c7b1039fa48e9b58ca4296ac5e125c95a99aedd0d020eaef693c",
+      "bytes": 177577,
+      "source_mtime": "2026-12-31T00:04:33+00:00"
+    },
+    {
+      "path": "w2.85/dm030/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm030/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm030/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm030/coords.inc",
+      "sha256": "8aa0c6e8649e2a56959dde413cb0d5855e7e0d35883488bdfc9b733c6762d273",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm030/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm030/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm030/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm030/label.out",
+      "sha256": "8d7b7c00869daeff4a058c88c237ca786c994e5c356c25eeff2288e80ed9724d",
+      "bytes": 177496,
+      "source_mtime": "2026-12-30T23:54:37+00:00"
+    },
+    {
+      "path": "w2.85/dm045/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm045/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm045/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm045/coords.inc",
+      "sha256": "50b2edf7e4cee0064fca9f6595c9835dd095ccb15a92e657471264e398be6cc0",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm045/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm045/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm045/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm045/label.out",
+      "sha256": "2b72fa703d2efe920a7292d50bdad242614369eddfffc424c06bde3419f9eca9",
+      "bytes": 177496,
+      "source_mtime": "2026-12-30T23:44:40+00:00"
+    },
+    {
+      "path": "w2.85/dm060/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm060/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm060/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm060/coords.inc",
+      "sha256": "f5ebaaf4799bcaa8667d5b36e63fca5af0630c86e1b256f608255a51a9d7ced7",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm060/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm060/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm060/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm060/label.out",
+      "sha256": "3b4b252411e50c0eb5644fc7383067e24be6ccfaaa8852ba2d8e3737de3d3540",
+      "bytes": 177496,
+      "source_mtime": "2026-12-30T23:34:34+00:00"
+    },
+    {
+      "path": "w2.85/dm075/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm075/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm075/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm075/coords.inc",
+      "sha256": "a7f7246ed8b4d75ea088bba8693209eecc7b2c77aa60306476f73ef88b04b813",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm075/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm075/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dm075/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dm075/label.out",
+      "sha256": "f64ed586dc59879c806ba1493637f19c9556801a606153104ede4ce1889216d6",
+      "bytes": 177496,
+      "source_mtime": "2026-12-30T23:24:28+00:00"
+    },
+    {
+      "path": "w2.85/dp000/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp000/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp000/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp000/coords.inc",
+      "sha256": "221fc717def08c823fe91a6875de1ec7dce1dbd1a985b304c5f7ff1bf0dfd04a",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp000/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp000/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp000/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp000/label.out",
+      "sha256": "29c8057f7c16255b22a3cb57788f97138c30a2d4e04929f7ece316ad32b711f3",
+      "bytes": 177658,
+      "source_mtime": "2026-12-31T00:14:35+00:00"
+    },
+    {
+      "path": "w2.85/dp015/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp015/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp015/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp015/coords.inc",
+      "sha256": "0fb56b9970d9f2b479c29089d2a9b17b16cf946e446e0aa0de82255201225e04",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp015/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp015/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp015/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp015/label.out",
+      "sha256": "8ff6e26aa1efcc8ff2c46a135d97402cd586c310bd0a99fa77c5441e0c83a01b",
+      "bytes": 177739,
+      "source_mtime": "2026-12-31T00:24:52+00:00"
+    },
+    {
+      "path": "w2.85/dp030/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp030/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp030/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp030/coords.inc",
+      "sha256": "8c6e7e6381972cdefa8576bf82babd0cd8c05f7f8784f8ad7b604de2a34dce89",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp030/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp030/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp030/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp030/label.out",
+      "sha256": "eb22668a3256b524411a63a0092343857ec107ce6177378ccd1c262e87cae347",
+      "bytes": 177982,
+      "source_mtime": "2026-12-31T00:35:32+00:00"
+    },
+    {
+      "path": "w2.85/dp045/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp045/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp045/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp045/coords.inc",
+      "sha256": "29bbed2a1ce23d53457ac5da5b95c81536220718faf1af5760a38a48fb1f7991",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp045/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp045/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp045/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp045/label.out",
+      "sha256": "9c3a88044d8f027455f45c1d8343c802da0c5381664d3d7898263d58b41bc0f7",
+      "bytes": 178306,
+      "source_mtime": "2026-12-31T00:46:44+00:00"
+    },
+    {
+      "path": "w2.85/dp060/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp060/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp060/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp060/coords.inc",
+      "sha256": "cc8a8ac62879192ab59556eec548da401c0999c95c3f28095f65ec9c3e3a36af",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp060/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp060/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp060/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp060/label.out",
+      "sha256": "fe457a53ce1a48e02758cd651219a22ad1b731625d76f6dc366dbb20ac3e39c9",
+      "bytes": 178468,
+      "source_mtime": "2026-12-31T00:58:24+00:00"
+    },
+    {
+      "path": "w2.85/dp075/cell.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp075/cell.inc",
+      "sha256": "17ee664a3a9f362c847567bebd17d85562986473862dae41b5bd14c2b35c824b",
+      "bytes": 28,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp075/coords.inc",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp075/coords.inc",
+      "sha256": "fed60b1ae231592db9e0b5661ec00937b9c68b22f63fabe66fae2062fe41998a",
+      "bytes": 31360,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp075/label.inp",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp075/label.inp",
+      "sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+      "bytes": 2227,
+      "source_mtime": "2026-12-30T21:34:40+00:00"
+    },
+    {
+      "path": "w2.85/dp075/label.out",
+      "source": "/home/eudes/dmim-proton-store/runs/g3-delta-scan/w2.85/dp075/label.out",
+      "sha256": "d8505c0d514aa5aa9cae2bb7df925944571b66549d05441583af3de8d8e3dc16",
+      "bytes": 180765,
+      "source_mtime": "2026-12-31T01:10:52+00:00"
+    }
+  ]
+}

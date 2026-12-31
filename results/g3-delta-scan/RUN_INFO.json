@@ -1,0 +1,298 @@
+{
+ "commit": "df45d8a070ca854652bde810a7be353fb78bb0f8",
+ "created": "2026-12-30T18:34:40",
+ "machine": "neumann",
+ "cp2k_module": "cp2k/2024.1-gcc-12.2.0-iy4ur5k",
+ "doc": "docs/mlip-validation.md",
+ "source_runs": "/home/eudes/dmim-proton/runs/phase1-labels",
+ "label_input": "inputs/labels/label_hplus.inp",
+ "label_input_sha256": "e189cd96c7c7be449f760beb7bd88313f0f3cf79ca21bac94a92d321aea877c0",
+ "step_A": 0.15,
+ "half_points": 5,
+ "scans": [
+  {
+   "window_A": 2.65,
+   "frame": "bias-1-4-T/s004700",
+   "frame_coords_sha256": "93121c18401be860bc6c4dac04794f1c2138a06c8e8e6b49bbee4aea15b5c535",
+   "donor_N": 17,
+   "H": 558,
+   "acceptor_N": 287,
+   "frame_geometry_A": {
+    "R_NN": 2.649903335064131,
+    "d_DH": 1.1405752437121368,
+    "d_AH": 1.5358391058366114,
+    "delta": -0.3952638621244746
+   },
+   "points": [
+    {
+     "name": "dm075",
+     "delta_A": -0.75,
+     "d_DH_A": 0.9499516675320654,
+     "d_AH_A": 1.6999516675320656,
+     "closest_other_A": 2.030633313779657,
+     "closest_other": "C18",
+     "dir": "w2.65/dm075",
+     "coords_sha256": "efd22b276c967bc07ce90d26530992b50a5775059633879fa92525ba70338b75"
+    },
+    {
+     "name": "dm060",
+     "delta_A": -0.6,
+     "d_DH_A": 1.0249516675320651,
+     "d_AH_A": 1.6249516675320659,
+     "closest_other_A": 2.0921687290635047,
+     "closest_other": "C18",
+     "dir": "w2.65/dm060",
+     "coords_sha256": "1b691f165f1a31849e81f32ccb1c94f50cc2afac7ac3ef3fbe82fbb815e36a7d"
+    },
+    {
+     "name": "dm045",
+     "delta_A": -0.45,
+     "d_DH_A": 1.0999516675320646,
+     "d_AH_A": 1.5499516675320661,
+     "closest_other_A": 2.154557570990074,
+     "closest_other": "C18",
+     "dir": "w2.65/dm045",
+     "coords_sha256": "9eb1889bec83d22a532355db4cc5afaf9c9d62d4c941f846d11b1ef4e5ad8135"
+    },
+    {
+     "name": "dm030",
+     "delta_A": -0.3,
+     "d_DH_A": 1.1749516675320655,
+     "d_AH_A": 1.4749516675320653,
+     "closest_other_A": 2.2177278152537343,
+     "closest_other": "C18",
+     "dir": "w2.65/dm030",
+     "coords_sha256": "2a1b3517466db8fa7b32adce08f5d7e0e4843681ee8bc81b044f45a299e05157"
+    },
+    {
+     "name": "dm015",
+     "delta_A": -0.15,
+     "d_DH_A": 1.2499516675320652,
+     "d_AH_A": 1.3999516675320658,
+     "closest_other_A": 2.281614559558548,
+     "closest_other": "C18",
+     "dir": "w2.65/dm015",
+     "coords_sha256": "779f10fe7707caf3b161d2149177be61e9ff5035b9c9950d694591d87064100f"
+    },
+    {
+     "name": "dp000",
+     "delta_A": 0.0,
+     "d_DH_A": 1.3249516675320654,
+     "d_AH_A": 1.3249516675320654,
+     "closest_other_A": 2.2549894072542793,
+     "closest_other": "C290",
+     "dir": "w2.65/dp000",
+     "coords_sha256": "eb144cef9f79ef132bba2e3879bd8e83a9bf203eb9ce8c48225a476e0d0dbf11"
+    },
+    {
+     "name": "dp015",
+     "delta_A": 0.15,
+     "d_DH_A": 1.3999516675320658,
+     "d_AH_A": 1.2499516675320652,
+     "closest_other_A": 2.1946342425425254,
+     "closest_other": "C290",
+     "dir": "w2.65/dp015",
+     "coords_sha256": "d79916a0dc547a0ea2f9f167c8fb362e780961e29965eb0aaad5e092a7f1cbc5"
+    },
+    {
+     "name": "dp030",
+     "delta_A": 0.3,
+     "d_DH_A": 1.4749516675320653,
+     "d_AH_A": 1.1749516675320655,
+     "closest_other_A": 2.1352076456989866,
+     "closest_other": "C290",
+     "dir": "w2.65/dp030",
+     "coords_sha256": "074473ede84d39e44960939da7290b191ff74114b6da5edded1f6a05a3319339"
+    },
+    {
+     "name": "dp045",
+     "delta_A": 0.45,
+     "d_DH_A": 1.549951667532065,
+     "d_AH_A": 1.099951667532066,
+     "closest_other_A": 2.0767893301831584,
+     "closest_other": "C290",
+     "dir": "w2.65/dp045",
+     "coords_sha256": "cec92bbeb03181f9d05e1beaa0d8c3d0b4e5ee4c604096332847c6bac13002ae"
+    },
+    {
+     "name": "dp060",
+     "delta_A": 0.6,
+     "d_DH_A": 1.6249516675320659,
+     "d_AH_A": 1.0249516675320651,
+     "closest_other_A": 2.0194667993492277,
+     "closest_other": "C290",
+     "dir": "w2.65/dp060",
+     "coords_sha256": "a1fb35515d7be98a8aacea6d727395f73071d694074223bd74260dd7ae8bbfbe"
+    },
+    {
+     "name": "dp075",
+     "delta_A": 0.75,
+     "d_DH_A": 1.6999516675320656,
+     "d_AH_A": 0.9499516675320654,
+     "closest_other_A": 1.9633360347594642,
+     "closest_other": "C290",
+     "dir": "w2.65/dp075",
+     "coords_sha256": "5e0d6854d8a8580c9b4676ad151c451e92faebf05b867ade683be4921542874d"
+    }
+   ]
+  },
+  {
+   "window_A": 2.85,
+   "frame": "bias-1-4-T/s000500",
+   "frame_coords_sha256": "8ab24b6d339e0178f292f3c1b08e528a97a07ef9c6c55e93e9af224fb567376a",
+   "donor_N": 407,
+   "H": 557,
+   "acceptor_N": 377,
+   "frame_geometry_A": {
+    "R_NN": 2.8483167745277203,
+    "d_DH": 1.1282981894011874,
+    "d_AH": 1.7320921351284988,
+    "delta": -0.6037939457273114
+   },
+   "points": [
+    {
+     "name": "dm075",
+     "delta_A": -0.75,
+     "d_DH_A": 1.0491583872638606,
+     "d_AH_A": 1.79915838726386,
+     "closest_other_A": 2.1232585616942177,
+     "closest_other": "C410",
+     "dir": "w2.85/dm075",
+     "coords_sha256": "a7f7246ed8b4d75ea088bba8693209eecc7b2c77aa60306476f73ef88b04b813"
+    },
+    {
+     "name": "dm060",
+     "delta_A": -0.6,
+     "d_DH_A": 1.1241583872638596,
+     "d_AH_A": 1.7241583872638608,
+     "closest_other_A": 2.1862821397309258,
+     "closest_other": "C410",
+     "dir": "w2.85/dm060",
+     "coords_sha256": "f5ebaaf4799bcaa8667d5b36e63fca5af0630c86e1b256f608255a51a9d7ced7"
+    },
+    {
+     "name": "dm045",
+     "delta_A": -0.45,
+     "d_DH_A": 1.1991583872638603,
+     "d_AH_A": 1.6491583872638602,
+     "closest_other_A": 2.250040503903225,
+     "closest_other": "C410",
+     "dir": "w2.85/dm045",
+     "coords_sha256": "50b2edf7e4cee0064fca9f6595c9835dd095ccb15a92e657471264e398be6cc0"
+    },
+    {
+     "name": "dm030",
+     "delta_A": -0.3,
+     "d_DH_A": 1.2741583872638604,
+     "d_AH_A": 1.57415838726386,
+     "closest_other_A": 2.3144729300434084,
+     "closest_other": "C410",
+     "dir": "w2.85/dm030",
+     "coords_sha256": "8aa0c6e8649e2a56959dde413cb0d5855e7e0d35883488bdfc9b733c6762d273"
+    },
+    {
+     "name": "dm015",
+     "delta_A": -0.15,
+     "d_DH_A": 1.3491583872638597,
+     "d_AH_A": 1.4991583872638605,
+     "closest_other_A": 2.379524662322784,
+     "closest_other": "C410",
+     "dir": "w2.85/dm015",
+     "coords_sha256": "456bb758921216899468fff1a1f9d81cc6f52b1f331202e1ebac311b1cb2be3d"
+    },
+    {
+     "name": "dp000",
+     "delta_A": 0.0,
+     "d_DH_A": 1.4241583872638612,
+     "d_AH_A": 1.4241583872638592,
+     "closest_other_A": 2.412272449935537,
+     "closest_other": "C380",
+     "dir": "w2.85/dp000",
+     "coords_sha256": "221fc717def08c823fe91a6875de1ec7dce1dbd1a985b304c5f7ff1bf0dfd04a"
+    },
+    {
+     "name": "dp015",
+     "delta_A": 0.15,
+     "d_DH_A": 1.4991583872638605,
+     "d_AH_A": 1.3491583872638597,
+     "closest_other_A": 2.3465242715012966,
+     "closest_other": "C380",
+     "dir": "w2.85/dp015",
+     "coords_sha256": "0fb56b9970d9f2b479c29089d2a9b17b16cf946e446e0aa0de82255201225e04"
+    },
+    {
+     "name": "dp030",
+     "delta_A": 0.3,
+     "d_DH_A": 1.57415838726386,
+     "d_AH_A": 1.2741583872638604,
+     "closest_other_A": 2.2813469575606824,
+     "closest_other": "C380",
+     "dir": "w2.85/dp030",
+     "coords_sha256": "8c6e7e6381972cdefa8576bf82babd0cd8c05f7f8784f8ad7b604de2a34dce89"
+    },
+    {
+     "name": "dp045",
+     "delta_A": 0.45,
+     "d_DH_A": 1.6491583872638602,
+     "d_AH_A": 1.1991583872638603,
+     "closest_other_A": 2.2167908617634806,
+     "closest_other": "C380",
+     "dir": "w2.85/dp045",
+     "coords_sha256": "29bbed2a1ce23d53457ac5da5b95c81536220718faf1af5760a38a48fb1f7991"
+    },
+    {
+     "name": "dp060",
+     "delta_A": 0.6,
+     "d_DH_A": 1.7241583872638608,
+     "d_AH_A": 1.1241583872638596,
+     "closest_other_A": 2.1529118674076653,
+     "closest_other": "C380",
+     "dir": "w2.85/dp060",
+     "coords_sha256": "cc8a8ac62879192ab59556eec548da401c0999c95c3f28095f65ec9c3e3a36af"
+    },
+    {
+     "name": "dp075",
+     "delta_A": 0.75,
+     "d_DH_A": 1.79915838726386,
+     "d_AH_A": 1.0491583872638606,
+     "closest_other_A": 2.089772067200501,
+     "closest_other": "C380",
+     "dir": "w2.85/dp075",
+     "coords_sha256": "fed60b1ae231592db9e0b5661ec00937b9c68b22f63fabe66fae2062fe41998a"
+    }
+   ]
+  }
+ ],
+ "chunk": [
+  "w2.65/dm075",
+  "w2.65/dm060",
+  "w2.65/dm045",
+  "w2.65/dm030",
+  "w2.65/dm015",
+  "w2.65/dp000",
+  "w2.65/dp015",
+  "w2.65/dp030",
+  "w2.65/dp045",
+  "w2.65/dp060",
+  "w2.65/dp075",
+  "w2.85/dm075",
+  "w2.85/dm060",
+  "w2.85/dm045",
+  "w2.85/dm030",
+  "w2.85/dm015",
+  "w2.85/dp000",
+  "w2.85/dp015",
+  "w2.85/dp030",
+  "w2.85/dp045",
+  "w2.85/dp060",
+  "w2.85/dp075"
+ ],
+ "job": {
+  "file": "job-n12.sh",
+  "node": "n12",
+  "partition": "EPYC_9734",
+  "layout": "112 MPI x 2 threads",
+  "cpus": 224,
+  "sha256": "aa93e53549101d58829b6db970360822f71cc380c572e9c4dbe84667c8b69765"
+ }
+}
