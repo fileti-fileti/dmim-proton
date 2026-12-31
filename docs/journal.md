@@ -15,6 +15,37 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-31 — neumann — G3 R profiles read and registered; what model 0 training still needs
+- Goal: session recap; close the DFT side of G3; list what is missing before the training.
+- Done:
+  - Job 4866 (`g3-scan`, n12, 112 × 2): COMPLETED 0:0, 2026-12-30 18:34–22:10, 22 of 22
+    points, 807.1467 core-h.
+  - `data/g3-delta-scan/g3_points.extxyz` (22 points with the R labels, 1.1 MB,
+    `SHA256SUMS`), for the model energies on SDumont.
+  - `ce5c529`: `results/g3-delta-scan/` (94 files, `--check` OK), with inputs, coordinates
+    and `label.out`, so that `src/g3_report.py --run results/g3-delta-scan --model FILE`
+    runs on a clone without `runs/`. The report from the registered copy is identical.
+  - `4b08746`: `python.conda_sh` in `configs/machines/sdumont.yaml` (value of pb-mace's
+    YAML); one line in the Limits of ID-2.
+  - Ledger: 1 row (4866); 11 ended jobs outside the project skipped.
+- Results (`results/g3-delta-scan/g3-report.txt`; R side of G3 only, ID-2 stays pending):
+  - 2.65 Å frame: no barrier in R; quantity E(+0.75) − E(−0.75) = 11.279 kcal/mol.
+  - 2.85 Å frame: barrier 6.371 kcal/mol.
+  - Outer SCF converged in every point; energy–force mismatch ≤ 0.278 kcal/mol per step
+    (warning at 2.0), so no sign of a wrong SCF state.
+- Decisions (owner's ok, 2026-12-31):
+  - Smoke run with `dmim_m0_f025.yaml` instead of `dmim_m0.yaml`: 2 epochs of the 100 % set
+    need ~22 min [Inf], above the 20 min of `sequana_gpu_dev`; the 25 % set needs ~7 min
+    plus setup, with the same batch size and largest frame (560 atoms).
+  - G3 limit in ID-2: at 2.65 Å the +0.75 Å point is on the repulsive wall (N–H ~0.95 Å).
+    The rule is unchanged.
+- Problems:
+  - Training time is only an estimate [Inf]: pb-mace A3's 10.10 min per epoch scaled by the
+    atom count (train + valid) gives ~28, ~31 and ~36 h for the 100, 50 and 25 % models at
+    the epoch cap; the smoke run measures it.
+  - n10 and n11 still DOWN; no project job is ready for the 224 idle CPUs of n12.
+- Next: as the status block (Now).
+
 ## 2026-12-30 — neumann — G3 δ scan: rule amended, prep and report scripts, job 4866 submitted
 - Goal: prepare and start the G3 single points (M8) while the training waits for SDumont.
 - Done:

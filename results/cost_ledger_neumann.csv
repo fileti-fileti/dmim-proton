@@ -173,3 +173,4 @@ neumann,4847,lab-im-1-4-05,batch,COMPLETED,0:0,2026-12-24T16:57:48,2026-12-25T00
 neumann,4848,lab-im-1-4-06,batch,COMPLETED,0:0,2026-12-24T16:08:11,2026-12-24T23:17:26,25755,96,n11,/home/eudes/dmim-proton-store/runs/phase1-labels-im,686.8000,core-hours,2026-12-30T21:22:17+00:00
 neumann,4849,lab-im-1-4-07,batch,COMPLETED,0:0,2026-12-25T03:25:19,2026-12-25T11:18:26,28387,128,n09,/home/eudes/dmim-proton-store/runs/phase1-labels-im,1009.3156,core-hours,2026-12-30T21:22:17+00:00
 neumann,4865,lab-na-cg,EPYC_9734,COMPLETED,0:0,2026-12-30T07:02:50,2026-12-30T11:19:40,15410,224,n12,/home/eudes/dmim-proton-store/runs/phase1-labels-na-cg,958.8444,core-hours,2026-12-30T21:22:17+00:00
+neumann,4866,g3-scan,EPYC_9734,COMPLETED,0:0,2026-12-30T18:34:41,2026-12-30T22:10:53,12972,224,n12,/home/eudes/dmim-proton-store/runs/g3-delta-scan,807.1467,core-hours,2026-12-31T09:39:17+00:00
