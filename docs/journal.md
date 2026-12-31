@@ -15,6 +15,55 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-31 — sdumont — Trainings started (model 0 out of memory); ADR-0110, ADR-0111
+- Goal: data check, smoke and submission of model 0 and the learning curve; adopt "empirical
+  first"; fix the round-1 rules.
+- Done:
+  - `git pull --ff-only`: 54 commits, `09662c5` → `328e28d`. `data/model0-train/` (5 files) and
+    `data/g3-delta-scan/` (1 file) copied by the owner through the laptop, checksums OK.
+    Foundation copied from pb-mace, sha256 as in the doc.
+  - Smoke, job 11804032 (`dmim_m0-smoke`, `sequana_gpu_dev`, at `328e28d`): COMPLETED, 595 s,
+    `DONE`.
+  - Trainings at `dd140b4`, `sequana_gpu`, 48 h: 11804039 (`dmim_m0`) FAILED after 390 s (below);
+    11804040 (`dmim_m0_f050`) and 11804041 (`dmim_m0_f025`) running at the end of the session.
+  - `8cac138`: empirical-first sources in `docs/background/`. `5041f9d`: ADR-0110. `dd140b4`:
+    `docs/new-project.md` follows it. `382fcd2`: ADR-0111 and the round-1 rules in
+    `docs/mlip-validation.md`; S of ID-2 amended.
+  - Ledger sdumont: file created, 2 rows (11804032, 11804039; cost unit unknown). Skipped
+    outside the project: 109 since 2026-12-10. Suite 294 OK (1 skipped), run by file in
+    parallel. Glossary: 3 terms, 1 updated.
+- Results (tests; no claim touched):
+  - Smoke, 1 epoch of the 25 % set: one head, 7 elements, `REF_stress` (Voigt) read in 272/272
+    and 114/114 frames; valid force RMSE 258.59 → 86.00 meV/Å, energy RMSE 3.24 → 11.73
+    meV/atom (force weight 100; to watch in the full runs); 197 s per epoch with validation,
+    ~1.21 s per batch; 30,888 of 32,768 MiB at most (read every 60 s). Expected at the epoch
+    cap: ~28, ~30 and ~32 h for 100, 50 and 25 % [Inf].
+  - E0s `estimated` are not physical (H +121.6 eV): the compositions do not separate the 7
+    elements. No effect on forces or on energies at fixed composition; the model cannot give
+    isolated-atom energies.
+  - The 1:1 AIMD box is ~20 % too large in volume (HFSI:DMIm at 1.25 g/cm3 against ~1.50 for
+    [DMImH][FSI], [4], read from a figure); Na 1:1 ~19 % by additive volumes [Inf] (ADR-0111).
+- Decisions (owner's ok, 2026-12-31):
+  - ADR-0110, empirical first: supersedes research rule 1 (item 3) of ADR-0017; ID-1 and ID-2
+    keep their rules.
+  - ADR-0111, round 1: NVT, V0 and 1.05 V0, 8 states (no 1:4 at 350 K), 2 × 100 ps, U 20 and T
+    ≤ 20 per state; S of ID-2 read on 2 × 100 ps, before any test error or MLMD was read.
+  - Smoke and the three trainings submitted.
+- Problems:
+  - 11804039: `torch.cuda.OutOfMemoryError: Tried to allocate 3.55 GiB`, in the backward pass
+    of epoch 0, before any checkpoint; 21.49 GiB allocated, 6.68 GiB reserved but unallocated.
+    Root cause: fragmentation of the PyTorch allocator, not a larger batch (largest pair of
+    frames, edges within 6 Å: 93,692 in the 100 % set, 93,564 in the smoke's). Fix proposed,
+    not applied: `export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` in the job template
+    of `scripts/prep_mace_train.py`; M4 unchanged.
+  - 11804040 and 11804041 run without that setting, with the same risk (11804040 at 31,814
+    MiB). An out-of-memory job writes `FAIL` and does not resubmit itself.
+  - The agent had said, from the smoke, that batch 2 fits; one epoch of the 25 % set did not
+    show the fragmentation.
+  - The test sets are not on SDumont (`data/model0-train/` has train and valid only), and no
+    script computes the test errors of G1 and ID-1 yet.
+- Next: as the status block (Now): the fix and model 0 again.
+
 ## 2026-12-31 — neumann — SDumont training steps documented; job path fix; smoke at 1 epoch
 - Goal: check that everything the training needs can be read from the repo on SDumont.
 - Done:

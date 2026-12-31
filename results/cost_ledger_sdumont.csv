@@ -1,0 +1,3 @@
+machine,job_id,job_name,partition,state,exit_code,start,end,elapsed_s,alloc_cpus,nodelist,workdir,cost,cost_unit,recorded_at
+sdumont,11804032,dmim_m0-smoke,sequana_gpu_dev,COMPLETED,0:0,2026-12-31T07:21:11,2026-12-31T07:31:06,595,12,sdumont8048,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0-smoke,unknown,unknown,2026-12-31T10:39:46+00:00
+sdumont,11804039,dmim_m0,sequana_gpu,FAILED,1:0,2026-12-31T07:33:24,2026-12-31T07:39:54,390,12,sdumont8048,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0,unknown,unknown,2026-12-31T10:41:28+00:00

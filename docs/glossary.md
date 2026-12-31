@@ -44,7 +44,7 @@ One line per term.
 - **Label (single point)**: a CP2K single point at the label input, printing energy, forces, stress, dipole and charges; AIMD supplies only the geometry (ADR-0104).
 - **MLMD-frame force test**: single points on frames from the ns MLMD of the model under test, error compared with the held-out AIMD test; checks that the training set covers what the MLMD visits (BRAINSTORM §8).
 - **Directed cycle (planned MLMD round)**: model 0 runs MLMD at every P1 state; frames picked from positions (U, T) are labelled and train model 1; a second round only after a failed validation (ADR-0105).
-- **U / T frames**: uniform frames at a fixed stride (error estimate, then training) and targeted frames with H+ events or volume extremes (training only) of a planned MLMD round (ADR-0105).
+- **U / T frames**: uniform frames at a fixed stride (error estimate, then training) and targeted frames with a proton near the transfer midpoint or a coverage gap (training only) of a planned MLMD round (ADR-0105, ADR-0111).
 - **Training pool (400 K)**: PROD steps 1–7,000 of each 400 K run, the only part used for training or any choice; 7,001–8,000 unused, 8,001–10,000 test (`docs/phase1-dataset.md`).
 - **Dimer census**: per H+ and frame of a 400 K training pool, R_NN to the nearest free N3 and |δ|; decides which R_NN windows the unbiased AIMD already covers (`src/dimer_census.py`).
 - **Window, pull, hold**: an R_NN target of a biased run; the 1,000 steps in which the restraint target moves from the start R_NN to the window, then the 4,000 steps held there (`docs/phase1-dataset.md`).
@@ -69,3 +69,6 @@ One line per term.
 - **Labels v2**: `data/phase1-labels-v2/`, the Phase 1 labels with the accepted CG labels in place (`src/extract_labels.py --relabel`); training and tests read it, not `data/phase1-labels/`.
 - **Valid block**: the validation frames of one label source: the last 10 % of its pool by step plus the transfer frames in that step range (M3, `src/prep_train_data.py`).
 - **G3 δ scan**: R single points of the two M8 frames with the H of the restrained pair moved along the N···N line, δ = −0.75 to +0.75 Å; the model must reproduce the barrier (`docs/mlip-validation.md`, ID-2; `src/prep_g3_scan.py`, `src/g3_report.py`).
+- **Empirical first**: models and simulations are judged a posteriori against reference data; before a run, only checks that save the allocation (ADR-0110).
+- **V0, 1.05 V0**: the two box volumes of each round-1 state: the experimental density or its estimate, and 5 % more volume (ADR-0111).
+- **Coverage gap**: an MLMD frame with an H+ off N, or an intermolecular distance below its minimum in the training set (`docs/mlip-validation.md`, Round 1).

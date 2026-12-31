@@ -159,32 +159,33 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-31 — neumann
-- State: Phase 1 and Im 1:4 labels complete. CG relabel (4865) accepted 13 of 13 NaFSI
-  frames; `data/phase1-labels-v2/` (1,291 frames, `36dc319`) replaces `data/phase1-labels/`
-  for training and tests; `data/phase1-labels-im/` 140 frames. Model 0 training data in
-  `data/model0-train/` (train 1,067/537/272, valid 114; `src/prep_train_data.py`), configs
-  `configs/mace/dmim_m0*.yaml`, run prep `scripts/prep_mace_train.py`; M5 patience amended
-  (`docs/mlip-validation.md`). Nothing trained; ID-1, ID-2 pending. G3 R side done (job
-  4866): `results/g3-delta-scan/`, points for the model in `data/g3-delta-scan/`. `conda_sh`
-  set in `sdumont.yaml`; other fields there still `unknown`. n10 and n11 DOWN in Slurm since
-  2026-12-26.
+- Updated: 2026-12-31 — sdumont
+- State: training started at `dd140b4` (`sequana_gpu`, 48 h): model 0 (11804039) FAILED, out of
+  GPU memory by fragmentation in epoch 0; 50 % (11804040) and 25 % (11804041) running, same
+  risk. Smoke 11804032 OK. Data and foundation in `data/`, checksums OK; test sets not on
+  SDumont. ID-1, ID-2 pending. ADR-0110 (empirical first) and ADR-0111 (round 1: NVT, two
+  volumes, 2 × 100 ps) accepted; round-1 rules in `docs/mlip-validation.md`. n10 and n11 DOWN
+  in Slurm since 2026-12-26 (seen from neumann).
 - Now:
-  - [laptop] Copy `data/model0-train/` (85 MB) and `data/g3-delta-scan/` (1.1 MB), each with
-    its `SHA256SUMS`, neumann → laptop → SDumont (one VPN at a time).
-  - [sdumont] Training, steps 1–4 of "How to run" in `docs/mlip-validation.md`: data check,
-    foundation, smoke of `dmim_m0_f025.yaml` (1 epoch; ask first), then model 0 and the
-    learning curve (ID-1; ask first).
+  - [sdumont] Model 0 again: `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` in the job
+    template of `scripts/prep_mace_train.py` (+ test; diff first), new run dir `dmim_m0-r2`,
+    submit after the owner's ok.
+  - [sdumont] Watch 11804040 and 11804041 (`FAIL` or `DONE` in the run dir); one that runs out
+    of memory is prepared again with the fix (ask first).
+  - [laptop] Copy the test sets (`*.test.extxyz` and `MANIFEST.json` of `data/phase1-labels-v2/`
+    and `data/phase1-labels-im/`), neumann → laptop → SDumont.
+  - [any] Script for the test errors of G1 and ID-1 (all atoms, per element, transferable H,
+    per source); run once, after the three trainings.
   - [sdumont] After model 0: its energies on `data/g3-delta-scan/g3_points.extxyz`
     (`mace_eval_configs`), then `python3 src/g3_report.py --run results/g3-delta-scan
     --model FILE` (G3).
 - Later:
   - [sdumont] Remaining `unknown` fields of `sdumont.yaml` (cost unit, purge, modules) from the
     owner's setup outputs (2026-12-14); pb-mace's YAML has the LAMMPS-MACE path.
-  - [any] Round-1 rules in `docs/mlip-validation.md` (states, 1:2 box, ensemble: ADR-0105
-    NPT vs ADR-0107 NVT, U/T counts) before the round-1 MLMD.
-  - [any] Experiment doc of the gate (Im vs MIm; criterion in BRAINSTORM §7) before the first
-    DMIm MLMD.
+  - [sdumont] Round-1 MLMD prep (ADR-0111): run script from pb-mace's `prep_mlmd.py`, 1:2 box,
+    frame selection (U, T); M10 (LES) decided first, from model 0's results.
+  - [any] Gate rule (Im vs MIm; criterion in BRAINSTORM §7) as a pending claim (ADR-0110)
+    before the round-1 MLMD.
   - [any] Error-bar doc (ADR-0108: geometries, ORCA settings, rule) once ORCA is installed.
   - [sdumont] PIMD/TRPMD check at one DMIm 1:4 state point (BRAINSTORM Q4), reading rule first.
   - [neumann] Extend the 1:4 seed to the paper-1 length only if P1 needs AIMD H+ vs Na+ (structure).
@@ -197,12 +198,11 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - ORCA on neumann for the error bar (ADR-0108): version and install path.
   - n10 and n11 (and n01–n06, n08) DOWN, "Not responding": bring them back (admin)?
   - Register `data/phase1-labels-v2/MANIFEST.json` as a result, or keep it in `data/` only?
-  - SDumont session: copy the "Research protocol: empirical first" section of its
-    `~/.claude/CLAUDE.md` and pb-mace ADR-0027 into this repo and push; then the agent
-    proposes the ADR that aligns Hard rules and Task loop with it (diff first).
+  - Paper-1 1:1 cell (19.46 Å): where does it come from? ~20 % too large in volume for the H+
+    1:1, ~19 % for Na [Inf] (ADR-0111).
   - Experimental densities for the production state points (ADR-0107): which ones has
     Coutinho measured or will measure (HFSI:DMIm 1:1/1:2/1:4/1:8 at 300 K, 1:4 at 350/400 K;
-    NaFSI:DMIm 1:1/1:4/1:8)? 1:1 from [4].
+    NaFSI:DMIm 1:1/1:4/1:8)? 1:1 from [4]. They also replace V0 of round 1 (ADR-0111).
   - Paper-1 Na dynamics ran at S0: Na force RMSE 1,152.35 meV/A vs R' on F8 (label input
     R: 37.71). Check the paper-1 Na dynamics?
   - n09: jobs 2919 (22 days), 4619 (269,571 s), 4648 (1-22:01:45) and 4818 (16:06:08) ran
@@ -215,5 +215,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
-- Last sync — sdumont: 2026-12-14, end-of-session commit on top of `072f6b8`
+- Last sync — sdumont: 2026-12-31, end-of-session commit on top of `382fcd2`
 <!-- END STATUS -->
