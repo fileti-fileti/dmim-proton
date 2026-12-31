@@ -74,7 +74,8 @@ end, to be fixed before the round-1 MLMD; training does not need them.
   blocks of the 300 K and 400 K PROD (steps 8,100–10,000), run 1-4-T, the legacy Na test
   blocks, the Im test block.
 - **Model and training:** M1, M4. The foundation file is copied into `data/foundation/`
-  with its sha256. TODO(owner): MACE version and env on SDumont.
+  with its sha256. Env `mace_env` (path in
+  `sdumont.yaml`), MACE `v0.3.15-46-g667eee4` as recorded by pb-mace.
 - **Fair comparison:** the learning-curve models differ only in the training subset (M5);
   early stopping uses the valid set only; test errors are computed once, after training.
 
@@ -130,13 +131,37 @@ end, to be fixed before the round-1 MLMD; training does not need them.
 - Training data (neumann, clean tree): `python3 src/prep_train_data.py --check` prints the
   split and checks the configs; `--out data/model0-train` writes the train and valid files
   with `SHA256SUMS`.
-- Training (SDumont, clean tree): `python3 scripts/prep_mace_train.py
-  configs/mace/dmim_m0.yaml --partition sequana_gpu` (then `dmim_m0_f050.yaml`,
-  `dmim_m0_f025.yaml`) writes `runs/<name>/` (config with absolute data paths, job script
-  from `configs/machines/sdumont.yaml`, data and foundation checksums, commit). The script
-  and its test are verbatim copies of pb-mace's (last changed there in `1cb32a6`). It needs
-  `data/foundation/mace-mp-0b3-medium.model` with a `SHA256SUMS`, and `python.conda_sh` in
-  `sdumont.yaml`. Submitting is ask-first.
+- Training (SDumont, from the repo root, clean tree). `scripts/prep_mace_train.py` checks the
+  data and foundation checksums and writes `runs/<name>/` (config with absolute data paths,
+  job script, commit); it submits nothing. Copy of pb-mace's (last changed there in
+  `1cb32a6`) with one change: the job uses the store path of `runs/`, since compute nodes may
+  not mount `/prj` (pb-mace ADR-0014; not verified). Every submission is ask-first.
+  1. Data: `(cd data/model0-train && sha256sum -c SHA256SUMS)`, 5 lines OK.
+  2. Foundation:
+     ```
+     mkdir -p data/foundation
+     cp /scratch/acmes/eudes.fileti3/projects/pb-mace/data/foundation/v3/mace-mp-0b3-medium.model data/foundation/
+     cd data/foundation
+     echo "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012  mace-mp-0b3-medium.model" > SHA256SUMS
+     sha256sum -c SHA256SUMS
+     cd ../..
+     ```
+  3. Smoke (toy job): `python3 scripts/prep_mace_train.py configs/mace/dmim_m0_f025.yaml
+     --partition sequana_gpu_dev --exclude sdumont8042 --name dmim_m0-smoke --epochs 1
+     --time 00:20:00 --max-chain 0`. One epoch: the job keeps 5 of the 20 min as margin, setup
+     took ~7.5 min in pb-mace, and an epoch of this set needs ~3.6 min [Inf]. Read from it:
+     - the job starts, one head (`Default`), E0s for the 7 elements, a sane initial error;
+     - `REF_stress` (Voigt) is read without error;
+     - peak memory (`gpu_usage.log`): a batch here has up to 1,120 atoms, against ~385 on
+       average in pb-mace A3 on the same V100 32 GB. Out of memory: stop and ask; a change of
+       batch size is an amendment of M4 and applies to the three configs;
+     - time per batch, which sets `--time` below.
+  4. Model 0 and the learning curve: `python3 scripts/prep_mace_train.py
+     configs/mace/dmim_m0.yaml --partition sequana_gpu --exclude sdumont8042 --time <from the
+     smoke>`, then `dmim_m0_f050.yaml` and `dmim_m0_f025.yaml`. Expected ~28, ~31 and ~36 h at
+     the epoch cap [Inf: pb-mace A3's 10.10 min per epoch, scaled by the atom count]. They may
+     run in parallel (`sequana_gpu`: at most 4 running jobs, pb-mace's included).
+     A job cut by the wall time resubmits itself, at most twice (`--max-chain 2`).
 - G3 single points (neumann): `python3 src/prep_g3_scan.py --check` prints the frames and
   points; `--layout NODE:PARTITION:NTASKS:CPT` (clean tree) writes `runs/g3-delta-scan/`
   with the label input and the frames of `runs/phase1-labels/`. Submitting is ask-first.

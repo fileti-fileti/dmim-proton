@@ -311,7 +311,7 @@ def prepare(repo, machine, mcfg, a, now=None):
     runs = repo / "runs"
     if not runs.is_dir():
         raise PrepError("{}: no runs/ dir or link".format(runs))
-    run = runs / name
+    run = runs.resolve() / name   # the store (/scratch), not the clone: SDumont nodes may not see /prj
     if run.exists():
         raise PrepError("{}: run dir exists; pick another --name".format(run))
 

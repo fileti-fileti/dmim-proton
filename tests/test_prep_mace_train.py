@@ -118,6 +118,12 @@ class PrepareTest(unittest.TestCase):
         self.assertEqual(sorted(info["data"]), ["foundation_model", "train_file", "valid_file"])
         self.assertEqual(info["data"]["train_file"]["sha256"], sha("t"))
 
+    def test_job_uses_store_path_not_clone(self):
+        out = self.prep()
+        self.assertEqual(out, (self.store / "runs").resolve() / "m1")
+        for f in ("job.sbatch", "config.yaml"):
+            self.assertNotIn(str(self.t.repo.resolve()) + "/", (out / f).read_text(), f)
+
     def test_defaults(self):
         rd = self.prep()
         self.assertEqual(rd.name, "m1")

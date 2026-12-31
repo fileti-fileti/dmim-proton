@@ -170,11 +170,9 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Now:
   - [laptop] Copy `data/model0-train/` (85 MB) and `data/g3-delta-scan/` (1.1 MB), each with
     its `SHA256SUMS`, neumann → laptop → SDumont (one VPN at a time).
-  - [sdumont] Foundation: copy pb-mace's `data/foundation/v3/mace-mp-0b3-medium.model` to
-    `data/foundation/` with a `SHA256SUMS` (sha256 in `configs/mace/dmim_m0.yaml`).
-  - [sdumont] Smoke run of `dmim_m0_f025.yaml` (2 epochs, `sequana_gpu_dev`, exclude
-    sdumont8042; ask first): memory and time per epoch; then model 0 and the learning curve
-    (ID-1; ask first).
+  - [sdumont] Training, steps 1–4 of "How to run" in `docs/mlip-validation.md`: data check,
+    foundation, smoke of `dmim_m0_f025.yaml` (1 epoch; ask first), then model 0 and the
+    learning curve (ID-1; ask first).
   - [sdumont] After model 0: its energies on `data/g3-delta-scan/g3_points.extxyz`
     (`mace_eval_configs`), then `python3 src/g3_report.py --run results/g3-delta-scan
     --model FILE` (G3).
