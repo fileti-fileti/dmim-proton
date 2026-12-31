@@ -44,7 +44,8 @@ Submit project jobs from a directory under `runs/`, so the ledger can attribute 
   interview summary.
 - Project ADRs are numbered from 0101 (ADR-0017): decisions of the interview that differ
   from the template.
-- Experiments: copy `docs/experiment-template.md`.
+- Experiments: the claim's 1–3-line rule goes into `docs/claims.md`; copy
+  `docs/experiment-template.md` only when the design does not fit there (ADR-0110).
 
 ## 5. Checks
 ```bash
