@@ -21,7 +21,7 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0010](0010-ledger-attribution-and-shared-extension-list.md) | Ledger attribution by WorkDir; shared blocked-extension list | Accepted |
 | [0011](0011-workflow-and-tasks.md) | Session and task workflow; tasks live in the status block | Accepted |
 | [0012](0012-github-origin-and-sdumont-locations.md) | GitHub as origin; SDumont locations | Accepted |
-| [0017](0017-lighter-decision-process.md) | Lighter decision process: the owner's ok replaces the teach-back | Accepted |
+| [0017](0017-lighter-decision-process.md) | Lighter decision process: the owner's ok replaces the teach-back | Accepted; research rule 1 (item 3) superseded by 0110 |
 | [0018](0018-idle-node-alert.md) | Idle-node alert: n09-n12 should never sit idle | Accepted |
 | [0101](0101-idle-node-alert.md) | Idle-node alert: n09-n12 should never sit idle (project) | Superseded by 0018 |
 | [0102](0102-label-level-blyp-d3.md) | Label level: BLYP-D3 | Accepted |
@@ -32,6 +32,7 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0107](0107-stress-out-of-label-rule-nvt-at-experimental-density.md) | Stress out of the label-settings rule; production MLMD at the experimental density | Accepted |
 | [0108](0108-orca-dlpno-reference-for-the-error-bar.md) | ORCA DLPNO-CCSD(T) as the reference of the BLYP-D3 error bar (D7) | Accepted |
 | [0109](0109-model-0-group-recipe-short-range.md) | Model 0: the group's MACE recipe, short-range, fine-tuned (D6) | Accepted |
+| [0110](0110-empirical-first.md) | Empirical first: a-posteriori comparison over a-priori gates | Accepted |
 
 ## Template
 

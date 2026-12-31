@@ -1,6 +1,7 @@
 # 0017. Lighter decision process: the owner's ok replaces the teach-back
 - Status: Accepted. Supersedes the decision process and research rule 1 of
-  [0001](0001-conventions.md).
+  [0001](0001-conventions.md). Research rule 1 (item 3) superseded by
+  [0110](0110-empirical-first.md).
 - Date: 2026-11-18. Decided by: owner (Eudes Fileti), proposed by the agent. Process:
   infrastructure. Carried over from hidrotopia-co2, where it is ADR-0017 (2026-11-16); the
   number is kept so that "ADR-0017" means the same rule in every repo.

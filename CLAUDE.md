@@ -33,12 +33,14 @@ rules and conventions only. Keep it under ~160 lines; history goes to `docs/jour
 ## Hard rules
 - **Never fabricate** numbers, paths, versions, hyperparameters, job IDs, hashes or
   references. Unknown → `TODO(owner): <question>`, and list it in the report.
-- **Fix the reading rule first** (ADR-0017). Before the output of any run that will support
-  a claim or a comparison is analysed, the experiment doc fixes the method (quantity,
-  analysis parameters, how the error is computed) and, for a comparison, when a difference
-  counts (yes / no / inconclusive); `docs/claims.md` gets a *pending* claim with that rule.
-  The rule is never changed after the results are seen; a changed rule makes a new claim.
-  Benchmarks, dataset generation/labelling, tests and toy jobs are exempt (still ask-first).
+- **Empirical first** (ADR-0110). Models and simulations are judged a posteriori against
+  reference data (DFT on MLMD frames, experiment, AIMD RDFs with the S0 caveat), not by
+  a-priori gates. Before a run, only checks that save the allocation (inputs parse, model
+  loads, a few steps run). A claim's rule is 1–3 lines in `docs/claims.md`, fixed before its
+  output is read (what is compared, against which reference, what counts as agreement) and
+  never changed after; a changed rule makes a new claim. Tests, health checks, tuning,
+  benchmarks, dataset generation: no claim, one journal line (still ask-first). Extra checks
+  only when a result surprises or disagrees.
 - **Decisions** (ADR-0017): no teach-back. The agent proposes in 2–3 lines (what and why),
   the owner answers "ok"/"approved"; the record keeps the answer and the justification.
   ADR only for general choices on physics, protocol, analysis method or infrastructure;
@@ -84,8 +86,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 **Task loop** — every step has a check; run it and report its output:
 1. Decision involved? Propose it in 2–3 lines; owner's "ok" before it is applied; ADR,
    experiment doc or journal as ADR-0017 says.
-2. Run that will support a claim or comparison? Copy `docs/experiment-template.md`, fix
-   the reading rule and add the *pending* claim before its output is analysed.
+2. Run that will support a claim? Its 1–3-line rule goes into `docs/claims.md` as *pending*
+   before its output is read (ADR-0110); tests and health checks need none.
 3. Job? Ask first; submit from a dir under `runs/`, clean tree, commit recorded.
 4. Ended? At `/end-session`: register results, apply the fixed rule to the claim, cost
    from the ledger.

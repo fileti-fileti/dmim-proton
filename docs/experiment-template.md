@@ -1,8 +1,7 @@
 # <experiment name>
 
-Copy to `docs/<experiment>.md`. Fill Question, Design and Reading rule, and add the
-*pending* claim to `docs/claims.md`, before the output of any run that will support a claim
-or a comparison is analysed (CLAUDE.md, Hard rules; ADR-0017).
+Optional (ADR-0110): copy to `docs/<experiment>.md` only when the design does not fit in the
+claim. The rule itself is 1–3 lines in `docs/claims.md` (*pending*), before the output is read.
 
 ## Question
 ## Design
