@@ -118,6 +118,12 @@ class PrepareTest(unittest.TestCase):
         self.assertEqual(sorted(info["data"]), ["foundation_model", "train_file", "valid_file"])
         self.assertEqual(info["data"]["train_file"]["sha256"], sha("t"))
 
+    def test_allocator_setting_before_training(self):
+        job = (self.prep() / "job.sbatch").read_text()
+        s = "export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
+        self.assertIn(s, job)
+        self.assertLess(job.index(s), job.index("mace_run_train --config"))
+
     def test_job_uses_store_path_not_clone(self):
         out = self.prep()
         self.assertEqual(out, (self.store / "runs").resolve() / "m1")

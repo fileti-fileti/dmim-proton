@@ -216,6 +216,7 @@ MARGIN={margin}
 echo "job=$SLURM_JOB_ID chain=$CHAIN host=$(hostname) start=$(date -Iseconds)"
 source {conda_sh} || exit 1
 conda activate {env} || exit 1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # no fragmentation (OOM of 11804039)
 echo "mace_run_train=$(command -v mace_run_train)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu --format=csv,noheader -l 60 >> gpu_usage.log &
