@@ -160,18 +160,15 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-31 — sdumont
-- State: training started at `dd140b4` (`sequana_gpu`, 48 h): model 0 (11804039) FAILED, out of
-  GPU memory by fragmentation in epoch 0; 50 % (11804040) and 25 % (11804041) running, same
-  risk. Smoke 11804032 OK. Data and foundation in `data/`, checksums OK; test sets not on
+- State: model 0 = job 11804050 (`runs/dmim_m0-r2`, `sequana_gpu_long`, at `51541f9`), pending;
+  its first run (11804039) FAILED, out of GPU memory by fragmentation. 50 % (11804040) and 25 %
+  (11804041) running at `dd140b4` without the fix, same risk. Smoke 11804032 OK. Data and foundation in `data/`, checksums OK; test sets not on
   SDumont. ID-1, ID-2 pending. ADR-0110 (empirical first) and ADR-0111 (round 1: NVT, two
   volumes, 2 × 100 ps) accepted; round-1 rules in `docs/mlip-validation.md`. n10 and n11 DOWN
   in Slurm since 2026-12-26 (seen from neumann).
 - Now:
-  - [sdumont] Model 0 again: `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` in the job
-    template of `scripts/prep_mace_train.py` (+ test; diff first), new run dir `dmim_m0-r2`,
-    submit after the owner's ok.
-  - [sdumont] Watch 11804040 and 11804041 (`FAIL` or `DONE` in the run dir); one that runs out
-    of memory is prepared again with the fix (ask first).
+  - [sdumont] Watch 11804050, 11804040 and 11804041 (`FAIL` or `DONE` in the run dir). If 11804040
+    or 11804041 runs out of memory, prepare it again with the fixed script (`51541f9`; ask first).
   - [laptop] Copy the test sets (`*.test.extxyz` and `MANIFEST.json` of `data/phase1-labels-v2/`
     and `data/phase1-labels-im/`), neumann → laptop → SDumont.
   - [any] Script for the test errors of G1 and ID-1 (all atoms, per element, transferable H,
@@ -215,5 +212,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
-- Last sync — sdumont: 2026-12-31, end-of-session commit on top of `382fcd2`
+- Last sync — sdumont: 2026-12-31, end-of-session commit on top of `51541f9`
 <!-- END STATUS -->

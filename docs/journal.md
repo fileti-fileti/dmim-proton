@@ -15,6 +15,18 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-31 — sdumont — Memory fix; model 0 resubmitted
+- Goal: run model 0 again after the out-of-memory failure of 11804039 (entry below).
+- Done: `51541f9`: the job template of `scripts/prep_mace_train.py` exports
+  `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (+ 1 test; `test_prep_mace_train` 18 OK).
+  Job 11804050 (`runs/dmim_m0-r2`, `sequana_gpu_long`, 48 h, at `51541f9`) submitted, pending;
+  its config equals that of the failed run.
+- Results: none (11804040 and 11804041 past epoch 1, no error at 07:48).
+- Decisions (owner's ok, 2026-12-31): the fix; model 0 on `sequana_gpu_long`, whose job limit
+  is separate from the 4 of `sequana_gpu` (all in use); 11804040 and 11804041 keep running.
+- Problems: none new. Whether the setting is enough shows in the first epochs of 11804050.
+- Next: as the status block (Now).
+
 ## 2026-12-31 — sdumont — Trainings started (model 0 out of memory); ADR-0110, ADR-0111
 - Goal: data check, smoke and submission of model 0 and the learning curve; adopt "empirical
   first"; fix the round-1 rules.
