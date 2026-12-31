@@ -27,12 +27,13 @@ own ADRs from 0101, so template and project numbers never collide (ADR-0017).
 | [0102](0102-label-level-blyp-d3.md) | Label level: BLYP-D3 | Accepted |
 | [0103](0103-targeted-dataset-no-iterative-al.md) | Targeted dataset instead of iterative active learning | Accepted; AIMD forces as labels superseded by 0104; corrections superseded by 0105 |
 | [0104](0104-labels-from-single-points.md) | Labels from single points with stress, dipole and charges | Accepted |
-| [0105](0105-directed-mlmd-round.md) | One planned MLMD round (directed cycle) before production | Accepted |
+| [0105](0105-directed-mlmd-round.md) | One planned MLMD round (directed cycle) before production | Accepted; ensemble, states, length and T criteria of round 1 amended by 0111 |
 | [0106](0106-no-d3-on-metal-cations.md) | No D3 on pairs that involve a metal cation | Accepted |
 | [0107](0107-stress-out-of-label-rule-nvt-at-experimental-density.md) | Stress out of the label-settings rule; production MLMD at the experimental density | Accepted |
 | [0108](0108-orca-dlpno-reference-for-the-error-bar.md) | ORCA DLPNO-CCSD(T) as the reference of the BLYP-D3 error bar (D7) | Accepted |
 | [0109](0109-model-0-group-recipe-short-range.md) | Model 0: the group's MACE recipe, short-range, fine-tuned (D6) | Accepted |
 | [0110](0110-empirical-first.md) | Empirical first: a-posteriori comparison over a-priori gates | Accepted |
+| [0111](0111-round-1-nvt-two-volumes.md) | Round 1 at NVT, two volumes per state, 2 × 100 ps | Accepted |
 
 ## Template
 

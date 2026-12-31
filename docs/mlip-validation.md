@@ -2,8 +2,8 @@
 
 **Status:** M1–M8 and the reading rules fixed 2026-12-24 (owner: "ok, aprovado M1–M8"),
 before any model was trained; M9 settled the same day (SDumont only); M10 open. Claims
-ID-1 and ID-2 (pending) in `docs/claims.md`. Round-1 rules (ADR-0105) are listed at the
-end, to be fixed before the round-1 MLMD; training does not need them.
+ID-1 and ID-2 (pending) in `docs/claims.md`. Round-1 rules (ADR-0105, ADR-0111)
+fixed 2026-12-31, at the end.
 
 ## Question
 1. Does a MACE model trained on the Phase 1 labels reproduce the label level (BLYP-D3,
@@ -104,7 +104,7 @@ end, to be fixed before the round-1 MLMD; training does not need them.
     Amended 2026-12-30, before any G3 point was run (owner's ok): the range was ±0.6 Å,
     which ends at N–H 1.124 Å in the 2.85 Å frame, short of the minimum (~1.05–1.07 Å
     [Inf]); the no-barrier case was undefined.
-  - **S, stability:** every round-1 state run (~1 ns) passes the physical filter of
+  - **S, stability:** every round-1 state run (2 × 100 ps; ~1 ns until 2026-12-31, ADR-0111) passes the physical filter of
     `src/prep_labels.py` (Im: `src/prep_labels_im.py`) on every saved frame and has no lost atom or non-finite value.
     S-yes: 0 failing states; S-no: 1 or more.
   - **Verdict:** yes if G1, G2, G3 and S pass; otherwise no, and round 2 follows
@@ -116,16 +116,40 @@ end, to be fixed before the round-1 MLMD; training does not need them.
     with R_NN ≤ 2.8 Å and |δ| < 0.2 Å).
 - Claims: ID-1 and ID-2 in `docs/claims.md` (pending).
 
-## Round 1 (ADR-0105): to fix before the round-1 MLMD
-- States and box sizes (ADR-0105: all P1 states, AIMD-size boxes), the 1:2 box (no AIMD),
-  length (~1 ns starting value), equilibration skipped, frame stride.
-- Ensemble: ADR-0105 asks for NPT (frames over the volumes production visits), but
-  ADR-0107 puts production at NVT at the experimental density and allows NPT only after a
-  stress check shows the label stress converged. To decide: round 1 at NVT at the
-  experimental density (pending, Waiting on owner) or at the AIMD cell.
-- U count per state and stride (spaced frames; owner, 2026-12-14); T criteria, thresholds
-  and counts (short R_NN, small |δ|, new acceptor, H+···O(FSI), volume extremes if NPT).
-- Im 1:4 as a round-1 state only if the gate picks Im (BRAINSTORM §7).
+## Round 1 (ADR-0105, ADR-0111; fixed 2026-12-31, before any test error or MLMD)
+- **Runs:** model 0, NVT, 8 states × 2 replicas (V0 and 1.05 V0), one V100 each.
+
+  | State | Atoms | L at V0 (Å) | V0 from |
+  |---|---|---|---|
+  | HFSI:DMIm 1:1, 300 K | 500 | 18.31 | 1.50 g/cm3 ([4], 30 °C, read from a figure) |
+  | HFSI:DMIm 1:2, 300 K | 560 | 18.54 | additive volumes [Inf] |
+  | HFSI:DMIm 1:4, 300 and 400 K | 560 | 18.20 | AIMD cell |
+  | HFSI:DMIm 1:8, 300 K | 520 | 17.53 | AIMD cell |
+  | NaFSI:DMIm 1:1, 300 K | 500 | 18.35 | additive volumes [Inf] |
+  | NaFSI:DMIm 1:4, 300 K | 560 | 18.20 | AIMD cell |
+  | NaFSI:DMIm 1:8, 300 K | 520 | 17.53 | AIMD cell |
+
+  Additive volumes: ADR-0111, Context. A measured density that arrives before the runs
+  replaces V0.
+- **Start:** last pool frame of the 300 K source of the state (never a test frame); 1:2 has no
+  AIMD: random packing of 14 HFSI + 28 DMIm (tool open: no Packmol on SDumont). The two
+  replicas get different velocities.
+- **Protocol:** 10 ps at 400 K with the volume taken linearly to the target, 10 ps at the
+  target T, both discarded; then 100 ps, positions every 0.1 ps. 1 fs, H mass 2.014.
+- **U:** 10 per replica, at 10, 20, …, 100 ps (20 per state; 40, every 5 ps, if ID-1 says
+  "still improving").
+- **T:** at most 5 + 5 per replica, ≥ 1 ps from each other and from the U frames:
+  - transfer (HFSI:DMIm 1:2, 1:4, 1:8; 1:1 has no neutral DMIm): at least one H+ with R_NN
+    ≤ 2.8 Å and |δ| < 0.2 Å (`src/dimer_census.py`), evenly spaced over the candidates;
+  - coverage gaps (every state): first the frames with an H+ whose nearest heavy atom is not
+    an N, then those where an intermolecular distance, by element pair, is below its minimum
+    in `train_f100.extxyz`, largest relative exit first.
+- **Filter:** `check_frame` of `src/prep_labels.py` on every saved frame. After the first
+  failure of a replica its frames are dropped, not replaced, and S fails for the state.
+- **Labels:** setting R; HFSI frames with `label_hplus.inp`, NaFSI frames with the CG input
+  (`label_na_cg.inp`), since DIIS stalled or gave a wrong state in 13 of 360 NaFSI frames.
+- **Before the first run:** the gate rule (Im vs MIm, BRAINSTORM §7; ADR-0105) and M10 (LES).
+  Im 1:4 becomes a round-1 state only if the gate picks Im.
 
 ## How to run
 - Training data (neumann, clean tree): `python3 src/prep_train_data.py --check` prints the

@@ -1,5 +1,6 @@
 # 0105. One planned MLMD round (directed cycle) before production
-- Status: Accepted
+- Status: Accepted. Ensemble, states, length and T criteria of round 1 amended by
+  [0111](0111-round-1-nvt-two-volumes.md).
 - Date: 2026-12-15. Decided by: owner (Eudes Fileti), on the agent's proposal. Process:
   protocol (ADR-0017). Supersedes the correction bullet of
   [0103](0103-targeted-dataset-no-iterative-al.md) ("labels are added only where a

@@ -34,8 +34,9 @@ result and never changed afterwards; a changed rule makes a new claim.
   RMSE. G3: |ΔE‡(model − R)| ≤ 0.6 kcal/mol along the δ scan of both M8 frames (amended
   2026-12-30, before any G3 point: δ to ±0.75 Å; without a barrier in R, the end-to-end
   energy difference). S: no
-  round-1 state fails the physical filter, loses atoms or gives non-finite values. Yes if
-  G1, G2, G3 and S pass; no otherwise (round 2, ADR-0105).
+  round-1 state fails the physical filter, loses atoms or gives non-finite values (amended
+  2026-12-31, before any test error or MLMD: 2 × 100 ps per state instead of ~1 ns,
+  ADR-0111). Yes if G1, G2, G3 and S pass; no otherwise (round 2, ADR-0105).
 - Numbers: pending
 - Reading: pending
 - Limits: the thresholds are proposals [Inf], not measured references; RDF, CN and F(δ)
