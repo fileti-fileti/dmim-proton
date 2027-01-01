@@ -172,8 +172,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     11804735 never starts: cancel it (ask first).
   - [sdumont] With `DONE` in `runs/test-errors-m0`: `src/mlip_errors.py` once (`test_all.f100`,
     `f050`, `f025.extxyz`), then G1 of model 0 and ID-1 by their rules, and register the result.
-  - [any] Fix `tests/test_session_facts.py:60` (expects year 2026; fails since the status date is in
-    2027): one-line diff proposed, owner's ok pending.
 - Later:
   - [sdumont] Remaining `unknown` fields of `sdumont.yaml` (cost unit, purge, modules) from the
     owner's setup outputs (2026-12-14); pb-mace's YAML has the LAMMPS-MACE path.
@@ -210,5 +208,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
-- Last sync — sdumont: 2027-01-01, end-of-session commit on top of `9977b97`
+- Last sync — sdumont: 2027-01-01, end-of-session commit on top of `c315da1`
 <!-- END STATUS -->

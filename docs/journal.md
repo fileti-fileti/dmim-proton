@@ -34,8 +34,8 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 - Problems:
   - Suite: 307 run, 1 failure (1 skipped): `test_empty_ledger_uses_status_date`
     (`tests/test_session_facts.py:60`) expects `since 2026-`, but it reads the real `CLAUDE.md`, whose
-    status date is in 2027 since `9977b97`. Error of the test, not of `session_facts.py`; not
-    fixed, one-line diff proposed to the owner.
+    status date is in 2027 since `9977b97`. Error of the test, not of `session_facts.py`.
+    Fixed in `c315da1` (owner's ok): any date accepted; suite 307 run, OK (1 skipped).
   - To watch: if 11804707 fails, 11804735 stays in the queue and needs a cancel; if 11804707 reaches
     the wall time and resubmits itself, 11804735 starts too early, writes `FAIL` without computing
     anything, and is submitted again.
