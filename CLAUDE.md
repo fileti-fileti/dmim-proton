@@ -162,18 +162,18 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Updated: 2027-01-01 — sdumont
 - State: model 0 trained (11804050, `runs/dmim_m0-r2`) and 25 % trained (11804041); 50 % (11804040)
   ran out of GPU memory after epoch 169 and continues as 11804707 (`runs/dmim_m0_f050-r2`, with
-  the memory fix), running since 2027-01-01 17:55, end expected ~06 h on 2027-01-02 [Inf]. G3 of
-  model 0: yes (`results/g3-m0/`). G1 and ID-1 wait for 11804707 and for the test sets, not on
-  SDumont yet; their script is ready (`src/mlip_errors.py`). ID-1, ID-2 pending. Round-1 rules
-  in `docs/mlip-validation.md` (ADR-0111). n10 and n11 DOWN in Slurm since 2026-12-26 (seen
-  from neumann).
+  the memory fix), running since 2027-01-01 17:55, end expected ~06:45 on 2027-01-02 [Inf]. G3 of
+  model 0: yes (`results/g3-m0/`). Test sets on SDumont, sha256 checked. Job 11804735
+  (`runs/test-errors-m0`: the three models on the 250 test frames) queued, starts when 11804707
+  ends without error. ID-1, ID-2 pending. Round-1 rules in `docs/mlip-validation.md`
+  (ADR-0111). n10 and n11 DOWN in Slurm since 2026-12-26 (seen from neumann).
 - Now:
-  - [laptop] Copy the test sets (`*.test.extxyz` and `MANIFEST.json` of `data/phase1-labels-v2/`
-    and `data/phase1-labels-im/`), neumann → laptop → SDumont (commands: `docs/mlip-validation.md`,
-    How to run).
-  - [sdumont] Watch 11804707 (`FAIL` or `DONE` in the run dir).
-  - [sdumont] With both: check the sha256, one `sequana_gpu_dev` job with the three models on the
-    test frames (ask first), then `src/mlip_errors.py` once: G1 of model 0 and ID-1.
+  - [sdumont] Watch 11804707, then 11804735 (`FAIL` or `DONE` in the run dirs). If 11804707 fails,
+    11804735 never starts: cancel it (ask first).
+  - [sdumont] With `DONE` in `runs/test-errors-m0`: `src/mlip_errors.py` once (`test_all.f100`,
+    `f050`, `f025.extxyz`), then G1 of model 0 and ID-1 by their rules, and register the result.
+  - [any] Fix `tests/test_session_facts.py:60` (expects year 2026; fails since the status date is in
+    2027): one-line diff proposed, owner's ok pending.
 - Later:
   - [sdumont] Remaining `unknown` fields of `sdumont.yaml` (cost unit, purge, modules) from the
     owner's setup outputs (2026-12-14); pb-mace's YAML has the LAMMPS-MACE path.
@@ -210,5 +210,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
-- Last sync — sdumont: 2027-01-01, end-of-session commit on top of `76fccdc`
+- Last sync — sdumont: 2027-01-01, end-of-session commit on top of `9977b97`
 <!-- END STATUS -->

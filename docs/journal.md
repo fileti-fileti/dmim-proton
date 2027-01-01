@@ -15,6 +15,32 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2027-01-01 — sdumont — Test sets arrived; test-error job queued behind the 50 % training
+- Goal: test sets on SDumont; job for the test errors of G1 and ID-1.
+- Done:
+  - Test sets copied by the owner (neumann → laptop → SDumont): 11 files, 250 frames. Every
+    sha256 is the one in its `MANIFEST.json`; those of the two manifests are the ones in
+    `data/model0-train/MANIFEST.json`.
+  - `runs/test-errors-m0` prepared at `9977b97`: the 100, 50 and 25 % models on all test frames in
+    one file, options of `results/g3-m0/job.sbatch`. The job refuses to compute unless the three
+    trainings have `DONE`, and writes the sha256 of the models.
+  - Job 11804735 (`sequana_gpu_dev`, 1 GPU, 20 min) submitted with `afterok:11804707`; pending.
+  - 11804707 running: first epoch done in ~5.9 min, valid force RMSE 20.65 meV/Å, GPU memory
+    30,408 MiB. End expected ~06:45 on 2027-01-02 [Inf].
+  - Ledger sdumont: 0 rows added; 4 ended jobs outside the project skipped.
+- Results: none (no test error computed). In the test set, 170 frames are in G1's pool, 17 of
+  them near the transfer.
+- Decisions (owner's ok, 2027-01-01): submit 11804735 now, with the dependency.
+- Problems:
+  - Suite: 307 run, 1 failure (1 skipped): `test_empty_ledger_uses_status_date`
+    (`tests/test_session_facts.py:60`) expects `since 2026-`, but it reads the real `CLAUDE.md`, whose
+    status date is in 2027 since `9977b97`. Error of the test, not of `session_facts.py`; not
+    fixed, one-line diff proposed to the owner.
+  - To watch: if 11804707 fails, 11804735 stays in the queue and needs a cancel; if 11804707 reaches
+    the wall time and resubmits itself, 11804735 starts too early, writes `FAIL` without computing
+    anything, and is submitted again.
+- Next: as the status block (Now). Proposed, not answered yet: draft the gate rule (Im vs MIm).
+
 ## 2027-01-01 — sdumont — Model 0 trained, G3 passes; 50 % resumed; test-error script
 - Goal: read the three trainings; G3 of model 0; script for the test errors of G1 and ID-1.
 - Done:
