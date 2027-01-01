@@ -57,7 +57,7 @@ class FactsTest(unittest.TestCase):
         cfg = {"cost": {"unit": "core-hours"}}
         out = sf.unledgered(self.repo, "neumann", cfg)
         if "sacct not found" not in out:
-            self.assertIn("since 2026-", out)
+            self.assertRegex(out, r"since \d{4}-\d{2}-\d{2}")
 
     def test_dirty_tree_reported(self):
         (self.repo / "new.txt").write_text("x\n")
