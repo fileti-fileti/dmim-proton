@@ -159,23 +159,21 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-31 — sdumont
-- State: model 0 = job 11804050 (`runs/dmim_m0-r2`, `sequana_gpu_long`, at `51541f9`), running
-  since 2026-12-31 07:49; its first run (11804039) FAILED, out of GPU memory by fragmentation. 50 % (11804040) and 25 %
-  (11804041) running at `dd140b4` without the fix, same risk. Smoke 11804032 OK. Data and foundation in `data/`, checksums OK; test sets not on
-  SDumont. ID-1, ID-2 pending. ADR-0110 (empirical first) and ADR-0111 (round 1: NVT, two
-  volumes, 2 × 100 ps) accepted; round-1 rules in `docs/mlip-validation.md`. n10 and n11 DOWN
-  in Slurm since 2026-12-26 (seen from neumann).
+- Updated: 2027-01-01 — sdumont
+- State: model 0 trained (11804050, `runs/dmim_m0-r2`) and 25 % trained (11804041); 50 % (11804040)
+  ran out of GPU memory after epoch 169 and continues as 11804707 (`runs/dmim_m0_f050-r2`, with
+  the memory fix), running since 2027-01-01 17:55, end expected ~06 h on 2027-01-02 [Inf]. G3 of
+  model 0: yes (`results/g3-m0/`). G1 and ID-1 wait for 11804707 and for the test sets, not on
+  SDumont yet; their script is ready (`src/mlip_errors.py`). ID-1, ID-2 pending. Round-1 rules
+  in `docs/mlip-validation.md` (ADR-0111). n10 and n11 DOWN in Slurm since 2026-12-26 (seen
+  from neumann).
 - Now:
-  - [sdumont] Watch 11804050, 11804040 and 11804041 (`FAIL` or `DONE` in the run dir). If 11804040
-    or 11804041 runs out of memory, prepare it again with the fixed script (`51541f9`; ask first).
   - [laptop] Copy the test sets (`*.test.extxyz` and `MANIFEST.json` of `data/phase1-labels-v2/`
-    and `data/phase1-labels-im/`), neumann → laptop → SDumont.
-  - [any] Script for the test errors of G1 and ID-1 (all atoms, per element, transferable H,
-    per source); run once, after the three trainings.
-  - [sdumont] After model 0: its energies on `data/g3-delta-scan/g3_points.extxyz`
-    (`mace_eval_configs`), then `python3 src/g3_report.py --run results/g3-delta-scan
-    --model FILE` (G3).
+    and `data/phase1-labels-im/`), neumann → laptop → SDumont (commands: `docs/mlip-validation.md`,
+    How to run).
+  - [sdumont] Watch 11804707 (`FAIL` or `DONE` in the run dir).
+  - [sdumont] With both: check the sha256, one `sequana_gpu_dev` job with the three models on the
+    test frames (ask first), then `src/mlip_errors.py` once: G1 of model 0 and ID-1.
 - Later:
   - [sdumont] Remaining `unknown` fields of `sdumont.yaml` (cost unit, purge, modules) from the
     owner's setup outputs (2026-12-14); pb-mace's YAML has the LAMMPS-MACE path.
@@ -212,5 +210,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Was a third new paper meant for `data/background/papers/`? (Found: [4] new, [6]
     re-copied, [8] SI split.)
 - Last sync — neumann: 2026-12-31, end-of-session commit on top of `a22aabf`
-- Last sync — sdumont: 2026-12-31, end-of-session commit on top of `970a3e1`
+- Last sync — sdumont: 2027-01-01, end-of-session commit on top of `76fccdc`
 <!-- END STATUS -->

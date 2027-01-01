@@ -72,3 +72,5 @@ One line per term.
 - **Empirical first**: models and simulations are judged a posteriori against reference data; before a run, only checks that save the allocation (ADR-0110).
 - **V0, 1.05 V0**: the two box volumes of each round-1 state: the experimental density or its estimate, and 5 % more volume (ADR-0111).
 - **Coverage gap**: an MLMD frame with an H+ off N, or an intermolecular distance below its minimum in the training set (`docs/mlip-validation.md`, Round 1).
+- **G1 pool**: every HFSI:DMIm test frame (300 K, 400 K and run 1-4-T), the frames G1 and ID-1 are read on; Na and Im test frames are reported per source (`src/mlip_errors.py`).
+- **Near transfer**: G1-pool frames with an H+ at R_NN ≤ 2.8 Å and |δ| < 0.2 Å; their errors are reported, with no threshold (`src/mlip_errors.py`).

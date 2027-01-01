@@ -1,3 +1,7 @@
 machine,job_id,job_name,partition,state,exit_code,start,end,elapsed_s,alloc_cpus,nodelist,workdir,cost,cost_unit,recorded_at
 sdumont,11804032,dmim_m0-smoke,sequana_gpu_dev,COMPLETED,0:0,2026-12-31T07:21:11,2026-12-31T07:31:06,595,12,sdumont8048,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0-smoke,unknown,unknown,2026-12-31T10:39:46+00:00
 sdumont,11804039,dmim_m0,sequana_gpu,FAILED,1:0,2026-12-31T07:33:24,2026-12-31T07:39:54,390,12,sdumont8048,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0,unknown,unknown,2026-12-31T10:41:28+00:00
+sdumont,11804040,dmim_m0_f050,sequana_gpu,FAILED,1:0,2026-12-31T07:33:24,2026-12-31T23:50:44,58640,12,sdumont8048,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0_f050,unknown,unknown,2027-01-01T21:01:04+00:00
+sdumont,11804041,dmim_m0_f025,sequana_gpu,COMPLETED,0:0,2026-12-31T07:40:00,2027-01-01T13:51:31,108691,12,sdumont8048,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0_f025,unknown,unknown,2027-01-01T21:01:04+00:00
+sdumont,11804050,dmim_m0-r2,sequana_gpu_long,COMPLETED,0:0,2026-12-31T07:49:07,2027-01-01T11:42:07,100380,12,sdumont8045,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0-r2,unknown,unknown,2027-01-01T21:01:04+00:00
+sdumont,11804708,g3-m0-eval,sequana_gpu_dev,COMPLETED,0:0,2027-01-01T17:55:29,2027-01-01T17:57:58,149,12,sdumont8067,/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval,unknown,unknown,2027-01-01T21:01:04+00:00

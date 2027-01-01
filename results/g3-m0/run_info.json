@@ -1,0 +1,6 @@
+{
+  "created": "2027-01-01T17:55:28-03:00", "machine": "sdumont", "commit": "f83f26c72dd2dbe88b67ddd30af2b5af57227388",
+  "purpose": "model 0 on the G3 delta-scan points (claim ID-2, G3)",
+  "model": {"path": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/dmim_m0-r2/MACE_models/dmim_m0.model", "sha256": "bc67c727d6991aca864681ff18ab8c293e0d91ae8dd82edccbb08ce8ffdaff6f", "training_job": 11804050},
+  "configs": {"path": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/data/g3-delta-scan/g3_points.extxyz", "sha256": "28452cea4d661df3f22b02bc7e7e62f41a6cf090ff6eb3c93b6f25b45c2d0d52"}
+}

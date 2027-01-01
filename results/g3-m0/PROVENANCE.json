@@ -1,0 +1,60 @@
+{
+  "name": "g3-m0",
+  "registered_at": "2027-01-01T21:02:34+00:00",
+  "machine": "sdumont",
+  "hostname": "sdumont18",
+  "repo_commit": "76fccdce5d3fd7ae2ba0a3af4a023577bd6dfabb",
+  "source_dir": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval",
+  "patterns": [
+    "run_info.json",
+    "job.sbatch",
+    "slurm-*.out",
+    "g3-report-m0.txt",
+    "g3_points.dmim_m0.headers.txt",
+    "g3_points.dmim_m0.sha256"
+  ],
+  "files": [
+    {
+      "path": "g3-report-m0.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval/g3-report-m0.txt",
+      "sha256": "c8ca2f8ce9079897f039cf266cf9a4e4e96e3342bd618a663a2d546ce753c346",
+      "bytes": 2107,
+      "source_mtime": "2027-01-01T21:02:20+00:00"
+    },
+    {
+      "path": "g3_points.dmim_m0.headers.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval/g3_points.dmim_m0.headers.txt",
+      "sha256": "622dd805575b6e945adfade9a8135069d06a93e0be34ea62e8a68d0b13bdaae9",
+      "bytes": 16557,
+      "source_mtime": "2027-01-01T21:02:20+00:00"
+    },
+    {
+      "path": "g3_points.dmim_m0.sha256",
+      "source": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval/g3_points.dmim_m0.sha256",
+      "sha256": "12a1901ff387ed64b6ed88421b36327a10469a1fd12945c85f8dc098ee7dba3a",
+      "bytes": 91,
+      "source_mtime": "2027-01-01T21:02:21+00:00"
+    },
+    {
+      "path": "job.sbatch",
+      "source": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval/job.sbatch",
+      "sha256": "4048f979deefcaee54ee838a3ba767334dbb0c3c8ab8fffffb7ca428870ce439",
+      "bytes": 1202,
+      "source_mtime": "2027-01-01T20:55:28+00:00"
+    },
+    {
+      "path": "run_info.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval/run_info.json",
+      "sha256": "49f0cfddf6627bd97ba3fcc071f7c9e61db204d50c2164e3360e7379ecc847ab",
+      "bytes": 612,
+      "source_mtime": "2027-01-01T20:55:28+00:00"
+    },
+    {
+      "path": "slurm-11804708.out",
+      "source": "/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/runs/g3-m0-eval/slurm-11804708.out",
+      "sha256": "35685b161e04a89e8e5d5a3f9236c7089071b1394c8a0795c4ffb3a626f64a61",
+      "bytes": 218,
+      "source_mtime": "2027-01-01T20:57:58+00:00"
+    }
+  ]
+}

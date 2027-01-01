@@ -189,6 +189,26 @@ fixed 2026-12-31, at the end.
 - G3 single points (neumann): `python3 src/prep_g3_scan.py --check` prints the frames and
   points; `--layout NODE:PARTITION:NTASKS:CPT` (clean tree) writes `runs/g3-delta-scan/`
   with the label input and the frames of `runs/phase1-labels/`. Submitting is ask-first.
+- G3 of a model (SDumont): `mace_eval_configs` on `data/g3-delta-scan/g3_points.extxyz` (job
+  script of model 0: `results/g3-m0/job.sbatch`), then `python3 src/g3_report.py --run
+  results/g3-delta-scan --model FILE`.
+- Test errors, G1 and ID-1 (once, after the three trainings):
+  1. Test sets, on the laptop, one VPN at a time (`neumann`, `sdumont`: ssh aliases, adapt):
+     ```
+     rsync -av --include='phase1-labels-v2/' --include='phase1-labels-im/' \
+       --include='*.test.extxyz' --include='MANIFEST.json' --exclude='*' \
+       neumann:/home/eudes/dmim-proton-store/data/ ~/dmim-test-sets/
+     rsync -av ~/dmim-test-sets/phase1-labels-v2 ~/dmim-test-sets/phase1-labels-im \
+       sdumont:/scratch/acmes/eudes.fileti3/projects/dmim-proton-store/data/
+     ```
+     The sha256 of the two `MANIFEST.json` must be those in `data/model0-train/MANIFEST.json`
+     (`datasets`); `src/mlip_errors.py` checks the test files against them.
+  2. One `sequana_gpu_dev` job (ask first): all `*.test.extxyz` in one file, evaluated by each of
+     the three models with the options of `results/g3-m0/job.sbatch`.
+  3. `python3 src/mlip_errors.py --ref data/phase1-labels-v2 data/phase1-labels-im
+     --model f100=FILE --model f050=FILE --model f025=FILE` prints the errors, G1 and ID-1.
 
 ## Results
-- Pending.
+- G3, model 0 (job 11804708, 2027-01-01): yes; −0.470 and +0.305 kcal/mol in the 2.65 and
+  2.85 Å frames (limit 0.6; `results/g3-m0/`).
+- G1, G2, S and ID-1: pending.

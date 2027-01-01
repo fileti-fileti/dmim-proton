@@ -37,11 +37,15 @@ result and never changed afterwards; a changed rule makes a new claim.
   round-1 state fails the physical filter, loses atoms or gives non-finite values (amended
   2026-12-31, before any test error or MLMD: 2 × 100 ps per state instead of ~1 ns,
   ADR-0111). Yes if G1, G2, G3 and S pass; no otherwise (round 2, ADR-0105).
-- Numbers: pending
-- Reading: pending
+- Numbers: model 0, G3 (reported, not the gate): 2.65 Å frame, E(+0.75) − E(−0.75) 10.809
+  (model) vs 11.279 kcal/mol (R), −0.470; 2.85 Å frame, barrier 6.675 vs 6.371 kcal/mol,
+  +0.305. G1, G2, S: pending; model 1: pending.
+- Reading: model 0 passes G3 (both within 0.6 kcal/mol); the rest pending.
 - Limits: the thresholds are proposals [Inf], not measured references; RDF, CN and F(δ)
   against AIMD are reported only, since every AIMD was sampled at S0 (M6). G3 at 2.65 Å:
   R has no barrier, so the quantity is E(+0.75) − E(−0.75), and +0.75 Å is on the
   repulsive wall (N–H ~0.95 Å): it tests the wall more than the transfer.
-- Evidence: pending
-- Method: `docs/mlip-validation.md`. Jobs: pending. Cost: pending
+- Evidence: `results/g3-m0/`, `results/g3-delta-scan/`; `python3 src/g3_report.py --run
+  results/g3-delta-scan --model results/g3-m0/g3_points.dmim_m0.headers.txt`.
+- Method: `docs/mlip-validation.md`. Jobs: 11804050 (model 0), 11804708 (G3).
+  Cost: pending (SDumont cost unit unknown)

@@ -15,6 +15,43 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2027-01-01 — sdumont — Model 0 trained, G3 passes; 50 % resumed; test-error script
+- Goal: read the three trainings; G3 of model 0; script for the test errors of G1 and ID-1.
+- Done:
+  - Trainings ended: 11804050 (`dmim_m0-r2`, 100 %) COMPLETED, 150 epochs, 100,380 s; 11804041
+    (`dmim_m0_f025`) COMPLETED, 587 epochs, 108,691 s; 11804040 (`dmim_m0_f050`) FAILED (below).
+  - Job 11804707 (`runs/dmim_m0_f050-r2`, `sequana_gpu`, 24 h, at `f83f26c`) submitted: the 50 %
+    run continued from its epoch-169 checkpoint (`--init-checkpoint`), with the memory fix.
+    Checkpoint loaded, initial valid force RMSE 20.65 meV/Å, that of epoch 169. Running.
+  - Job 11804708 (`runs/g3-m0-eval`, `sequana_gpu_dev`, at `f83f26c`) COMPLETED, 149 s: model 0
+    on the 22 G3 points; registered as `results/g3-m0/` (the 2.3 MB extended XYZ stays in the
+    run dir, its sha256 in the registration).
+  - `76fccdc`: `src/mlip_errors.py` (+ 12 tests, Python 3.6 and 3.10). Definitions checked on the
+    real valid set: its 17 HFSI:DMIm transfer frames all come out near the transfer, and the H+
+    count equals the FSI count in every HFSI:DMIm frame. Suite 307 run, OK (1 skipped).
+  - Ledger sdumont: 4 rows (11804040, 11804041, 11804050, 11804708; cost unit unknown); 5 ended
+    jobs outside the project skipped.
+- Results:
+  - G3, model 0: yes. 2.65 Å frame (no barrier in R): 10.809 vs 11.279 kcal/mol, −0.470; 2.85 Å
+    frame: barrier 6.675 vs 6.371 kcal/mol, +0.305 (limit 0.6). At 2.65 Å the difference comes
+    from the repulsive wall (δ ≥ +0.60 Å).
+  - Final errors on the valid set (not the test; no claim): force RMSE 18.2 meV/Å (100 %) and
+    19.6 (25 %), energy RMSE 2.4 and 2.5 meV/atom; train 16.5 and 15.2 meV/Å.
+  - On the 22 G3 points the energy error is a constant offset (RMSE and |mean| equal: 2.65 and
+    2.73 meV/atom in the two frames); two frames of one composition only.
+- Decisions (owner's ok, 2027-01-01): resume the 50 % run from epoch 169 instead of from zero
+  (~12 h instead of ~28 h [Inf]; the job's own wall-time restart does the same); both jobs.
+- Problems:
+  - 11804040: `torch.cuda.OutOfMemoryError: Tried to allocate 3.56 GiB`, after epoch 169 of 298;
+    21.57 GiB allocated, 6.67 GiB reserved but unallocated: fragmentation, as in 11804039. It ran
+    without `expandable_segments`; 11804050, with it, ended at a peak of 30,354 MiB.
+  - ASE writes `MACE_stress` as `_JSON [[...]]`; the first version of the script could not read
+    it. Found on the real G3 output, fixed before the commit.
+  - Five test files fail when run alone under `python3 -I` (they need `scripts/` in the path,
+    which another test file adds); they pass with it. Not changed.
+  - The test sets have not arrived on SDumont (rsync commands in `docs/mlip-validation.md`).
+- Next: as the status block (Now): test sets, then the test errors once 11804707 ends.
+
 ## 2026-12-31 — sdumont — Memory fix; model 0 resubmitted
 - Goal: run model 0 again after the out-of-memory failure of 11804039 (entry below).
 - Done: `51541f9`: the job template of `scripts/prep_mace_train.py` exports
